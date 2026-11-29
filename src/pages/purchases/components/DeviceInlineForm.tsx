@@ -20,6 +20,7 @@ import { useAuth } from '@/lib/auth'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/fmt'
 import { validate } from '@/lib/validate'
+import { STORAGES, type VoiceDevice } from '../voiceInvoice'
 import { friendlyDbError } from '@/lib/errors'
 import type { InvoiceDeviceLine, InvoiceProductLine } from '@/repositories/purchases.repository'
 
@@ -52,14 +53,13 @@ const CONDITIONS = [
   { value: 'refurbished', label: 'مجدد'    },
 ]
 
-const STORAGES = ['16GB','32GB','64GB','128GB','256GB','512GB','1TB']
-
 export function AddDeviceInlineForm({
   supplierId,
   onAdded,
   onCancel,
   userId,
   ensureInvoiceId,
+  initial,
 }: {
   supplierId: string
   onAdded: (line: InvoiceDeviceLine & { label: string }) => void
@@ -67,9 +67,11 @@ export function AddDeviceInlineForm({
   userId: string
   /** ينشئ فاتورة المسودة عند الحاجة ويعيد رقمها — الجهاز لا يُنشأ بدونها */
   ensureInvoiceId: () => Promise<string>
+  /** values heard by voice; the IMEI is still scanned here */
+  initial?: VoiceDevice['form']
 }) {
   const { data: brands = [] } = useBrands()
-  const [form, setForm]       = useState<NewDeviceForm>(BLANK_DEVICE)
+  const [form, setForm]       = useState<NewDeviceForm>({ ...BLANK_DEVICE, ...initial })
   const [error, setError]     = useState('')
   const [saving, setSaving]   = useState(false)
   const createDevice          = useCreateDevice()
