@@ -25,17 +25,19 @@ export type CallState = 'off' | 'connecting' | 'on'
 
 /** A live spoken conversation about one purchase invoice. It never saves anything. */
 export function useVoiceCall(
-  /** called once when the call ends, with the last full invoice the model sent */
-  onEnd: (heard: HeardInvoice) => void,
+  /** called every time the model sends the invoice, while the person is still talking */
+  onInvoice: (heard: HeardInvoice) => void,
+  /** called once when the call ends */
+  onEnd: () => void,
   onFail: (message: string) => void,
 ) {
   const [state, setState] = useState<CallState>('off')
   const [heard, setHeard] = useState('')
   const [reply, setReply] = useState('')
   const hangUp = useRef<(() => void) | null>(null)
-  const handlers = useRef({ onEnd, onFail })
+  const handlers = useRef({ onInvoice, onEnd, onFail })
   useEffect(() => {
-    handlers.current = { onEnd, onFail }
+    handlers.current = { onInvoice, onEnd, onFail }
   })
 
   const stop = useCallback(() => hangUp.current?.(), [])
@@ -46,7 +48,6 @@ export function useVoiceCall(
     let socket: WebSocket | null = null
     let audio: Awaited<ReturnType<typeof openAudio>> | null = null
     const timers: ReturnType<typeof setTimeout>[] = []
-    let last: HeardInvoice | null = null
     const watch = setInterval(() => {
       audio?.check()
       if (audio?.isDead())
@@ -63,7 +64,7 @@ export function useVoiceCall(
       socket?.close()
       audio?.close()
       setState('off')
-      if (last) handlers.current.onEnd(last)
+      handlers.current.onEnd()
       if (message) handlers.current.onFail(message)
     }
     hangUp.current = () => end()
@@ -139,7 +140,7 @@ export function useVoiceCall(
         for (const call of m.toolCall?.functionCalls ?? []) {
           const ok = call.name === 'set_invoice' && Boolean(call.args)
           if (ok) {
-            last = call.args!
+            handlers.current.onInvoice(call.args!)
             setReply(String(call.args!.reply ?? ''))
           }
           send({
