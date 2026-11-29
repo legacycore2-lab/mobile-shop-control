@@ -9,6 +9,8 @@ export interface HeardProduct {
 }
 
 export interface HeardInvoice {
+  /** the tab the person is talking about */
+  section?: 'devices' | 'products'
   reply?: string; supplier?: string; date?: string; paid?: number; discount?: number; notes?: string
   devices?: HeardDevice[]; products?: HeardProduct[]
 }

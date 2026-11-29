@@ -1,6 +1,6 @@
 // src/pages/purchases/CreatePurchaseModal.tsx
 // src/pages/purchases/CreatePurchaseModal.tsx
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import {
   Plus, X, Smartphone, Tag, AlertCircle, FileText, CheckCircle,
   Search, ScanLine, Zap, ChevronDown, ChevronUp,
@@ -63,6 +63,10 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   // heard by voice and still waiting for an IMEI, one form at a time
   const [voiceDevices, setVoiceDevices] = useState<VoiceDevice[]>([])
   const [voiceNotes,   setVoiceNotes]   = useState<string[]>([])
+  const [voiceLive,    setVoiceLive]    = useState(false)
+  /** what the invoice held before the call: each update is applied on top of it, so nothing repeats */
+  const voiceBase = useRef({ call: 0, devices: [] as VoiceDevice[], lines: [] as InvoiceProductLine[], spokeProducts: false })
+  const deviceArea = useRef<HTMLDivElement>(null)
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function showFeedback(msg: string, ok: boolean) {
@@ -73,8 +77,14 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
 
   // ── Voice ─────────────────────────────────────────────────────────────────
 
-  /** Fills the form from what was said; nothing is saved until the person presses a button. */
+  function startVoice() {
+    voiceBase.current = { call: Date.now(), devices: voiceDevices, lines: productLines, spokeProducts: false }
+    setVoiceLive(true)
+  }
+
+  /** Fills the form with what was said so far; nothing is saved until the person presses a button. */
   function applyVoice(heard: HeardInvoice, brands: VoiceBrand[]) {
+    const base = voiceBase.current
     const notes_: string[] = []
     // once a draft exists its devices belong to the chosen supplier
     if (heard.supplier && !shellId) {
@@ -87,22 +97,37 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     if (amount(heard.discount)) setDiscount(amount(heard.discount))
     if (heard.notes?.trim())    setNotes(heard.notes.trim())
 
-    const stamp = Date.now()
     const models = brands.flatMap(b => b.mobile_models)
-    const devices = (heard.devices ?? []).map((d, i) => toVoiceDevice(d, brands, models, `${stamp}-${i}`))
-    if (devices.length) setVoiceDevices(prev => [...prev, ...devices])
+    const devices = (heard.devices ?? []).map((d, i) => {
+      const device = toVoiceDevice(d, brands, models, '')
+      // a corrected value gives a new key, so the form is rebuilt with it
+      return { ...device, key: `${base.call}-${i}-${JSON.stringify(device.form)}` }
+    })
+    if (heard.devices) setVoiceDevices([...base.devices, ...devices])
 
     const active = products.filter(p => p.is_active)
     const spoken = heard.products ?? []
-    if (spoken.length) {
-      setProductLines(prev => addHeardProducts(prev, spoken, active).lines)
-      for (const name of addHeardProducts([], spoken, active).unknown)
-        notes_.push(`المنتج «${name}» مش في القايمة، ضيفه بإيدك`)
+    if (spoken.length || base.spokeProducts) {
+      base.spokeProducts = true
+      const added = addHeardProducts(base.lines, spoken, active)
+      setProductLines(added.lines)
+      for (const name of added.unknown) notes_.push(`المنتج «${name}» مش في القايمة، ضيفه بإيدك`)
     }
-    if (devices.length) setTab('devices')
-    else if (spoken.length) setTab('products')
+    const section = heard.section ?? (devices.length ? 'devices' : spoken.length ? 'products' : undefined)
+    if (section) setTab(section)
+    // «فاتورة أجهزة» with no details yet still shows the device form
+    if (section === 'devices' && !devices.length) setShowAddDevice(true)
     setVoiceNotes(notes_)
   }
+
+  // during the call the newest device is shown; after it, they are scanned in order
+  const voiceDevice = voiceDevices[voiceLive ? voiceDevices.length - 1 : 0]
+  const deviceFormShown = showAddDevice || voiceDevices.length > 0
+
+  useEffect(() => {
+    if (voiceLive && deviceFormShown && tab === 'devices')
+      deviceArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [voiceLive, deviceFormShown, tab])
 
   /** done with the voice device on screen (added or dropped): the next one takes its place */
   const nextVoiceDevice = () => setVoiceDevices(prev => prev.slice(1))
@@ -222,6 +247,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    if (voiceLive) return setError('انهِ المكالمة الأول')
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
     try {
       const payload = {
@@ -245,6 +271,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   async function handleConfirmDirect(e: React.MouseEvent) {
     e.preventDefault()
     setError('')
+    if (voiceLive) return setError('انهِ المكالمة الأول')
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
     try {
       const payload = {
@@ -317,7 +344,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                   products:  products.filter(p => p.is_active).map(p => p.name),
                 }}
                 today={new Date().toLocaleDateString('en-CA')}
+                onStart={startVoice}
                 onHeard={applyVoice}
+                onEnd={() => setVoiceLive(false)}
               />
             )}
             {voiceNotes.map(note => (
@@ -326,7 +355,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
             {voiceDevices.length > 0 && (
               <div role="status" className="text-sm font-semibold text-amber-700 dark:text-amber-400">
                 <p>أجهزة من الصوت لسه محتاجة IMEI: {voiceDevices.length}{!supplierId && ' (اختر المورد الأول)'}</p>
-                <p>الجهاز الحالي: <bdi>{voiceDevices[0].title}</bdi></p>
+                <p>الجهاز الحالي: <bdi>{voiceDevice.title}</bdi></p>
               </div>
             )}
 
@@ -439,7 +468,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
               {/* ── Devices tab ── */}
               {tab === 'devices' && (
                 <div className="space-y-3">
-                  {!supplierId ? (
+                  {!supplierId && !deviceFormShown ? (
                     <div className="py-6 text-center text-gray-400 dark:text-gray-600 text-sm">
                       اختر المورد أولاً لإضافة الأجهزة
                     </div>
@@ -495,16 +524,21 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                       )}
 
                       {/* Add device form (inline) */}
-                      {showAddDevice || voiceDevices.length > 0 ? (
-                        <AddDeviceInlineForm
-                          key={voiceDevices[0]?.key ?? 'manual'}
-                          initial={voiceDevices[0]?.form}
-                          supplierId={supplierId}
-                          userId={profile?.id ?? ''}
-                          ensureInvoiceId={ensureInvoiceId}
-                          onAdded={handleDeviceAdded}
-                          onCancel={() => { setShowAddDevice(false); nextVoiceDevice() }}
-                        />
+                      {deviceFormShown ? (
+                        // read-only while talking: the next update may rebuild it
+                        <div ref={deviceArea} className="scroll-mt-32">
+                          <fieldset disabled={voiceLive} className="min-w-0">
+                            <AddDeviceInlineForm
+                              key={`${voiceDevice?.key ?? 'manual'}${voiceLive ? '-live' : ''}`}
+                              initial={voiceDevice?.form}
+                              supplierId={supplierId}
+                              userId={profile?.id ?? ''}
+                              ensureInvoiceId={ensureInvoiceId}
+                              onAdded={handleDeviceAdded}
+                              onCancel={() => { setShowAddDevice(false); nextVoiceDevice() }}
+                            />
+                          </fieldset>
+                        </div>
                       ) : (
                         <button
                           type="button"
