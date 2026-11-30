@@ -17,7 +17,8 @@ export function VoiceBar({
   catalog: Omit<VoiceCatalog, 'models'>
   today: string
   onStart: () => void
-  onHeard: (heard: HeardInvoice, brands: VoiceBrand[]) => void
+  /** returns what is still missing */
+  onHeard: (heard: HeardInvoice, brands: VoiceBrand[]) => string[]
   onEnd: () => void
 }) {
   const [error, setError] = useState('')

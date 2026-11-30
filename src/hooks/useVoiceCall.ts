@@ -26,7 +26,8 @@ export type CallState = 'off' | 'connecting' | 'on'
 /** A live spoken conversation about one purchase invoice. It never saves anything. */
 export function useVoiceCall(
   /** called every time the model sends the invoice, while the person is still talking */
-  onInvoice: (heard: HeardInvoice) => void,
+  /** returns what is still missing, which goes back to the model */
+  onInvoice: (heard: HeardInvoice) => string[],
   /** called once when the call ends */
   onEnd: () => void,
   onFail: (message: string) => void,
@@ -139,13 +140,14 @@ export function useVoiceCall(
         if (content?.turnComplete) fresh = true
         for (const call of m.toolCall?.functionCalls ?? []) {
           const ok = call.name === 'set_invoice' && Boolean(call.args)
+          let missing: string[] = []
           if (ok) {
-            handlers.current.onInvoice(call.args!)
+            missing = handlers.current.onInvoice(call.args!)
             setReply(String(call.args!.reply ?? ''))
           }
           send({
             toolResponse: {
-              functionResponses: [{ id: call.id, name: call.name, response: { output: ok ? 'shown' : 'invalid' } }],
+              functionResponses: [{ id: call.id, name: call.name, response: { output: ok ? 'shown' : 'invalid', missing } }],
             },
           })
         }

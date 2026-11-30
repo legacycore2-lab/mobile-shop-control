@@ -18,7 +18,10 @@ import type { ProductFormData } from '@/services/products.service'
 import { AddDeviceInlineForm } from './components/DeviceInlineForm'
 import { AddProductInlineForm } from './components/ProductInlineForm'
 import { VoiceBar } from './components/VoiceBar'
-import { addHeardProducts, amount, findByName, toVoiceDevice, type VoiceDevice } from './voiceInvoice'
+import { VoiceDeviceList } from './components/VoiceDeviceList'
+import {
+  addHeardProducts, amount, findByName, missingProductFields, toVoiceDevice, type VoiceDevice,
+} from './voiceInvoice'
 import { usePermissions } from '@/hooks/usePermissions'
 import type { HeardInvoice, VoiceBrand } from '@/lib/voice/types'
 import { useAuth } from '@/lib/auth'
@@ -63,7 +66,15 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   // heard by voice and still waiting for an IMEI, one form at a time
   const [voiceDevices, setVoiceDevices] = useState<VoiceDevice[]>([])
   const [voiceNotes,   setVoiceNotes]   = useState<string[]>([])
-  const [voiceLive,    setVoiceLive]    = useState(false)
+  /** the call running now */
+  const [voiceCall,    setVoiceCall]    = useState<number | null>(null)
+  const voiceLive = voiceCall !== null
+  const [voiceUsed,    setVoiceUsed]    = useState(false)
+  /** the paid amount the person pressed «confirm» on; typing another one asks again */
+  const [confirmedPaid, setConfirmedPaid] = useState<string | null>(null)
+  const paidField = useRef<HTMLDivElement>(null)
+  /** two cards added at once must share one draft invoice */
+  const shellRequest = useRef<Promise<string> | null>(null)
   /** what the invoice held before the call: each update is applied on top of it, so nothing repeats */
   const voiceBase = useRef({ call: 0, devices: [] as VoiceDevice[], lines: [] as InvoiceProductLine[], spokeProducts: false })
   const deviceArea = useRef<HTMLDivElement>(null)
@@ -78,11 +89,15 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   // ── Voice ─────────────────────────────────────────────────────────────────
 
   function startVoice() {
-    voiceBase.current = { call: Date.now(), devices: voiceDevices, lines: productLines, spokeProducts: false }
-    setVoiceLive(true)
+    const call = Date.now()
+    voiceBase.current = { call, devices: voiceDevices, lines: productLines, spokeProducts: false }
+    setVoiceCall(call)
   }
 
-  /** Fills the form with what was said so far; nothing is saved until the person presses a button. */
+  /**
+   * Fills the form with what was said so far; nothing is saved until the person presses a button.
+   * Returns what is still missing, so the model asks about it.
+   */
   function applyVoice(heard: HeardInvoice, brands: VoiceBrand[]) {
     const base = voiceBase.current
     const notes_: string[] = []
@@ -93,7 +108,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
       else notes_.push(`المورد «${heard.supplier}» مش في القايمة، اختاره أو ضيفه`)
     }
     if (/^\d{4}-\d{2}-\d{2}$/.test(heard.date ?? '')) setInvoiceDate(heard.date!)
-    if (amount(heard.paid))     setPaidAmount(amount(heard.paid))
+    // «ما دفعتش» is an answer too
+    if (heard.paid === 0 || amount(heard.paid)) setPaidAmount(String(heard.paid))
+    setVoiceUsed(true)
     if (amount(heard.discount)) setDiscount(amount(heard.discount))
     if (heard.notes?.trim())    setNotes(heard.notes.trim())
 
@@ -104,6 +121,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
       return { ...device, key: `${base.call}-${i}-${JSON.stringify(device.form)}` }
     })
     if (heard.devices) setVoiceDevices([...base.devices, ...devices])
+    if (devices.length) setShowAddDevice(false)
 
     const active = products.filter(p => p.is_active)
     const spoken = heard.products ?? []
@@ -117,20 +135,25 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     if (section) setTab(section)
     // «فاتورة أجهزة» with no details yet still shows the device form
     if (section === 'devices' && !devices.length) setShowAddDevice(true)
-    setVoiceNotes(notes_)
+    const missingProducts = missingProductFields(spoken)
+    setVoiceNotes([...notes_, ...missingProducts])
+    const hasItems = devices.length > 0 || spoken.length > 0
+    return [
+      ...(hasItems && typeof heard.paid !== 'number' ? ['المبلغ المدفوع'] : []),
+      ...devices.flatMap(d => (d.missing.length ? [`${d.title}: ${d.missing.join('، ')}`] : [])),
+      ...missingProducts,
+    ]
   }
 
-  // during the call the newest device is shown; after it, they are scanned in order
-  const voiceDevice = voiceDevices[voiceLive ? voiceDevices.length - 1 : 0]
   const deviceFormShown = showAddDevice || voiceDevices.length > 0
 
+  // the empty form asked for by voice; heard cards scroll themselves
   useEffect(() => {
-    if (voiceLive && deviceFormShown && tab === 'devices')
+    if (voiceLive && showAddDevice && tab === 'devices')
       deviceArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [voiceLive, deviceFormShown, tab])
+  }, [voiceLive, showAddDevice, tab])
 
-  /** done with the voice device on screen (added or dropped): the next one takes its place */
-  const nextVoiceDevice = () => setVoiceDevices(prev => prev.slice(1))
+  const removeVoiceDevice = (key: string) => setVoiceDevices(prev => prev.filter(d => d.key !== key))
 
   // ── Device lines ──────────────────────────────────────────────────────────
 
@@ -159,19 +182,18 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   async function ensureInvoiceId(): Promise<string> {
     if (shellId) return shellId
     if (!supplierId) throw new Error('اختر المورد أولاً')
-    const inv = await shellMutation.mutateAsync({
-      supplierId,
-      invoiceDate: invoiceDate,
-      createdBy:   profile?.id ?? '',
-    })
-    setShellId(inv.id)
-    return inv.id
+    shellRequest.current ??= shellMutation
+      .mutateAsync({ supplierId, invoiceDate, createdBy: profile?.id ?? '' })
+      .then(
+        inv => { setShellId(inv.id); return inv.id },
+        (e: unknown) => { shellRequest.current = null; throw e },
+      )
+    return shellRequest.current
   }
 
   function handleDeviceAdded(line: AddedDevice) {
     setDeviceLines(prev => [...prev, line])
     setShowAddDevice(false)
-    nextVoiceDevice()
     showFeedback(`✓ ${line.label} — تمت الإضافة`, true)
   }
 
@@ -244,11 +266,22 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   const afterDisc    = Math.max(0, grandTotal - (Number(discount) || 0))
   const remaining    = Math.max(0, afterDisc - (Number(paidAmount) || 0))
 
+  const paidUnconfirmed = voiceUsed && confirmedPaid !== paidAmount
+
+  /** true when saving must wait for the paid amount to be confirmed */
+  function holdForPaid() {
+    if (!paidUnconfirmed) return false
+    setError('أكد المبلغ المدفوع الأول')
+    paidField.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    return true
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
     if (voiceLive) return setError('انهِ المكالمة الأول')
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
+    if (holdForPaid()) return
     try {
       const payload = {
         supplier_id:   supplierId,
@@ -273,6 +306,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     setError('')
     if (voiceLive) return setError('انهِ المكالمة الأول')
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
+    if (holdForPaid()) return
     try {
       const payload = {
         supplier_id:   supplierId,
@@ -346,7 +380,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                 today={new Date().toLocaleDateString('en-CA')}
                 onStart={startVoice}
                 onHeard={applyVoice}
-                onEnd={() => setVoiceLive(false)}
+                onEnd={() => setVoiceCall(null)}
               />
             )}
             {voiceNotes.map(note => (
@@ -355,7 +389,6 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
             {voiceDevices.length > 0 && (
               <div role="status" className="text-sm font-semibold text-amber-700 dark:text-amber-400">
                 <p>أجهزة من الصوت لسه محتاجة IMEI: {voiceDevices.length}{!supplierId && ' (اختر المورد الأول)'}</p>
-                <p>الجهاز الحالي: <bdi>{voiceDevice.title}</bdi></p>
               </div>
             )}
 
@@ -430,10 +463,28 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                   <input type="date" value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)}
                     required className={inputCls} />
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div ref={paidField} className="flex flex-col gap-1.5">
                   <label className={labelCls}>المبلغ المدفوع (ج.م)</label>
                   <input type="number" min="0" step="0.01" value={paidAmount}
                     onChange={e => setPaidAmount(e.target.value)} placeholder="0.00" className={inputCls} />
+                  {voiceUsed && !voiceLive && (paidUnconfirmed ? (
+                    <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 rounded-lg p-3 space-y-2">
+                      <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                        المدفوع <bdi>{fmt(Number(paidAmount) || 0)}</bdi> ج. صح؟
+                      </p>
+                      {Number(paidAmount) > afterDisc && voiceDevices.length === 0 && (
+                        <p className="text-xs text-red-600 dark:text-red-400">
+                          المدفوع أكبر من إجمالي الفاتورة <bdi>{fmt(afterDisc)}</bdi> ج
+                        </p>
+                      )}
+                      <button type="button" onClick={() => { setConfirmedPaid(paidAmount); setError('') }}
+                        className="h-8 px-4 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white">
+                        تأكيد المبلغ
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="text-xs font-semibold text-green-700 dark:text-green-400">المبلغ المدفوع متأكد ✓</p>
+                  ))}
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>الخصم (ج.م)</label>
@@ -466,8 +517,8 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {/* ── Devices tab ── */}
-              {tab === 'devices' && (
-                <div className="space-y-3">
+              {/* hidden, not removed: typed IMEIs survive a look at the other tab */}
+                <div className={cn('space-y-3', tab !== 'devices' && 'hidden')}>
                   {!supplierId && !deviceFormShown ? (
                     <div className="py-6 text-center text-gray-400 dark:text-gray-600 text-sm">
                       اختر المورد أولاً لإضافة الأجهزة
@@ -524,18 +575,26 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                       )}
 
                       {/* Add device form (inline) */}
-                      {deviceFormShown ? (
-                        // read-only while talking: the next update may rebuild it
+                      {voiceDevices.length > 0 ? (
+                        <VoiceDeviceList
+                          devices={voiceDevices}
+                          liveCall={voiceCall}
+                          supplierId={supplierId}
+                          userId={profile?.id ?? ''}
+                          ensureInvoiceId={ensureInvoiceId}
+                          onAdded={(key, line) => { handleDeviceAdded(line); removeVoiceDevice(key) }}
+                          onCancel={removeVoiceDevice}
+                        />
+                      ) : showAddDevice ? (
+                        // read-only while talking
                         <div ref={deviceArea} className="scroll-mt-32">
                           <fieldset disabled={voiceLive} className="min-w-0">
                             <AddDeviceInlineForm
-                              key={`${voiceDevice?.key ?? 'manual'}${voiceLive ? '-live' : ''}`}
-                              initial={voiceDevice?.form}
                               supplierId={supplierId}
                               userId={profile?.id ?? ''}
                               ensureInvoiceId={ensureInvoiceId}
                               onAdded={handleDeviceAdded}
-                              onCancel={() => { setShowAddDevice(false); nextVoiceDevice() }}
+                              onCancel={() => setShowAddDevice(false)}
                             />
                           </fieldset>
                         </div>
@@ -559,7 +618,6 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                     </>
                   )}
                 </div>
-              )}
 
               {/* ── Products tab ── */}
               {tab === 'products' && (
