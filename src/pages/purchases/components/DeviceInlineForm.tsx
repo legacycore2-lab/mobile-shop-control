@@ -1,7 +1,7 @@
 // src/pages/purchases/components/DeviceInlineForm.tsx
 // Inline form to add a new device within a purchase invoice
 // src/pages/purchases/CreatePurchaseModal.tsx
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import {
   Plus, X, Smartphone, Tag, AlertCircle, FileText,
   Search, ScanLine, Zap, ChevronDown, ChevronUp, Camera, Info,
@@ -20,7 +20,9 @@ import { useAuth } from '@/lib/auth'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/fmt'
 import { validate } from '@/lib/validate'
-import { STORAGES, type VoiceDevice } from '../voiceInvoice'
+import { useQueryClient } from '@tanstack/react-query'
+import { findByName, STORAGES, type VoiceDevice } from '../voiceInvoice'
+import { voiceRepository } from '@/repositories/voice.repository'
 import { friendlyDbError } from '@/lib/errors'
 import type { InvoiceDeviceLine, InvoiceProductLine } from '@/repositories/purchases.repository'
 
@@ -53,6 +55,15 @@ const CONDITIONS = [
   { value: 'refurbished', label: 'مجدد'    },
 ]
 
+export interface DeviceFormHandle {
+  /** adds the device; false when the card still shows an error */
+  add: () => Promise<boolean>
+  focus: () => void
+}
+
+/** What the card still needs before it can be added, and the IMEIs typed in it. */
+export interface DeviceCheck { missing: string[]; imeis: string[] }
+
 export function AddDeviceInlineForm({
   supplierId,
   onAdded,
@@ -60,6 +71,11 @@ export function AddDeviceInlineForm({
   userId,
   ensureInvoiceId,
   initial,
+  newModel,
+  notSaid = [],
+  handle,
+  onCheck,
+  autoFocus = true,
 }: {
   supplierId: string
   onAdded: (line: InvoiceDeviceLine & { label: string }) => void
@@ -69,6 +85,11 @@ export function AddDeviceInlineForm({
   ensureInvoiceId: () => Promise<string>
   /** values heard by voice; the IMEI is still scanned here */
   initial?: VoiceDevice['form']
+  newModel?: VoiceDevice['newModel']
+  notSaid?: string[]
+  handle?: Ref<DeviceFormHandle>
+  onCheck?: (check: DeviceCheck) => void
+  autoFocus?: boolean
 }) {
   const { data: brands = [] } = useBrands()
   const [form, setForm]       = useState<NewDeviceForm>({ ...BLANK_DEVICE, ...initial })
@@ -131,7 +152,45 @@ export function AddDeviceInlineForm({
     setForm(prev => ({ ...prev, [field]: value }))
   }
 
-  async function handleAdd() {
+  const queryClient = useQueryClient()
+  const [declined, setDeclined]       = useState(false)
+  const [addingModel, setAddingModel] = useState(false)
+
+  /** the only place a name heard by voice enters the shop's list */
+  async function confirmNewModel() {
+    if (!newModel) return
+    setError(''); setAddingModel(true)
+    try {
+      // read fresh: another card may have just added the same name
+      const all = await voiceRepository.getBrands()
+      const brand = findByName(all, newModel.brand)
+      const brandId = brand?.id ?? (await createBrand.mutateAsync(newModel.brand)).id
+      const model = findByName(brand?.mobile_models ?? [], newModel.model)
+        ?? await createModel.mutateAsync({ brandId, name: newModel.model })
+      setForm(prev => ({ ...prev, brand_id: brandId, model_id: model.id }))
+      void queryClient.invalidateQueries({ queryKey: ['voice-brands'] })
+    } catch (err) {
+      setError(friendlyDbError(err))
+    } finally { setAddingModel(false) }
+  }
+
+  useEffect(() => {
+    onCheck?.({
+      missing: [
+        !form.brand_id && 'الماركة',
+        !form.model_id && 'الموديل',
+        validate.imei(form.imei1) && 'IMEI',
+        validate.positive(form.cost_price, 'سعر الشراء') && 'سعر الشراء',
+      ].filter((x): x is string => Boolean(x)),
+      imeis: [form.imei1.trim(), form.imei2.trim()].filter(Boolean),
+    })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.brand_id, form.model_id, form.imei1, form.imei2, form.cost_price])
+
+  useImperativeHandle(handle, () => ({ add: handleAdd, focus: () => imeiInputRef.current?.focus() }))
+
+  async function handleAdd(): Promise<boolean> {
+    if (saving) return false
     setError('')
     const err = validate.first(
       validate.required(form.brand_id,   'الماركة'),
@@ -140,7 +199,7 @@ export function AddDeviceInlineForm({
       validate.positive(form.cost_price, 'سعر الشراء'),
       !supplierId ? 'اختر المورد أولاً' : null,
     )
-    if (err) return setError(err)
+    if (err) { setError(err); return false }
 
     setSaving(true)
     try {
@@ -171,8 +230,10 @@ export function AddDeviceInlineForm({
       const label = `${brand?.name ?? ''} ${model?.name ?? ''} — ${form.imei1}`
 
       onAdded({ device_id: device.id, cost_price: Number(form.cost_price), label })
+      return true
     } catch (err) {
       setError(friendlyDbError(err))
+      return false
     } finally {
       setSaving(false)
     }
@@ -183,6 +244,28 @@ export function AddDeviceInlineForm({
   return (
     <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-3">
       <p className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-widest">إضافة جهاز جديد</p>
+
+      {notSaid.length > 0 && (
+        <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">ما اتقالش: {notSaid.join('، ')}</p>
+      )}
+
+      {newModel && !form.model_id && !declined && (
+        <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 rounded-lg p-3 space-y-2">
+          <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+            الموديل «<bdi>{newModel.model}</bdi>» ماركة «<bdi>{newModel.brand}</bdi>» مش موجود. تضيفه؟
+          </p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => void confirmNewModel()} disabled={addingModel}
+              className="h-8 px-4 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-50">
+              {addingModel ? '...' : 'تأكيد الإضافة'}
+            </button>
+            <button type="button" onClick={() => setDeclined(true)} disabled={addingModel}
+              className="h-8 px-4 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+              لا
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Brand */}
       <div className="flex flex-col gap-1">
@@ -257,7 +340,7 @@ export function AddDeviceInlineForm({
         <div className="flex gap-2">
           <input
             ref={imeiInputRef}
-            autoFocus
+            autoFocus={autoFocus}
             value={form.imei1}
             onChange={e => {
               const strip = (s: string) => s.replace(/^0\d\//, '').trim()
