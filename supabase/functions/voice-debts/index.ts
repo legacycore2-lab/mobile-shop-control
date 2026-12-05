@@ -1,4 +1,4 @@
-// Hands out a one-use token for a live call that fills debts ("ليا و عليا"). Owner only. Never writes to the database.
+// Hands out a one-use token for a live call that fills debts ("ليا و عليا"). Owner and manager only. Never writes to the database.
 // Secrets (shared with voice-purchase): GEMINI_API_KEY · VOICE_LIVE · GEMINI_LIVE_MODEL (optional).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { liveToken, OLD_MODEL } from './live.ts'
@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
   const { data: auth } = await caller.auth.getUser(authorization.replace(/^Bearer\s+/i, ''))
   if (!auth.user) return reply({ error: 'unauthorized' }, 401)
   const { data: me } = await caller.from('profiles').select('role,is_active').eq('id', auth.user.id).maybeSingle()
-  if (!me?.is_active || me.role !== 'owner') return reply({ error: 'forbidden' }, 403)
+  if (!me?.is_active || !['owner', 'manager'].includes(me.role)) return reply({ error: 'forbidden' }, 403)
 
   const key = Deno.env.get('GEMINI_API_KEY')
   if (!key) return reply({ error: 'no_key' }, 503)

@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from '@/lib/auth'
 import { ThemeProvider } from '@/lib/theme'
 import { AppShell } from '@/components/layout/AppShell'
 import { usePermissions } from '@/hooks/usePermissions'
+import { canUseDebts } from '@/constants/debtRoles'
 import type { Resource } from '@/lib/permissions'
 import { ShieldOff } from 'lucide-react'
 
@@ -106,10 +107,10 @@ function ProtectedRoute({
   return <>{children}</>
 }
 
-// ── Owner-only Route Guard ────────────────────────────────────────────────────
-function OwnerRoute({ children }: { children: React.ReactNode }) {
+// ── Debts Route Guard (owner + manager) ────────────────────────────────────────────────────
+function DebtsRoute({ children }: { children: React.ReactNode }) {
   const { profile } = useAuth()
-  return profile?.role === 'owner' ? <>{children}</> : <Navigate to="/" replace />
+  return canUseDebts(profile?.role) ? <>{children}</> : <Navigate to="/" replace />
 }
 
 // ── Guard ─────────────────────────────────────────────────────────────────────
@@ -162,8 +163,8 @@ function Guard() {
               <Route path="/audit"       element={<PageErrorBoundary><ProtectedRoute resource="audit"><AuditLogsPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/ledger"      element={<PageErrorBoundary><ProtectedRoute resource="ledger"><LedgerPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/ledger/:type/:id" element={<PageErrorBoundary><ProtectedRoute resource="ledger"><PartyStatementPage /></ProtectedRoute></PageErrorBoundary>} />
-              <Route path="/debts"       element={<PageErrorBoundary><OwnerRoute><DebtsPage /></OwnerRoute></PageErrorBoundary>} />
-              <Route path="/debts/:id"   element={<PageErrorBoundary><OwnerRoute><DebtStatementPage /></OwnerRoute></PageErrorBoundary>} />
+              <Route path="/debts"       element={<PageErrorBoundary><DebtsRoute><DebtsPage /></DebtsRoute></PageErrorBoundary>} />
+              <Route path="/debts/:id"   element={<PageErrorBoundary><DebtsRoute><DebtStatementPage /></DebtsRoute></PageErrorBoundary>} />
               <Route path="/expenses"    element={<PageErrorBoundary><ProtectedRoute resource="expenses"><ExpensesPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/attendance"  element={<PageErrorBoundary><ProtectedRoute resource="attendance"><AttendancePage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/permissions" element={<PageErrorBoundary><ProtectedRoute resource="permissions"><PermissionsPage /></ProtectedRoute></PageErrorBoundary>} />

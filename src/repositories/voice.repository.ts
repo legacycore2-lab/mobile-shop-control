@@ -42,5 +42,5 @@ export const voiceRepository = {
 
   /** Same, for "ليا و عليا": no names or balances are sent with the request. */
   askDebtPass: (today: string, _context: null, fallback: boolean) =>
-    requestPass('voice-debts', { today, fallback }, 'الإضافة بالصوت هنا للمالك بس'),
+    requestPass('voice-debts', { today, fallback }, 'الإضافة بالصوت هنا للمالك والمدير بس'),
 }

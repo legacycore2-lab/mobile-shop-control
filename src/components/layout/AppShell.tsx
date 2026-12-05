@@ -13,12 +13,13 @@ import {
 import { cn } from '@/lib/cn'
 import { useAlertCount, useStockNotifications } from '@/hooks/useNotifications'
 import { usePermissions } from '@/hooks/usePermissions'
+import { canUseDebts } from '@/constants/debtRoles'
 import { useNewOrdersCount } from '@/hooks/useCatalogOrders'
 import { NotificationsBell } from '@/components/notifications/NotificationsBell'
 import type { Resource } from '@/lib/permissions'
 
 // ── Nav items ─────────────────────────────────────────────────────────────────
-const NAV: { to: string; icon: React.ElementType; label: string; end?: boolean; resource: Resource; ownerOnly?: boolean }[] = [
+const NAV: { to: string; icon: React.ElementType; label: string; end?: boolean; resource: Resource; debtsOnly?: boolean }[] = [
   { to: '/',            icon: LayoutDashboard, label: 'الرئيسية',          end: true, resource: 'dashboard'   },
   { to: '/devices',     icon: Smartphone,      label: 'الأجهزة',                      resource: 'devices'     },
   { to: '/stock-reconcile', icon: ScanLine,     label: 'مطابقة المخزون',               resource: 'devices'     },
@@ -37,7 +38,7 @@ const NAV: { to: string; icon: React.ElementType; label: string; end?: boolean; 
   { to: '/reports',     icon: BarChart3,       label: 'التقارير',                     resource: 'reports'     },
   { to: '/daily-close', icon: CalendarCheck,  label: 'إقفال اليوم',                  resource: 'reports'     },
   { to: '/ledger',      icon: BookOpen,        label: 'الحسابات',                     resource: 'ledger'      },
-  { to: '/debts',       icon: HandCoins,       label: 'ليا و عليا',                   resource: 'ledger', ownerOnly: true },
+  { to: '/debts',       icon: HandCoins,       label: 'ليا و عليا',                   resource: 'ledger', debtsOnly: true },
   { to: '/audit',       icon: Shield,          label: 'سجل العمليات',                 resource: 'audit'       },
   { to: '/import',      icon: FileUp,          label: 'استيراد البيانات',             resource: 'import'      },
   { to: '/settings',    icon: Settings,        label: 'الإعدادات',                    resource: 'settings'    },
@@ -141,7 +142,7 @@ export function AppShell() {
   const alertCount = useAlertCount()
   const newOrders  = useNewOrdersCount(perm.canView('orders'))
 
-  const visibleNav = NAV.filter(n => n.ownerOnly ? profile?.role === 'owner' : perm.canView(n.resource))
+  const visibleNav = NAV.filter(n => n.debtsOnly ? canUseDebts(profile?.role) : perm.canView(n.resource))
 
   // ── Tab management ────────────────────────────────────────────────────────
   const currentNavItem = useCallback((path: string) =>
