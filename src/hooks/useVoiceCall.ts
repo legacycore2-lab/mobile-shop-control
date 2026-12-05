@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { openAudio } from '@/lib/voice/liveAudio'
 import { voiceRepository } from '@/repositories/voice.repository'
-import type { HeardInvoice, VoiceCatalog } from '@/lib/voice/types'
+import type { HeardInvoice, VoiceCatalog, VoicePass } from '@/lib/voice/types'
 
 const ADDRESS =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained'
@@ -18,32 +18,44 @@ type Message = {
     interrupted?: boolean
     turnComplete?: boolean
   }
-  toolCall?: { functionCalls?: { id: string; name: string; args?: HeardInvoice }[] }
+  toolCall?: { functionCalls?: { id: string; name: string; args?: unknown }[] }
 }
 
 export type CallState = 'off' | 'connecting' | 'on'
 
-/** A live spoken conversation about one purchase invoice. It never saves anything. */
-export function useVoiceCall(
-  /** called every time the model sends the invoice, while the person is still talking */
+/** What a call fills: the model's function name and where its one-use pass comes from. */
+export interface VoiceSource<C> {
+  tool:    string
+  askPass: (today: string, context: C, fallback: boolean) => Promise<VoicePass>
+}
+
+const PURCHASE: VoiceSource<VoiceCatalog> = { tool: 'set_invoice', askPass: voiceRepository.askPass }
+
+/** A live spoken conversation that fills a form. It never saves anything. */
+export function useVoiceCall<T extends { reply?: string } = HeardInvoice, C = VoiceCatalog>(
+  /** called every time the model sends the form, while the person is still talking */
   /** returns what is still missing, which goes back to the model */
-  onInvoice: (heard: HeardInvoice) => string[],
+  onInvoice: (heard: T) => string[],
   /** called once when the call ends */
   onEnd: () => void,
   onFail: (message: string) => void,
+  source: VoiceSource<C> = PURCHASE as unknown as VoiceSource<C>,
 ) {
   const [state, setState] = useState<CallState>('off')
   const [heard, setHeard] = useState('')
   const [reply, setReply] = useState('')
   const hangUp = useRef<(() => void) | null>(null)
   const handlers = useRef({ onInvoice, onEnd, onFail })
+  const sourceRef = useRef(source)
   useEffect(() => {
     handlers.current = { onInvoice, onEnd, onFail }
+    sourceRef.current = source
   })
 
   const stop = useCallback(() => hangUp.current?.(), [])
 
-  const start = useCallback(async (today: string, data: VoiceCatalog) => {
+  const start = useCallback(async (today: string, data: C) => {
+    const { tool, askPass } = sourceRef.current
     if (hangUp.current) return
     let over = false
     let socket: WebSocket | null = null
@@ -77,7 +89,7 @@ export function useVoiceCall(
       (opened) => (over ? opened.close() : (audio = opened), true),
       () => false,
     )
-    const asking = voiceRepository.askPass(today, data, false)
+    const asking = askPass(today, data, false)
     if (!(await opening)) return end('مقدرتش أفتح المايك. اسمح للتطبيق يستخدمه من إعدادات المتصفح')
     const first = await asking
     if (over) return
@@ -101,7 +113,7 @@ export function useVoiceCall(
         ws.onclose = ws.onmessage = null
         ws.close()
         if (!mayFallBack) return end(message)
-        const again = await voiceRepository.askPass(today, data, true)
+        const again = await askPass(today, data, true)
         if (!over) connect(again, false)
       }
       const waiting = setTimeout(() => void failed('المكالمة ما بدأتش، جرّب تاني'), CONNECT_MS)
@@ -139,11 +151,12 @@ export function useVoiceCall(
         }
         if (content?.turnComplete) fresh = true
         for (const call of m.toolCall?.functionCalls ?? []) {
-          const ok = call.name === 'set_invoice' && Boolean(call.args)
+          const ok = call.name === tool && Boolean(call.args)
           let missing: string[] = []
           if (ok) {
-            missing = handlers.current.onInvoice(call.args!)
-            setReply(String(call.args!.reply ?? ''))
+            const args = call.args as T
+            missing = handlers.current.onInvoice(args)
+            setReply(String(args.reply ?? ''))
           }
           send({
             toolResponse: {

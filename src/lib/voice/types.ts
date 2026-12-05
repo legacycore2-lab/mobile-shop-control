@@ -1,3 +1,8 @@
+/** The answer to asking for a call: a one-use pass, or why not. */
+export type VoicePass =
+  | { token: string; model: string; error: undefined }
+  | { token: undefined; model: undefined; error: string }
+
 /** What the model heard, as text. Nothing here is trusted until the person checks the form. */
 export interface HeardDevice {
   brand?: string; model?: string; storage?: string; color?: string; condition?: string

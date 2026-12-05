@@ -10,6 +10,7 @@ import { DebtSection } from './DebtSection'
 import { PayDebtModal } from './PayDebtModal'
 import { RecentActivity } from './RecentActivity'
 import { SummaryCards } from './SummaryCards'
+import { VoiceDebts } from './VoiceDebts'
 
 type Dialog =
   | { type: 'form'; direction: DebtDirection; debt: Debt | null }
@@ -41,6 +42,8 @@ export function DebtsPage() {
       </div>
 
       <SummaryCards overview={data} />
+
+      <VoiceDebts />
 
       {sections.map(s => (
         <DebtSection key={s.direction} {...s}

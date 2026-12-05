@@ -39,6 +39,20 @@ export interface DebtActivity {
   at:        string
 }
 
+/** What the voice model heard. Nothing is saved until the person confirms it. */
+export interface HeardDebts {
+  reply?: string
+  debts?: {
+    direction?: string; party_name?: string; amount?: number; due_date?: string; notes?: string
+  }[]
+}
+
+export interface VoiceDebt {
+  direction: DebtDirection | ''
+  form:      { party_name: string; amount: string; due_date: string; notes: string }
+  missing:   string[]
+}
+
 export interface DebtOverview {
   receivables: Debt[]
   payables:    Debt[]

@@ -1,6 +1,6 @@
 // src/repositories/voice.repository.ts
 import { supabase } from '@/lib/supabase'
-import type { VoiceBrand, VoiceCatalog } from '@/lib/voice/types'
+import type { VoiceBrand, VoiceCatalog, VoicePass } from '@/lib/voice/types'
 
 const ERRORS: Record<string, string> = {
   forbidden: 'حسابك مالوش صلاحية إضافة مشتريات',
@@ -8,6 +8,21 @@ const ERRORS: Record<string, string> = {
   live_off:  'الصوت لسه مقفول: لازم سر VOICE_LIVE يبقى true على السيرفر',
   quota:     'خدمة الصوت وصلت للحد المسموح. جرّب بعد شوية',
   busy:      'خدمة الصوت مشغولة. جرّب تاني',
+}
+
+async function requestPass(fn: string, body: object, forbidden = ERRORS.forbidden): Promise<VoicePass> {
+  const res = await supabase.functions.invoke<{ token?: string; model?: string }>(fn, { body })
+  const { token, model } = res.data ?? {}
+  if (!res.error && token && model) return { token, model, error: undefined }
+  let code = ''
+  try {
+    const response = (res.error as { context?: Response } | null)?.context
+    code = ((await response?.json()) as { error?: string } | undefined)?.error ?? ''
+  } catch {
+    code = ''
+  }
+  const error = code === 'forbidden' ? forbidden : ERRORS[code] ?? 'ما قدرتش أبدأ المكالمة، جرّب تاني'
+  return { token: undefined, model: undefined, error }
 }
 
 export const voiceRepository = {
@@ -22,19 +37,10 @@ export const voiceRepository = {
   },
 
   /** A one-use pass for a live call. */
-  askPass: async (today: string, context: VoiceCatalog, fallback: boolean) => {
-    const res = await supabase.functions.invoke<{ token?: string; model?: string }>('voice-purchase', {
-      body: { today, context, fallback },
-    })
-    const { token, model } = res.data ?? {}
-    if (!res.error && token && model) return { token, model, error: undefined }
-    let code = ''
-    try {
-      const response = (res.error as { context?: Response } | null)?.context
-      code = ((await response?.json()) as { error?: string } | undefined)?.error ?? ''
-    } catch {
-      code = ''
-    }
-    return { token: undefined, model: undefined, error: ERRORS[code] ?? 'ما قدرتش أبدأ المكالمة، جرّب تاني' }
-  },
+  askPass: (today: string, context: VoiceCatalog, fallback: boolean) =>
+    requestPass('voice-purchase', { today, context, fallback }),
+
+  /** Same, for "ليا و عليا": no names or balances are sent with the request. */
+  askDebtPass: (today: string, _context: null, fallback: boolean) =>
+    requestPass('voice-debts', { today, fallback }, 'الإضافة بالصوت هنا للمالك بس'),
 }
