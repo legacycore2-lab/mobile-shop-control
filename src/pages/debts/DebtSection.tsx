@@ -1,5 +1,6 @@
 // src/pages/debts/DebtSection.tsx
 import { Check, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 import { fmtCurrency } from '@/lib/fmt'
 import type { Debt, DebtDirection } from '@/types/debts'
@@ -40,6 +41,15 @@ function RowActions({ debt, onPay, onEdit, onDelete }: RowActionsProps) {
 function StatusPill({ debt }: { debt: Debt }) {
   const { label, cls } = STATUS_STYLE[debt.status]
   return <span className={cn('inline-block rounded-full px-3 py-1 text-xs font-semibold', cls)}>{label}</span>
+}
+
+function PartyLink({ debt }: { debt: Debt }) {
+  return (
+    <Link to={`/debts/${debt.id}`} title="كشف الحساب"
+      className="font-semibold text-blue-700 hover:underline dark:text-blue-400">
+      {debt.party_name}
+    </Link>
+  )
 }
 
 function Amount({ debt }: { debt: Debt }) {
@@ -85,7 +95,7 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
                 {debts.map((d, i) => (
                   <tr key={d.id}>
                     <td className={cell}>{i + 1}</td>
-                    <td className={cn(cell, 'font-semibold')}>{d.party_name}</td>
+                    <td className={cell}><PartyLink debt={d} /></td>
                     <td className={cell}>{d.notes ?? '—'}</td>
                     <td className={cell}><Amount debt={d} /></td>
                     <td className={cell}>{d.due_date ?? '—'}</td>
@@ -102,7 +112,7 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
             {debts.map(d => (
               <li key={d.id} className="space-y-2 p-3">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-semibold text-gray-900 dark:text-white">{d.party_name}</p>
+                  <PartyLink debt={d} />
                   <StatusPill debt={d} />
                 </div>
                 {d.notes && <p className="text-sm text-gray-600 dark:text-gray-400">{d.notes}</p>}

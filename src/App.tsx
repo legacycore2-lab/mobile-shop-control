@@ -30,6 +30,7 @@ const AuditLogsPage      = lazy(() => import('@/pages/audit/AuditLogsPage').then
 const LedgerPage         = lazy(() => import('@/pages/payments/LedgerPage').then(m => ({ default: m.LedgerPage })))
 const PartyStatementPage = lazy(() => import('@/pages/payments/PartyStatementPage').then(m => ({ default: m.PartyStatementPage })))
 const DebtsPage          = lazy(() => import('@/pages/debts/DebtsPage').then(m => ({ default: m.DebtsPage })))
+const DebtStatementPage  = lazy(() => import('@/pages/debts/DebtStatementPage').then(m => ({ default: m.DebtStatementPage })))
 const ImportPage         = lazy(() => import('@/pages/import/ImportPage').then(m => ({ default: m.ImportPage })))
 const ExpensesPage       = lazy(() => import('@/pages/expenses/ExpensesPage').then(m => ({ default: m.ExpensesPage })))
 const AttendancePage     = lazy(() => import('@/pages/attendance/AttendancePage').then(m => ({ default: m.AttendancePage })))
@@ -162,6 +163,7 @@ function Guard() {
               <Route path="/ledger"      element={<PageErrorBoundary><ProtectedRoute resource="ledger"><LedgerPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/ledger/:type/:id" element={<PageErrorBoundary><ProtectedRoute resource="ledger"><PartyStatementPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/debts"       element={<PageErrorBoundary><OwnerRoute><DebtsPage /></OwnerRoute></PageErrorBoundary>} />
+              <Route path="/debts/:id"   element={<PageErrorBoundary><OwnerRoute><DebtStatementPage /></OwnerRoute></PageErrorBoundary>} />
               <Route path="/expenses"    element={<PageErrorBoundary><ProtectedRoute resource="expenses"><ExpensesPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/attendance"  element={<PageErrorBoundary><ProtectedRoute resource="attendance"><AttendancePage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/permissions" element={<PageErrorBoundary><ProtectedRoute resource="permissions"><PermissionsPage /></ProtectedRoute></PageErrorBoundary>} />
