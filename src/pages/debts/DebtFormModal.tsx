@@ -42,14 +42,14 @@ export function DebtFormModal({ direction, debt, onClose }: DebtFormModalProps) 
       <label className={label}>{text.party}
         <input className={INPUT_CLS} value={form.party_name} onChange={set('party_name')} autoFocus />
       </label>
+      <label className={label}>البيان (سبب المديونية)
+        <input className={INPUT_CLS} value={form.notes} onChange={set('notes')} />
+      </label>
       <label className={label}>المبلغ
         <input className={INPUT_CLS} type="number" min="0.01" step="0.01" value={form.amount} onChange={set('amount')} />
       </label>
       <label className={label}>تاريخ الاستحقاق
         <input className={INPUT_CLS} type="date" value={form.due_date} onChange={set('due_date')} />
-      </label>
-      <label className={label}>ملاحظات
-        <input className={INPUT_CLS} value={form.notes} onChange={set('notes')} />
       </label>
     </ModalShell>
   )

@@ -76,7 +76,7 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-gray-800/50 dark:text-gray-400">
                 <tr>
-                  {['#', text.party, 'المبلغ', 'تاريخ الاستحقاق', 'الحالة', 'ملاحظات', 'إجراءات'].map(h => (
+                  {['#', text.party, 'البيان', 'المبلغ', 'تاريخ الاستحقاق', 'الحالة', 'إجراءات'].map(h => (
                     <th key={h} className={cell}>{h}</th>
                   ))}
                 </tr>
@@ -86,10 +86,10 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
                   <tr key={d.id}>
                     <td className={cell}>{i + 1}</td>
                     <td className={cn(cell, 'font-semibold')}>{d.party_name}</td>
+                    <td className={cell}>{d.notes ?? '—'}</td>
                     <td className={cell}><Amount debt={d} /></td>
                     <td className={cell}>{d.due_date ?? '—'}</td>
                     <td className={cell}><StatusPill debt={d} /></td>
-                    <td className={cell}>{d.notes ?? '—'}</td>
                     <td className={cell}><RowActions debt={d} {...actions} /></td>
                   </tr>
                 ))}
@@ -105,9 +105,10 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
                   <p className="font-semibold text-gray-900 dark:text-white">{d.party_name}</p>
                   <StatusPill debt={d} />
                 </div>
+                {d.notes && <p className="text-sm text-gray-600 dark:text-gray-400">{d.notes}</p>}
                 <Amount debt={d} />
                 <p className="text-xs text-gray-500">
-                  {d.due_date ?? 'بدون تاريخ'}{d.notes ? ` · ${d.notes}` : ''}
+                  {d.due_date ?? 'بدون تاريخ'}
                 </p>
                 <RowActions debt={d} {...actions} />
               </li>
