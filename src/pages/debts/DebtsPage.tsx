@@ -1,9 +1,10 @@
 // src/pages/debts/DebtsPage.tsx
 import { useState } from 'react'
 import { Coins } from 'lucide-react'
-import { ConfirmModal } from '@/components/ui/ConfirmModal'
+import { PasswordConfirmModal } from '@/components/ui/PasswordConfirmModal'
 import { useDebtOverview, useDeleteDebt } from '@/hooks/useDebts'
 import { friendlyDbError } from '@/lib/errors'
+import { fmtCurrency } from '@/lib/fmt'
 import type { Debt, DebtDirection } from '@/types/debts'
 import { DebtFormModal } from './DebtFormModal'
 import { DebtSection } from './DebtSection'
@@ -41,6 +42,8 @@ export function DebtsPage() {
         </div>
       </div>
 
+      {remove.error && <p role="alert" className="text-sm text-red-600">{friendlyDbError(remove.error)}</p>}
+
       <SummaryCards overview={data} />
 
       <VoiceDebts />
@@ -59,15 +62,11 @@ export function DebtsPage() {
       {dialog?.type === 'form' && <DebtFormModal direction={dialog.direction} debt={dialog.debt} onClose={close} />}
       {dialog?.type === 'pay' && <PayDebtModal debt={dialog.debt} onClose={close} />}
       {dialog?.type === 'delete' && (
-        <ConfirmModal
-          title="حذف"
-          message={remove.error
-            ? friendlyDbError(remove.error)
-            : `حذف "${dialog.debt.party_name}" وكل دفعاته؟ لا يمكن التراجع.`}
-          confirmText="حذف"
-          loading={remove.isPending}
-          onConfirm={() => remove.mutate(dialog.debt.id, { onSuccess: close })}
-          onCancel={close}
+        <PasswordConfirmModal
+          title="حذف نهائي"
+          description={`"${dialog.debt.party_name}" — ${fmtCurrency(dialog.debt.amount)} وكل دفعاته، ومش هيرجع`}
+          onConfirm={() => { remove.mutate(dialog.debt.id); close() }}
+          onClose={close}
         />
       )}
     </div>
