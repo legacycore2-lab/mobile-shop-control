@@ -29,6 +29,7 @@ const SettingsPage       = lazy(() => import('@/pages/settings/SettingsPage').th
 const AuditLogsPage      = lazy(() => import('@/pages/audit/AuditLogsPage').then(m => ({ default: m.AuditLogsPage })))
 const LedgerPage         = lazy(() => import('@/pages/payments/LedgerPage').then(m => ({ default: m.LedgerPage })))
 const PartyStatementPage = lazy(() => import('@/pages/payments/PartyStatementPage').then(m => ({ default: m.PartyStatementPage })))
+const DebtsPage          = lazy(() => import('@/pages/debts/DebtsPage').then(m => ({ default: m.DebtsPage })))
 const ImportPage         = lazy(() => import('@/pages/import/ImportPage').then(m => ({ default: m.ImportPage })))
 const ExpensesPage       = lazy(() => import('@/pages/expenses/ExpensesPage').then(m => ({ default: m.ExpensesPage })))
 const AttendancePage     = lazy(() => import('@/pages/attendance/AttendancePage').then(m => ({ default: m.AttendancePage })))
@@ -104,6 +105,12 @@ function ProtectedRoute({
   return <>{children}</>
 }
 
+// ── Owner-only Route Guard ────────────────────────────────────────────────────
+function OwnerRoute({ children }: { children: React.ReactNode }) {
+  const { profile } = useAuth()
+  return profile?.role === 'owner' ? <>{children}</> : <Navigate to="/" replace />
+}
+
 // ── Guard ─────────────────────────────────────────────────────────────────────
 function Guard() {
   const { session, profile, loading } = useAuth()
@@ -154,6 +161,7 @@ function Guard() {
               <Route path="/audit"       element={<PageErrorBoundary><ProtectedRoute resource="audit"><AuditLogsPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/ledger"      element={<PageErrorBoundary><ProtectedRoute resource="ledger"><LedgerPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/ledger/:type/:id" element={<PageErrorBoundary><ProtectedRoute resource="ledger"><PartyStatementPage /></ProtectedRoute></PageErrorBoundary>} />
+              <Route path="/debts"       element={<PageErrorBoundary><OwnerRoute><DebtsPage /></OwnerRoute></PageErrorBoundary>} />
               <Route path="/expenses"    element={<PageErrorBoundary><ProtectedRoute resource="expenses"><ExpensesPage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/attendance"  element={<PageErrorBoundary><ProtectedRoute resource="attendance"><AttendancePage /></ProtectedRoute></PageErrorBoundary>} />
               <Route path="/permissions" element={<PageErrorBoundary><ProtectedRoute resource="permissions"><PermissionsPage /></ProtectedRoute></PageErrorBoundary>} />
