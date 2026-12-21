@@ -606,10 +606,10 @@ export function EditPurchaseModal({
             <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات الفاتورة</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className={labelCls}>المورد <span className="text-red-500">*</span></label>
+                <label className={labelCls}>{suppliers.find(s => s.id === supplierId)?.is_individual ? 'الشخص (البائع)' : 'المورد'} <span className="text-red-500">*</span></label>
                 <select value={supplierId} onChange={e => setSupplierId(e.target.value)} className={inputCls + ' cursor-pointer'}>
                   <option value="">اختر المورد</option>
-                  {suppliers.filter(s => s.is_active).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                  {suppliers.filter(s => s.id === supplierId || (s.is_active && !s.is_individual)).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
               <div className="flex flex-col gap-1.5">

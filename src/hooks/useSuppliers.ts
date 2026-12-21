@@ -37,6 +37,14 @@ export function useCreateSupplier() {
   })
 }
 
+export function useIndividualSeller() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: suppliersService.findOrCreateIndividual,
+    onSuccess:  () => qc.invalidateQueries({ queryKey: KEYS.all }),
+  })
+}
+
 export function useUpdateSupplier() {
   const qc = useQueryClient()
   return useMutation({

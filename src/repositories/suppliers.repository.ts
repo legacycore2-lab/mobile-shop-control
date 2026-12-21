@@ -26,6 +26,19 @@ export const suppliersRepository = {
     return data as Supplier | null
   },
 
+  findIndividual: async (name: string, phone: string): Promise<Supplier | null> => {
+    const { data, error } = await supabase
+      .from('suppliers')
+      .select('*')
+      .eq('is_individual', true)
+      .eq('name', name)
+      .eq('phone', phone)
+      .limit(1)
+      .maybeSingle()
+    if (error) throw error
+    return data as Supplier | null
+  },
+
   create: async (payload: SupplierInsert): Promise<Supplier> => {
     const { data, error } = await supabase
       .from('suppliers')

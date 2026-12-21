@@ -525,7 +525,7 @@ export function ProductModal({ product, onClose }: {
                     <select value={form.default_supplier_id} onChange={e => set('default_supplier_id', e.target.value)}
                       className={inputCls + ' cursor-pointer'}>
                       <option value="">بدون مورد افتراضي</option>
-                      {suppliers.filter(s => s.is_active).map(s => (
+                      {suppliers.filter(s => s.is_active && !s.is_individual).map(s => (
                         <option key={s.id} value={s.id}>{s.name}</option>
                       ))}
                     </select>

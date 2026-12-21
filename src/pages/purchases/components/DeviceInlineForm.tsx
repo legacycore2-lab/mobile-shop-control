@@ -61,15 +61,18 @@ export interface DeviceFormHandle {
   focus: () => void
 }
 
+/** The draft invoice a device goes into, and who it was bought from. */
+export interface DraftInvoice { invoiceId: string; supplierId: string }
+
 /** What the card still needs before it can be added, and the IMEIs typed in it. */
 export interface DeviceCheck { missing: string[]; imeis: string[] }
 
 export function AddDeviceInlineForm({
-  supplierId,
+  sellerReady,
   onAdded,
   onCancel,
   userId,
-  ensureInvoiceId,
+  ensureInvoice,
   initial,
   newModel,
   notSaid = [],
@@ -77,12 +80,13 @@ export function AddDeviceInlineForm({
   onCheck,
   autoFocus = true,
 }: {
-  supplierId: string
+  /** supplier chosen, or the person's name and phone typed */
+  sellerReady: boolean
   onAdded: (line: InvoiceDeviceLine & { label: string }) => void
   onCancel: () => void
   userId: string
-  /** ينشئ فاتورة المسودة عند الحاجة ويعيد رقمها — الجهاز لا يُنشأ بدونها */
-  ensureInvoiceId: () => Promise<string>
+  /** ينشئ فاتورة المسودة عند الحاجة — الجهاز لا يُنشأ بدونها */
+  ensureInvoice: () => Promise<DraftInvoice>
   /** values heard by voice; the IMEI is still scanned here */
   initial?: VoiceDevice['form']
   newModel?: VoiceDevice['newModel']
@@ -197,12 +201,13 @@ export function AddDeviceInlineForm({
       validate.required(form.model_id,   'الموديل'),
       validate.imei(form.imei1),
       validate.positive(form.cost_price, 'سعر الشراء'),
-      !supplierId ? 'اختر المورد أولاً' : null,
+      !sellerReady ? 'حدد المورد أو الشخص أولاً' : null,
     )
     if (err) { setError(err); return false }
 
     setSaving(true)
     try {
+      const draft = await ensureInvoice()
       const deviceForm: DeviceFormData = {
         imei1:           form.imei1.trim(),
         imei2:           form.imei2.trim(),
@@ -213,7 +218,7 @@ export function AddDeviceInlineForm({
         color:           form.color.trim(),
         condition:       form.condition,
         battery_health:  form.battery_health ? Number(form.battery_health) : null,
-        supplier_id:     supplierId,
+        supplier_id:     draft.supplierId,
         purchase_date:   new Date().toISOString().split('T')[0],
         cost_price:      Number(form.cost_price),
         selling_price:   form.selling_price ? Number(form.selling_price) : 0,
@@ -221,7 +226,7 @@ export function AddDeviceInlineForm({
         location:        '',
         notes:           form.notes.trim(),
         added_by:        userId,
-        purchase_invoice_id: await ensureInvoiceId(),
+        purchase_invoice_id: draft.invoiceId,
       }
       const device = await createDevice.mutateAsync(deviceForm)
 

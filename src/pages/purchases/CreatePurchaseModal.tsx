@@ -8,14 +8,15 @@ import {
 import { BarcodeScanner, useUsbScanner } from '@/components/shared/BarcodeScanner'
 import { LabelPrintModal, type LabelData } from './LabelPrintModal'
 import { useCreatePurchase, useConfirmPurchase, useCreatePurchaseShell, useFinalizePurchaseShell } from '@/hooks/usePurchases'
-import { useSuppliers, useCreateSupplier } from '@/hooks/useSuppliers'
+import { useSuppliers, useCreateSupplier, useIndividualSeller } from '@/hooks/useSuppliers'
 import { useProducts } from '@/hooks/useProducts'
 import { useBrands, useModelsByBrand, useCreateDevice, useCreateBrand, useCreateModel } from '@/hooks/useDevices'
 import { useProductCategories, useCreateProduct, useCreateCategory } from '@/hooks/useProducts'
 import type { DeviceFormData } from '@/services/devices.service'
 import type { SupplierFormData } from '@/services/suppliers.service'
 import type { ProductFormData } from '@/services/products.service'
-import { AddDeviceInlineForm } from './components/DeviceInlineForm'
+import { AddDeviceInlineForm, type DraftInvoice } from './components/DeviceInlineForm'
+import { SellerField, type PersonSeller, type SellerType } from './components/SellerField'
 import { AddProductInlineForm } from './components/ProductInlineForm'
 import { VoiceBar } from './components/VoiceBar'
 import { VoiceDeviceList } from './components/VoiceDeviceList'
@@ -33,7 +34,8 @@ type AddedDevice = InvoiceDeviceLine & { label: string }
 
 export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   const { profile }              = useAuth()
-  const { data: suppliers = [] } = useSuppliers()
+  const { data: parties = [] }   = useSuppliers()
+  const suppliers = parties.filter(s => !s.is_individual)
   const { data: products  = [] } = useProducts()
   const createMutation   = useCreatePurchase()
   const shellMutation    = useCreatePurchaseShell()
@@ -42,6 +44,12 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   const confirmMutation  = useConfirmPurchase()
 
   const [supplierId,    setSupplierId]    = useState('')
+  const [sellerType,    setSellerType]    = useState<SellerType>('supplier')
+  const [person,        setPerson]        = useState<PersonSeller>({ name: '', phone: '' })
+  const individualMutation = useIndividualSeller()
+  const sellerReady = sellerType === 'supplier'
+    ? !!supplierId
+    : !!person.name.trim() && !!person.phone.trim()
   const [showAddSupplier, setShowAddSupplier] = useState(false)
   const [newSupName,      setNewSupName]      = useState('')
   const [newSupPhone,     setNewSupPhone]     = useState('')
@@ -74,7 +82,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
   const [confirmedPaid, setConfirmedPaid] = useState<string | null>(null)
   const paidField = useRef<HTMLDivElement>(null)
   /** two cards added at once must share one draft invoice */
-  const shellRequest = useRef<Promise<string> | null>(null)
+  const shellRequest = useRef<Promise<DraftInvoice> | null>(null)
   /** what the invoice held before the call: each update is applied on top of it, so nothing repeats */
   const voiceBase = useRef({ call: 0, devices: [] as VoiceDevice[], lines: [] as InvoiceProductLine[], spokeProducts: false })
   const deviceArea = useRef<HTMLDivElement>(null)
@@ -102,7 +110,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     const base = voiceBase.current
     const notes_: string[] = []
     // once a draft exists its devices belong to the chosen supplier
-    if (heard.supplier && !shellId) {
+    if (heard.supplier && !shellId && sellerType === 'person') {
+      setPerson(p => ({ ...p, name: heard.supplier ?? p.name }))
+    } else if (heard.supplier && !shellId) {
       const supplier = findByName(suppliers.filter(s => s.is_active), heard.supplier)
       if (supplier) setSupplierId(supplier.id)
       else notes_.push(`المورد «${heard.supplier}» مش في القايمة، اختاره أو ضيفه`)
@@ -178,17 +188,47 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     } finally { setSupSaving(false) }
   }
 
-  /** ينشئ فاتورة المسودة أول مرة فقط، ويعيد رقمها */
-  async function ensureInvoiceId(): Promise<string> {
-    if (shellId) return shellId
-    if (!supplierId) throw new Error('اختر المورد أولاً')
-    shellRequest.current ??= shellMutation
-      .mutateAsync({ supplierId, invoiceDate, createdBy: profile?.id ?? '' })
-      .then(
-        inv => { setShellId(inv.id); return inv.id },
-        (e: unknown) => { shellRequest.current = null; throw e },
-      )
-    return shellRequest.current
+  /** رقم الطرف اللي بنشتري منه؛ الشخص العادي يتسجل هنا أول مرة */
+  async function resolveSellerId(): Promise<string> {
+    if (sellerType === 'supplier') {
+      if (!supplierId) throw new Error('اختر المورد أولاً')
+      return supplierId
+    }
+    const seller = await individualMutation.mutateAsync({ ...person, created_by: profile?.id ?? '' })
+    return seller.id
+  }
+
+  async function createShell(): Promise<DraftInvoice> {
+    const sellerId = await resolveSellerId()
+    const invoice  = await shellMutation.mutateAsync({ supplierId: sellerId, invoiceDate, createdBy: profile?.id ?? '' })
+    setShellId(invoice.id)
+    return { invoiceId: invoice.id, supplierId: sellerId }
+  }
+
+  /** ينشئ فاتورة المسودة أول مرة فقط */
+  async function ensureInvoice(): Promise<DraftInvoice> {
+    shellRequest.current ??= createShell().catch((e: unknown) => { shellRequest.current = null; throw e })
+    const draft = await shellRequest.current
+    // المورد ممكن يتغير بعد المسودة؛ الشخص بيتقفل
+    return sellerType === 'supplier' && supplierId ? { ...draft, supplierId } : draft
+  }
+
+  async function savePurchase() {
+    if (!deviceLines.length && !productLines.length)
+      throw new Error('يجب إضافة جهاز أو منتج واحد على الأقل')
+    const payload = {
+      supplier_id:   await resolveSellerId(),
+      invoice_date:  invoiceDate,
+      paid_amount:   Number(paidAmount)  || 0,
+      discount:      Number(discount)    || 0,
+      notes,
+      created_by:    profile?.id         ?? '',
+      device_lines:  deviceLines.map(({ device_id, cost_price }) => ({ device_id, cost_price })),
+      product_lines: productLines,
+    }
+    return shellId
+      ? finalizeMutation.mutateAsync({ invoiceId: shellId, form: payload })
+      : createMutation.mutateAsync(payload)
   }
 
   function handleDeviceAdded(line: AddedDevice) {
@@ -283,18 +323,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
     if (holdForPaid()) return
     try {
-      const payload = {
-        supplier_id:   supplierId,
-        invoice_date:  invoiceDate,
-        paid_amount:   Number(paidAmount)  || 0,
-        discount:      Number(discount)    || 0,
-        notes,
-        created_by:    profile?.id         ?? '',
-        device_lines:  deviceLines.map(({ device_id, cost_price }) => ({ device_id, cost_price })),
-        product_lines: productLines,
-      }
-      if (shellId) await finalizeMutation.mutateAsync({ invoiceId: shellId, form: payload })
-      else         await createMutation.mutateAsync(payload)
+      await savePurchase()
       onClose()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'حدث خطأ')
@@ -308,19 +337,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
     if (voiceDevices.length) return setError('فيه أجهزة من الصوت لسه ما اتضافتش. سكان الـ IMEI وضيفها أو الغيها')
     if (holdForPaid()) return
     try {
-      const payload = {
-        supplier_id:   supplierId,
-        invoice_date:  invoiceDate,
-        paid_amount:   Number(paidAmount)  || 0,
-        discount:      Number(discount)    || 0,
-        notes,
-        created_by:    profile?.id         ?? '',
-        device_lines:  deviceLines.map(({ device_id, cost_price }) => ({ device_id, cost_price })),
-        product_lines: productLines,
-      }
-      const inv = shellId
-        ? await finalizeMutation.mutateAsync({ invoiceId: shellId, form: payload })
-        : await createMutation.mutateAsync(payload)
+      const inv = await savePurchase()
       if (inv?.id) {
         await confirmMutation.mutateAsync(inv.id)
       }
@@ -329,6 +346,8 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
       setError(err instanceof Error ? err.message : 'حدث خطأ')
     }
   }
+
+  const saving = createMutation.isPending || finalizeMutation.isPending || confirmMutation.isPending || individualMutation.isPending
 
   const inputCls = 'h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
   const labelCls = 'text-sm font-semibold text-gray-700 dark:text-gray-300'
@@ -342,7 +361,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <div>
             <h2 className="text-base font-bold text-gray-900 dark:text-white">فاتورة شراء جديدة</h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">أجهزة ومنتجات من الموردين</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">أجهزة ومنتجات من مورد أو شخص عادي</p>
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-1.5 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5">
@@ -388,7 +407,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
             ))}
             {voiceDevices.length > 0 && (
               <div role="status" className="text-sm font-semibold text-amber-700 dark:text-amber-400">
-                <p>أجهزة من الصوت لسه محتاجة IMEI: {voiceDevices.length}{!supplierId && ' (اختر المورد الأول)'}</p>
+                <p>أجهزة من الصوت لسه محتاجة IMEI: {voiceDevices.length}{!sellerReady && ' (حدد المورد أو الشخص الأول)'}</p>
               </div>
             )}
 
@@ -396,7 +415,11 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
             <div>
               <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات الفاتورة</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <SellerField type={sellerType} onTypeChange={setSellerType}
+                  person={person} onPersonChange={setPerson}
+                  locked={!!shellId || shellMutation.isPending || individualMutation.isPending}
+                  inputCls={inputCls} labelCls={labelCls}>
+                <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>المورد <span className="text-red-500">*</span></label>
                   <div className="flex gap-2">
                     <select value={supplierId} onChange={e => setSupplierId(e.target.value)}
@@ -458,6 +481,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                     </div>
                   )}
                 </div>
+                </SellerField>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>تاريخ الفاتورة <span className="text-red-500">*</span></label>
                   <input type="date" value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)}
@@ -519,9 +543,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
               {/* ── Devices tab ── */}
               {/* hidden, not removed: typed IMEIs survive a look at the other tab */}
                 <div className={cn('space-y-3', tab !== 'devices' && 'hidden')}>
-                  {!supplierId && !deviceFormShown ? (
+                  {!sellerReady && !deviceFormShown ? (
                     <div className="py-6 text-center text-gray-400 dark:text-gray-600 text-sm">
-                      اختر المورد أولاً لإضافة الأجهزة
+                      {sellerType === 'supplier' ? 'اختر المورد أولاً لإضافة الأجهزة' : 'اكتب اسم الشخص ورقم تليفونه أولاً لإضافة الأجهزة'}
                     </div>
                   ) : (
                     <>
@@ -579,9 +603,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                         <VoiceDeviceList
                           devices={voiceDevices}
                           liveCall={voiceCall}
-                          supplierId={supplierId}
+                          sellerReady={sellerReady}
                           userId={profile?.id ?? ''}
-                          ensureInvoiceId={ensureInvoiceId}
+                          ensureInvoice={ensureInvoice}
                           onAdded={(key, line) => { handleDeviceAdded(line); removeVoiceDevice(key) }}
                           onCancel={removeVoiceDevice}
                         />
@@ -590,9 +614,9 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                         <div ref={deviceArea} className="scroll-mt-32">
                           <fieldset disabled={voiceLive} className="min-w-0">
                             <AddDeviceInlineForm
-                              supplierId={supplierId}
+                              sellerReady={sellerReady}
                               userId={profile?.id ?? ''}
-                              ensureInvoiceId={ensureInvoiceId}
+                              ensureInvoice={ensureInvoice}
                               onAdded={handleDeviceAdded}
                               onCancel={() => setShowAddDevice(false)}
                             />
@@ -626,7 +650,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                   {/* Add new product inline */}
                   {showAddProduct ? (
                     <AddProductInlineForm
-                      supplierId={supplierId}
+                      supplierId={sellerType === 'supplier' ? supplierId : ''}
                       userId={profile?.id ?? ''}
                       onAdded={handleProductAdded}
                       onCancel={() => setShowAddProduct(false)}
@@ -792,13 +816,13 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
               className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
               إلغاء
             </button>
-            <button type="submit" disabled={createMutation.isPending || confirmMutation.isPending}
+            <button type="submit" disabled={saving}
               className="h-9 px-5 text-sm font-semibold rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 flex items-center gap-2">
               {createMutation.isPending && !confirmMutation.isPending && <span className="w-4 h-4 border-2 border-gray-400/30 border-t-gray-500 rounded-full animate-spin" />}
               <FileText size={14} /> مسودة
             </button>
             <button type="button" onClick={e => void handleConfirmDirect(e)}
-              disabled={createMutation.isPending || confirmMutation.isPending}
+              disabled={saving}
               className="h-9 px-5 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-2">
               {confirmMutation.isPending && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
               <CheckCircle size={14} /> تأكيد الشراء

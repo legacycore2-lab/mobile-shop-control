@@ -18,7 +18,7 @@ import { Sensitive } from '@/components/shared/Sensitive'
 import { useNumberVisibility } from '@/hooks/usePermissions'
 
 // ── Types ────────────────────────────────────────────────────────────────────
-type FilterStatus = 'all' | 'active' | 'inactive'
+type FilterStatus = 'all' | 'active' | 'inactive' | 'individual'
 
 interface FormState {
   name: string
@@ -213,10 +213,11 @@ export function SuppliersPage() {
     return suppliers.filter(s => {
       const q = search.toLowerCase()
       const matchSearch = !q || s.name.toLowerCase().includes(q) || (s.phone ?? '').includes(q)
-      const matchFilter =
-        filter === 'all' ||
-        (filter === 'active'   &&  s.is_active) ||
-        (filter === 'inactive' && !s.is_active)
+      const matchFilter = s.is_individual
+        ? filter === 'individual'
+        : filter === 'all' ||
+          (filter === 'active'   &&  s.is_active) ||
+          (filter === 'inactive' && !s.is_active)
       return matchSearch && matchFilter
     })
   }, [suppliers, search, filter])
@@ -276,7 +277,7 @@ export function SuppliersPage() {
           />
         </div>
         <div className="flex gap-1.5">
-          {([['all','الكل'], ['active','نشط'], ['inactive','غير نشط']] as const).map(([v, l]) => (
+          {([['all','الكل'], ['active','نشط'], ['inactive','غير نشط'], ['individual','أشخاص عاديين']] as const).map(([v, l]) => (
             <button key={v} onClick={() => { setFilter(v); setPage(1) }}
               className={cn(
                 'h-8 px-3 text-xs font-medium rounded-lg border transition-colors',
@@ -388,7 +389,7 @@ export function SuppliersPage() {
         <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 dark:border-gray-800">
           <p className="text-sm text-gray-500 dark:text-gray-400">
             عرض <span className="font-semibold text-gray-900 dark:text-white">{filtered.length}</span> من{' '}
-            <span className="font-semibold text-gray-900 dark:text-white">{suppliers.length}</span> مورد
+            <span className="font-semibold text-gray-900 dark:text-white">{suppliers.filter(s => s.is_individual === (filter === 'individual')).length}</span> {filter === 'individual' ? 'شخص' : 'مورد'}
           </p>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">

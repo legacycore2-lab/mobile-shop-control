@@ -27,6 +27,8 @@ export interface Profile {
 export interface Supplier {
   id: string; name: string; phone: string | null; address: string | null
   notes: string | null; opening_balance: number; is_active: boolean
+  /** شخص عادي باع للمحل، مش مورد دائم */
+  is_individual: boolean
   created_by: string; created_at: string; updated_at: string
 }
 

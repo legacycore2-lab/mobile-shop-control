@@ -1,7 +1,7 @@
 // The devices heard by voice, one card under the other, with one button that adds them all.
 import { useEffect, useRef, useState } from 'react'
 import { CheckCheck } from 'lucide-react'
-import { AddDeviceInlineForm, type DeviceCheck, type DeviceFormHandle } from './DeviceInlineForm'
+import { AddDeviceInlineForm, type DeviceCheck, type DeviceFormHandle, type DraftInvoice } from './DeviceInlineForm'
 import type { VoiceDevice } from '../voiceInvoice'
 import type { InvoiceDeviceLine } from '@/repositories/purchases.repository'
 
@@ -20,18 +20,18 @@ function blockers(devices: VoiceDevice[], checks: Record<string, DeviceCheck>) {
 export function VoiceDeviceList({
   devices,
   liveCall,
-  supplierId,
+  sellerReady,
   userId,
-  ensureInvoiceId,
+  ensureInvoice,
   onAdded,
   onCancel,
 }: {
   devices: VoiceDevice[]
   /** the call running now: its cards are read-only until it ends */
   liveCall: number | null
-  supplierId: string
+  sellerReady: boolean
   userId: string
-  ensureInvoiceId: () => Promise<string>
+  ensureInvoice: () => Promise<DraftInvoice>
   onAdded: (key: string, line: InvoiceDeviceLine & { label: string }) => void
   onCancel: (key: string) => void
 }) {
@@ -81,9 +81,9 @@ export function VoiceDeviceList({
               newModel={device.newModel}
               notSaid={device.missing}
               autoFocus={false}
-              supplierId={supplierId}
+              sellerReady={sellerReady}
               userId={userId}
-              ensureInvoiceId={ensureInvoiceId}
+              ensureInvoice={ensureInvoice}
               onAdded={line => onAdded(device.key, line)}
               onCancel={() => onCancel(device.key)}
             />
@@ -93,15 +93,15 @@ export function VoiceDeviceList({
 
       {!live && devices.length > 1 && (
         <div className="space-y-2">
-          {(!supplierId || problems.length > 0) && (
+          {(!sellerReady || problems.length > 0) && (
             <div role="status" className="text-sm text-amber-700 dark:text-amber-400">
               <p className="font-semibold">عشان تحفظ الكل، كمّل الأول:</p>
-              {!supplierId && <p>اختر المورد</p>}
+              {!sellerReady && <p>حدد المورد أو الشخص</p>}
               {problems.map(p => <p key={p}>{p}</p>)}
             </div>
           )}
           <button type="button" onClick={() => void saveAll()}
-            disabled={saving || !supplierId || problems.length > 0}
+            disabled={saving || !sellerReady || problems.length > 0}
             className="w-full h-11 rounded-xl text-sm font-bold text-white bg-green-600 hover:bg-green-700 flex items-center justify-center gap-2 transition-colors disabled:opacity-50">
             {saving
               ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
