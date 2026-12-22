@@ -1,7 +1,7 @@
 // src/pages/reports/tabs/AlertsTab.tsx
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { cn } from '@/lib/cn'
-import { fmt } from '@/lib/fmt'
+import { fmt, fmtWhole } from '@/lib/fmt'
 import { Badge } from '@/components/ui/Badge'
 import { KpiCard, BarChart } from '../components/ReportWidgets'
 import {
@@ -29,7 +29,7 @@ export function AlertsTabContent(props: Record<string, any>) {
             <KpiCard label="منتجات تحت الحد"    value={lowStock.length}                                                  icon={AlertTriangle} color="red"   />
             <KpiCard label="نفذ من المخزون"     value={lowStock.filter((r: any) => r.stock_qty===0).length}                      icon={Package}       color="red"   />
             <KpiCard label="تحت الحد الأدنى"   value={lowStock.filter((r: any) => r.stock_qty>0).length}                        icon={AlertTriangle} color="amber" />
-            <KpiCard label="قيمة المخزون المنخفض" value={`${fmt(lowStock.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}       icon={DollarSign}    color="amber" />
+            <KpiCard label="قيمة المخزون المنخفض" value={`${fmtWhole(lowStock.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}       icon={DollarSign}    color="amber" />
           </div>
           <div className="bg-surface border border-line rounded-xl overflow-hidden">
             <div className="px-4 py-3 border-b border-line">

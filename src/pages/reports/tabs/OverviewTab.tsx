@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { cn } from '@/lib/cn'
 import { formatDayMonth } from '@/lib/dateKey'
-import { fmt } from '@/lib/fmt'
+import { fmt, fmtWhole } from '@/lib/fmt'
 import { KpiCard, BarChart } from '../components/ReportWidgets'
 import { useProfitability } from '@/hooks/useProfitability'
 import { profitabilityService } from '@/services/profitability.service'
@@ -121,9 +121,9 @@ export function OverviewTabContent(props: Record<string, any>) {
             {/* Row 5 — Total stock */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <KpiCard label="وحدات المنتجات في المخزون" value={fmt(productStockUnits)}                         icon={Package}    color="purple" />
-              <KpiCard label="قيمة مخزون المنتجات"        value={`${fmt(productStockValue)} ج`}                  icon={DollarSign} color="amber"  />
-              <KpiCard label="قيمة مخزون الأجهزة"         value={`${fmt(summary.stockCostValue)} ج`}             icon={Smartphone} color="blue"   />
-              <KpiCard label="إجمالي قيمة المخزون"        value={`${fmt(summary.stockCostValue + productStockValue)} ج`} icon={Layers} color="green" />
+              <KpiCard label="قيمة مخزون المنتجات"        value={`${fmtWhole(productStockValue)} ج`}                  icon={DollarSign} color="amber"  />
+              <KpiCard label="قيمة مخزون الأجهزة"         value={`${fmtWhole(summary.stockCostValue)} ج`}             icon={Smartphone} color="blue"   />
+              <KpiCard label="إجمالي قيمة المخزون"        value={`${fmtWhole(summary.stockCostValue + productStockValue)} ج`} icon={Layers} color="green" />
             </div>
 
             {/* Devices vs products */}

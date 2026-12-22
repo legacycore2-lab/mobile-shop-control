@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { FitText } from '@/components/shared/FitText'
 import { cn } from '@/lib/cn'
-import { fmt } from '@/lib/fmt'
+import { fmt, fmtWhole } from '@/lib/fmt'
 import { Badge } from '@/components/ui/Badge'
 import { KpiCard, BarChart } from '../components/ReportWidgets'
 import {
@@ -29,8 +29,8 @@ export function StockTabContent(props: Record<string, any>) {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <KpiCard label="موديلات في المخزون"      value={stock.length}                                                       icon={Package}    color="blue"  />
             <KpiCard label="إجمالي الوحدات"          value={stock.reduce((s: number, r: any) => s + Number(r.count),0)}                                  icon={Smartphone} color="teal"  />
-            <KpiCard label="قيمة التكلفة"            value={`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}                icon={DollarSign} color="amber" />
-            <KpiCard label="قيمة البيع المتوقعة"     value={`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling),0))} ج`}             icon={TrendingUp} color="green" />
+            <KpiCard label="قيمة التكلفة"            value={`${fmtWhole(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}                icon={DollarSign} color="amber" />
+            <KpiCard label="قيمة البيع المتوقعة"     value={`${fmtWhole(stock.reduce((s: number, r: any) => s + Number(r.total_selling),0))} ج`}             icon={TrendingUp} color="green" />
           </div>
           <div className="bg-surface border border-line rounded-xl overflow-hidden">
             <div className="px-4 py-3 border-b border-line">
@@ -137,17 +137,17 @@ export function StockTabContent(props: Record<string, any>) {
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-muted">قيمة الأجهزة</p>
-                  <FitText maxRem={1.25} className="font-bold text-accent-2-ink">{`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}</FitText>
+                  <FitText maxRem={1.25} className="font-bold text-accent-2-ink">{`${fmtWhole(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}</FitText>
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-muted">قيمة المنتجات</p>
-                  <FitText maxRem={1.25} className="font-bold text-accent">{`${fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}</FitText>
+                  <FitText maxRem={1.25} className="font-bold text-accent">{`${fmtWhole(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}</FitText>
                 </div>
               </div>
               <div className="mt-3 pt-3 border-t border-accent/30 flex justify-between items-center">
                 <span className="text-sm font-bold text-fg">إجمالي قيمة المخزون الكلي</span>
                 <span className="text-lg font-bold text-success">
-                  {fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0) + prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج
+                  {fmtWhole(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0) + prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج
                 </span>
               </div>
             </div>

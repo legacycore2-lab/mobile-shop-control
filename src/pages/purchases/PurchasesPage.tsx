@@ -1,4 +1,5 @@
 // src/pages/purchases/PurchasesPage.tsx
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { formatDate } from '@/lib/dateKey'
 import { useState, useMemo } from 'react'
 import {
@@ -111,7 +112,7 @@ export function PurchasesPage() {
       </div>
 
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line bg-surface-2">
@@ -150,7 +151,7 @@ export function PurchasesPage() {
                 )}>
                     {/* رقم الفاتورة */}
                     <td className="px-4 py-3">
-                      <p className="font-mono text-sm font-bold text-fg">{inv.invoice_number}</p>
+                      <p className="font-mono text-sm font-bold text-fg whitespace-nowrap">{inv.invoice_number}</p>
                     </td>
                     {/* المورد (البائع) */}
                     <td className="px-4 py-3">
@@ -237,7 +238,7 @@ export function PurchasesPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <div className="flex items-center justify-between px-4 py-3 border-t border-line">
           <p className="text-sm text-muted">
             عرض <span className="font-semibold text-fg">{filtered.length}</span> من{' '}

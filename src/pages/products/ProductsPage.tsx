@@ -1,4 +1,5 @@
 // src/pages/products/ProductsPage.tsx
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { useState, useMemo } from 'react'
 import { ConfirmModal } from '@/components/ui/ConfirmModal'
 import {
@@ -20,7 +21,7 @@ import { BarcodeScanner } from '@/components/shared/BarcodeScanner'
 import { ProductModal } from './ProductModal'
 import { ProductDrawer } from './ProductDrawer'
 import { TYPE_MAP, PAGE_SIZE, type FilterType } from './constants'
-import { fmt } from '@/lib/fmt'
+import { fmt, fmtWhole } from '@/lib/fmt'
 import type { ProductWithCategory } from '@/repositories/products.repository'
 import { Sensitive } from '@/components/shared/Sensitive'
 import { useNumberVisibility } from '@/hooks/usePermissions'
@@ -75,8 +76,8 @@ export function ProductsPage() {
     { label: 'مخزون منخفض',     value: stats?.lowStock     ?? 0, icon: AlertTriangle, colorClass: 'text-danger',      bgClass: 'bg-danger/10'      },
     {
       label: 'قيمة المخزون (شراء)',
-      value: `${fmt(stats?.totalCostValue ?? 0)} ج`,
-      sub: `بيع: ${fmt(stats?.totalSellingValue ?? 0)} ج`,
+      value: `${fmtWhole(stats?.totalCostValue ?? 0)} ج`,
+      sub: `بيع: ${fmtWhole(stats?.totalSellingValue ?? 0)} ج`,
       icon: DollarSign,
       colorClass: 'text-success',
       bgClass: 'bg-success/10',
@@ -142,7 +143,7 @@ export function ProductsPage() {
 
       {/* Table */}
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line bg-surface-2">
@@ -244,7 +245,7 @@ export function ProductsPage() {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
 
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-3 border-t border-line">

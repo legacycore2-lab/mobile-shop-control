@@ -19,7 +19,7 @@ import {
   requestPermission, getPermission, notificationsSupported,
 } from '@/lib/notifications'
 import { cn } from '@/lib/cn'
-import { fmt } from '@/lib/fmt'
+import { fmt, fmtWhole } from '@/lib/fmt'
 import { Badge } from '@/components/ui/Badge'
 import { StoreInfoSection } from './StoreInfoSection'
 import { useNumberVisibility } from '@/hooks/usePermissions'
@@ -369,8 +369,8 @@ export function SettingsPage() {
                 <StatRow label="مباع"                  value={fmt(deviceStats?.sold             ?? 0)} color="text-success" />
                 <StatRow label="في الصيانة"            value={fmt(deviceStats?.repair           ?? 0)} color="text-accent-2-ink" />
                 <StatRow label="تالف"                  value={fmt(deviceStats?.defective        ?? 0)} color="text-danger" />
-                {vis.cost && <StatRow label="قيمة المخزون (تكلفة)" value={`${fmt(deviceStats?.totalCostValue    ?? 0)} ج`} color="text-accent" />}
-                {vis.cost && <StatRow label="قيمة المخزون (بيع)"   value={`${fmt(deviceStats?.totalSellingValue ?? 0)} ج`} color="text-accent" />}
+                {vis.cost && <StatRow label="قيمة المخزون (تكلفة)" value={`${fmtWhole(deviceStats?.totalCostValue    ?? 0)} ج`} color="text-accent" />}
+                {vis.cost && <StatRow label="قيمة المخزون (بيع)"   value={`${fmtWhole(deviceStats?.totalSellingValue ?? 0)} ج`} color="text-accent" />}
               </div>
             </Section>
             <Section title="إحصائيات المنتجات" sub="الإكسسوارات وقطع الغيار">
@@ -379,8 +379,8 @@ export function SettingsPage() {
                 <StatRow label="إكسسوارات"            value={fmt(productStats?.accessories     ?? 0)} />
                 <StatRow label="قطع غيار"             value={fmt(productStats?.spareParts      ?? 0)} />
                 <StatRow label="مخزون منخفض"          value={fmt(productStats?.lowStock        ?? 0)} color={(productStats?.lowStock ?? 0) > 0 ? 'text-danger' : undefined} />
-                {vis.cost && <StatRow label="قيمة المخزون (تكلفة)" value={`${fmt(productStats?.totalCostValue    ?? 0)} ج`} />}
-                {vis.cost && <StatRow label="قيمة المخزون (بيع)"   value={`${fmt(productStats?.totalSellingValue ?? 0)} ج`} />}
+                {vis.cost && <StatRow label="قيمة المخزون (تكلفة)" value={`${fmtWhole(productStats?.totalCostValue    ?? 0)} ج`} />}
+                {vis.cost && <StatRow label="قيمة المخزون (بيع)"   value={`${fmtWhole(productStats?.totalSellingValue ?? 0)} ج`} />}
               </div>
             </Section>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -1,4 +1,5 @@
 // src/pages/expenses/ExpensesPage.tsx
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { KpiBody } from '@/components/shared/KpiBody'
 import { formatDate } from '@/lib/dateKey'
 import { DateInput } from '@/components/ui/DateInput'
@@ -317,7 +318,7 @@ export function ExpensesPage() {
       </div>
 
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-surface-2 border-b border-line">
@@ -394,7 +395,7 @@ export function ExpensesPage() {
               </tfoot>
             )}
           </table>
-        </div>
+        </ScrollArea>
       </div>
 
       {showModal   && <ExpenseModal onClose={() => setShowModal(false)} />}

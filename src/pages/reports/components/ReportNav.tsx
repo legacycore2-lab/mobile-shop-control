@@ -30,11 +30,11 @@ export function ReportNav({ tab, onChange }: Props) {
         })}
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:flex-wrap">
         {active.tabs.map(({ value, label, icon: Icon }) => (
           <button key={value} onClick={() => onChange(value)}
             className={cn(
-              'flex items-center gap-1.5 h-8 px-3.5 text-xs rounded-full border whitespace-nowrap transition-colors',
+              'flex items-center justify-center gap-1.5 h-8 px-2 sm:px-3.5 text-xs rounded-full border whitespace-nowrap transition-colors',
               tab === value
                 ? 'bg-accent/15 border-accent text-accent font-bold'
                 : 'bg-surface border-line text-muted hover:border-line',

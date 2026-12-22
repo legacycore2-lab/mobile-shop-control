@@ -1,4 +1,5 @@
 // src/pages/pos/PosPage.tsx
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { formatDate } from '@/lib/dateKey'
 import { useState, useMemo, useEffect } from 'react'
 import {
@@ -133,10 +134,10 @@ export function PosPage() {
             placeholder="بحث برقم الفاتورة أو اسم العميل أو الكاشير..."
             className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="grid grid-cols-5 gap-1.5 w-full sm:w-auto sm:flex sm:flex-wrap">
           {FILTER_TABS.map(({ value, label }) => (
             <button key={value} onClick={() => { setFilter(value); setPage(1) }}
-              className={cn('h-8 px-3 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap',
+              className={cn('h-8 px-0 sm:px-3 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap',
                 filter === value
                   ? 'bg-accent/10 border-accent/30 text-accent'
                   : 'bg-surface-2 border-line text-muted hover:bg-surface-2')}>
@@ -147,7 +148,7 @@ export function PosPage() {
       </div>
 
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line bg-surface-2">
@@ -184,7 +185,7 @@ export function PosPage() {
                 )}>
                   {/* رقم الفاتورة */}
                   <td className="px-4 py-3">
-                    <p className="font-mono text-sm font-bold text-fg">{inv.invoice_number}</p>
+                    <p className="font-mono text-sm font-bold text-fg whitespace-nowrap">{inv.invoice_number}</p>
                   </td>
                   {/* العميل (المشتري) */}
                   <td className="px-4 py-3">
@@ -273,7 +274,7 @@ export function PosPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
         <div className="flex items-center justify-between px-4 py-3 border-t border-line">
           <p className="text-sm text-muted">
             عرض <span className="font-semibold text-fg">{filtered.length}</span> من{' '}

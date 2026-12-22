@@ -15,6 +15,11 @@ export function fmt(value: number | string | null | undefined): string {
   })
 }
 
+/** مبلغ مقرّب لأقرب جنيه — لكروت إجمالي قيمة المخزون بس، التفاصيل بتفضل بالقروش */
+export function fmtWhole(value: number | string | null | undefined): string {
+  return fmt(Math.round(Number(value ?? 0)))
+}
+
 /**
  * Format as currency with ج suffix (مسافة غير قابلة للكسر عشان «ج» ما تنزلش سطر لوحدها)
  */

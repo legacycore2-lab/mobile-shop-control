@@ -239,7 +239,7 @@ export function AppShell() {
               className={({ isActive }) => cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 mb-0.5',
                 isActive
-                  ? 'bg-accent text-on-accent font-medium shadow-sm'
+                  ? 'bg-accent text-on-accent font-medium shadow-sm dark:bg-accent/10 dark:text-accent dark:shadow-none'
                   : 'text-muted hover:bg-surface-2 hover:text-fg',
               )}
             >

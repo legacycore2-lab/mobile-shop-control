@@ -1,4 +1,6 @@
 // src/pages/devices/DevicesPage.tsx
+import { fmtWhole } from '@/lib/fmt'
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { useState, useMemo } from 'react'
 import {
   Search, Download, Smartphone,
@@ -73,8 +75,8 @@ export function DevicesPage() {
     { label: 'تالف / مُعاد', value: (stats?.defective ?? 0) + (stats?.returned ?? 0), icon: AlertTriangle, colorClass: 'text-danger', bgClass: 'bg-danger/10' },
     {
       label: 'قيمة المخزون (شراء)',
-      value: `${(stats?.totalCostValue ?? 0).toLocaleString('en-US')} ج`,
-      sub: `بيع: ${(stats?.totalSellingValue ?? 0).toLocaleString('en-US')} ج`,
+      value: `${fmtWhole(stats?.totalCostValue)} ج`,
+      sub: `بيع: ${fmtWhole(stats?.totalSellingValue)} ج`,
       icon: DollarSign,
       colorClass: 'text-accent',
       bgClass: 'bg-accent/10',
@@ -131,11 +133,11 @@ export function DevicesPage() {
             className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all"
           />
         </div>
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:flex-wrap">
           {FILTER_TABS.map(({ value, label }) => (
             <button key={value} onClick={() => { setFilter(value); setPage(1) }}
               className={cn(
-                'h-8 px-3 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap',
+                'h-8 px-1 sm:px-3 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap',
                 filter === value
                   ? 'bg-accent/10 border-accent/30 text-accent'
                   : 'bg-surface-2 border-line text-muted hover:bg-surface-2',
@@ -148,7 +150,7 @@ export function DevicesPage() {
 
       {/* Table */}
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line bg-surface-2">
@@ -252,7 +254,7 @@ export function DevicesPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
 
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-3 border-t border-line">

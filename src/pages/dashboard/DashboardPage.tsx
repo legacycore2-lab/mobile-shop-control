@@ -1,3 +1,4 @@
+import { fmtWhole } from '@/lib/fmt'
 import { FitText } from '@/components/shared/FitText'
 import { KpiBody } from '@/components/shared/KpiBody'
 import { formatDateWithDay } from '@/lib/dateKey'
@@ -472,7 +473,7 @@ export function DashboardPage() {
           <KpiCard
             label="في المخزون"
             value={deviceStats?.inStock ?? 0}
-            sub={vis.cost ? `${fmt(stockValue)} ج — تكلفة` : undefined}
+            sub={vis.cost ? `${fmtWhole(stockValue)} ج — تكلفة` : undefined}
             icon={Smartphone} color="blue"
             onClick={() => navigate('/devices')}
           />
@@ -502,11 +503,11 @@ export function DashboardPage() {
       {vis.cost && <div>
         <GroupHeader icon={DollarSign} label="قيمة مخزون الأجهزة" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <KpiCard label="تكلفة المخزون"       value={`${fmt(stockValue)} ج`}      icon={DollarSign}  color="gray"  />
-          <KpiCard label="سعر البيع المقترح"   value={`${fmt(stockSelling)} ج`}    icon={BarChart2}   color="teal"  />
+          <KpiCard label="تكلفة المخزون"       value={`${fmtWhole(stockValue)} ج`}      icon={DollarSign}  color="gray"  />
+          <KpiCard label="سعر البيع المقترح"   value={`${fmtWhole(stockSelling)} ج`}    icon={BarChart2}   color="teal"  />
           {vis.profit && <KpiCard
             label="الربح المتوقع من المخزون"
-            value={`${fmt(potentialProfit)} ج`}
+            value={`${fmtWhole(potentialProfit)} ج`}
             sub={stockValue > 0 ? `هامش ${((potentialProfit / stockValue) * 100).toFixed(1)}%` : undefined}
             icon={TrendingUp}
             color={potentialProfit >= 0 ? 'green' : 'red'}

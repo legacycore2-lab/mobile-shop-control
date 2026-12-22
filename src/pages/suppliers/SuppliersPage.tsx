@@ -1,3 +1,4 @@
+import { ScrollArea } from '@/components/shared/ScrollArea'
 import { formatDate } from '@/lib/dateKey'
 import { exportToExcel, visibleExportHeaders, SUPPLIER_EXPORT_HEADERS } from '@/lib/exportUtils'
 import { useState, useMemo } from 'react'
@@ -297,7 +298,7 @@ export function SuppliersPage() {
 
       {/* Table */}
       <div className="bg-surface border border-line rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line bg-surface-2">
@@ -389,7 +390,7 @@ export function SuppliersPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
 
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-3 border-t border-line">
