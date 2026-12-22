@@ -1,4 +1,5 @@
 // src/pages/purchases/InvoiceDrawer.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState } from 'react'
 import { Smartphone, Tag, AlertCircle, CheckCircle, CreditCard, X, Printer, XCircle } from 'lucide-react'
 import { usePurchase, useConfirmPurchase, useCancelPurchase } from '@/hooks/usePurchases'
@@ -86,7 +87,7 @@ export function PurchaseInvoiceDrawer({ invoiceId, onClose }: { invoiceId: strin
               <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 space-y-3">
                 <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">الملخص المالي</p>
                 {[
-                  ['تاريخ الفاتورة', new Date(inv.invoice_date).toLocaleDateString('ar-EG')],
+                  ['تاريخ الفاتورة', formatDate(inv.invoice_date)],
                   ['إجمالي الفاتورة', `${fmt(inv.total_amount)} ج.م`],
                   ['الخصم',          `${fmt(inv.discount)} ج.م`],
                   ['إجمالي المدفوع', `${fmt(inv.paid_amount)} ج.م`],

@@ -1,6 +1,7 @@
 // src/lib/printBarcodeLabel.ts
 // ── محرك طباعة ليبل QR + اسم الصنف — 38mm × 25mm (مشترك بين كل الصفحات) ──────
 
+import { printHtml } from '@/lib/printWindow'
 import QRCode from 'qrcode'
 
 export interface BarcodeLabel {
@@ -149,6 +150,5 @@ export async function printBarcodeLabels(items: { label: BarcodeLabel; copies: n
   <script>window.onload=function(){window.print()};<\/script>
   </body></html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }

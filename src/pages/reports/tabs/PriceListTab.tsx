@@ -1,5 +1,6 @@
 // src/pages/reports/tabs/PriceListTab.tsx
 // تقرير أسعار الأجهزة — سعر الشراء والبيع لكل جهاز على حدة
+import { FitText } from '@/components/shared/FitText'
 import { useState, useMemo } from 'react'
 import { Search, Download, FileText } from 'lucide-react'
 import { useDevicePriceList } from '@/hooks/useReports'
@@ -155,7 +156,6 @@ export function PriceListTabContent() {
               cost_price: r.cost_price, selling_price: r.selling_price, profit: r.profit,
             })),
             [brand, model, STATUS_OPTIONS.find(o => o.value === status)?.label].filter(Boolean).join(' · ') || 'كل الأجهزة',
-            'download',
           )}
           disabled={filtered.length === 0}
           className="h-9 px-4 flex items-center gap-2 rounded-lg bg-[#0F2552] hover:bg-[#0B1B3F] disabled:opacity-50 text-white text-sm font-medium transition-colors"
@@ -176,7 +176,7 @@ export function PriceListTabContent() {
           ].map(k => (
             <div key={k.label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
               <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{k.label}</p>
-              <p className={cn('text-lg font-bold', k.color)}>{k.value}</p>
+              <FitText maxRem={1.125} className={cn('font-bold', k.color)}>{k.value}</FitText>
               {k.label === 'إجمالي الفرق' && (
                 <p className="text-xs text-gray-400 mt-0.5">هامش متوسط {avgMargin.toFixed(1)}%</p>
               )}

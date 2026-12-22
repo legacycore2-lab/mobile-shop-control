@@ -56,7 +56,7 @@ export function ProfitTabContent(props: Record<string, any>) {
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <span className="font-semibold text-gray-700 dark:text-gray-300">إجمالي الإيرادات</span>
-                <span className="text-green-600 dark:text-green-400 font-bold">{fmt(totalRev)} ج</span>
+                <span className="text-green-600 dark:text-green-400 font-bold">{fmt(totalRev)} ج</span>
               </div>
               <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full"><div className="h-full bg-green-500 rounded-full w-full" /></div>
             </div>
@@ -64,7 +64,7 @@ export function ProfitTabContent(props: Record<string, any>) {
             <div>
               <div className="flex justify-between text-xs mb-1">
                 <span className="font-semibold text-gray-700 dark:text-gray-300">تكلفة البضاعة المباعة</span>
-                <span className="text-purple-600 dark:text-purple-400 font-bold">− {fmt(totalCost)} ج</span>
+                <span className="text-purple-600 dark:text-purple-400 font-bold">− {fmt(totalCost)} ج</span>
               </div>
               <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                 <div className="h-full bg-purple-500 rounded-full" style={{ width: totalRev > 0 ? `${(totalCost / totalRev) * 100}%` : '0%' }} />
@@ -82,7 +82,7 @@ export function ProfitTabContent(props: Record<string, any>) {
               <div>
                 <div className="flex justify-between text-xs mb-1">
                   <span className="font-semibold text-gray-700 dark:text-gray-300">إجمالي المصروفات</span>
-                  <span className="text-red-600 dark:text-red-400 font-bold">− {fmt(totalExpenses)} ج</span>
+                  <span className="text-red-600 dark:text-red-400 font-bold">− {fmt(totalExpenses)} ج</span>
                 </div>
                 <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                   <div className="h-full bg-red-500 rounded-full" style={{ width: totalRev > 0 ? `${(totalExpenses / totalRev) * 100}%` : '0%' }} />
@@ -99,7 +99,7 @@ export function ProfitTabContent(props: Record<string, any>) {
               <span className={cn('text-sm font-bold', netProfit >= 0 ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300')}>
                 {netProfit >= 0 ? 'صافي الربح النهائي' : 'صافي الخسارة'}
               </span>
-              <span className="text-lg font-bold text-gray-900 dark:text-white">{fmt(Math.abs(netProfit))} ج</span>
+              <span className="text-lg font-bold text-gray-900 dark:text-white">{fmt(Math.abs(netProfit))} ج</span>
             </div>
           </div>
         </div>
@@ -125,7 +125,7 @@ export function ProfitTabContent(props: Record<string, any>) {
                       <p className="text-xs text-gray-400">{r.total_units} وحدة</p>
                     </div>
                   </div>
-                  <p className="text-sm font-bold text-green-600 dark:text-green-400">{fmt(r.profit)} ج</p>
+                  <p className="text-sm font-bold text-green-600 dark:text-green-400">{fmt(r.profit)} ج</p>
                 </div>
               ))}
             </div>
@@ -143,7 +143,7 @@ export function ProfitTabContent(props: Record<string, any>) {
                     <p className="text-xs text-gray-400">{r.total_units} وحدة</p>
                   </div>
                   <p className={cn('text-sm font-bold', r.profit >= 0 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400')}>
-                    {fmt(r.profit)} ج
+                    {fmt(r.profit)} ج
                   </p>
                 </div>
               ))}
@@ -182,13 +182,13 @@ export function ProfitTabContent(props: Record<string, any>) {
                       <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.brand_name}</td>
                       <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{r.model_name}</td>
                       <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.total_units}</td>
-                      <td className="px-3 py-2.5 text-red-600 dark:text-red-400">{fmt(unitCost)} ج</td>
-                      <td className="px-3 py-2.5 text-green-600 dark:text-green-400">{fmt(unitRev)} ج</td>
+                      <td className="px-3 py-2.5 text-red-600 dark:text-red-400">{fmt(unitCost)} ج</td>
+                      <td className="px-3 py-2.5 text-green-600 dark:text-green-400">{fmt(unitRev)} ج</td>
                       <td className={cn('px-3 py-2.5 font-semibold', unitPft >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
-                        {fmt(unitPft)} ج
+                        {fmt(unitPft)} ج
                       </td>
                       <td className={cn('px-3 py-2.5 font-bold', r.profit >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
-                        {fmt(r.profit)} ج
+                        {fmt(r.profit)} ج
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         <Badge variant={r.margin_pct >= 20 ? 'success' : r.margin_pct >= 10 ? 'warning' : 'danger'}>
@@ -207,7 +207,7 @@ export function ProfitTabContent(props: Record<string, any>) {
                   <td className="px-3 py-2.5 text-center font-bold text-gray-900 dark:text-white">{totalUnits}</td>
                   <td colSpan={3} />
                   <td className={cn('px-3 py-2.5 font-bold', grossProfit >= 0 ? 'text-green-600' : 'text-red-600')}>
-                    {fmt(grossProfit)} ج
+                    {fmt(grossProfit)} ج
                   </td>
                   <td className="px-3 py-2.5 text-center">
                     <Badge variant={grossMargin >= 20 ? 'success' : grossMargin >= 10 ? 'warning' : 'danger'}>
@@ -218,7 +218,7 @@ export function ProfitTabContent(props: Record<string, any>) {
                 {totalExpenses > 0 && (
                   <tr className="bg-red-50 dark:bg-red-900/10 border-t border-red-200 dark:border-red-800">
                     <td colSpan={7} className="px-3 py-2 text-xs font-semibold text-red-600 dark:text-red-400">مطروحاً: إجمالي المصروفات</td>
-                    <td className="px-3 py-2 font-bold text-red-600 dark:text-red-400">− {fmt(totalExpenses)} ج</td>
+                    <td className="px-3 py-2 font-bold text-red-600 dark:text-red-400">− {fmt(totalExpenses)} ج</td>
                     <td />
                   </tr>
                 )}
@@ -230,7 +230,7 @@ export function ProfitTabContent(props: Record<string, any>) {
                     صافي الربح النهائي
                   </td>
                   <td className={cn('px-3 py-2.5 text-base font-bold', netProfit >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
-                    {fmt(netProfit)} ج
+                    {fmt(netProfit)} ج
                   </td>
                   <td className="px-3 py-2.5 text-center">
                     <Badge variant={netMargin >= 15 ? 'success' : netMargin >= 5 ? 'warning' : 'danger'}>

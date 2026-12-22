@@ -1,5 +1,6 @@
 // src/pages/payments/SimplePayModal.tsx
 // Simple 3-field payment modal: amount + method + date
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { DollarSign } from 'lucide-react'
 import { useCreatePayment } from '@/hooks/usePayments'
@@ -105,7 +106,7 @@ export function SimplePayModal({
           </select>
 
           {/* Date */}
-          <input type="date" value={date} onChange={e => setDate(e.target.value)} className={inp} />
+          <DateInput value={date} onChange={setDate} className={inp} />
 
           {error && <p className="text-xs text-red-500 text-center">{error}</p>}
         </div>

@@ -1,4 +1,5 @@
 // src/pages/devices/DeviceDrawer.tsx
+import { formatDate } from '@/lib/dateKey'
 import { X } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { cn } from '@/lib/cn'
@@ -59,12 +60,12 @@ export function DeviceDrawer({ device, onClose }: { device: MobileDeviceView; on
             <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">بيانات الشراء</p>
             {[
               ['المورد', device.supplier_name],
-              ['تاريخ الشراء', new Date(device.purchase_date).toLocaleDateString('ar-EG')],
+              ['تاريخ الشراء', formatDate(device.purchase_date)],
               ['سعر الشراء', vis.cost ? `${device.cost_price.toLocaleString('ar-EG')} ج.م` : '•••'],
               ['سعر البيع', device.selling_price ? `${device.selling_price.toLocaleString('ar-EG')} ج.م` : null],
               ['الضمان', device.warranty_months ? `${device.warranty_months} شهر` : null],
               ['انتهاء الضمان', device.warranty_expires_at
-                ? new Date(device.warranty_expires_at).toLocaleDateString('ar-EG')
+                ? formatDate(device.warranty_expires_at)
                 : null],
             ].map(([label, value]) =>
               value ? (
@@ -84,7 +85,7 @@ export function DeviceDrawer({ device, onClose }: { device: MobileDeviceView; on
                 ['العميل', device.customer_name],
                 ['تليفون', device.customer_phone],
                 ['سعر البيع الفعلي', device.actual_selling_price ? (vis.revenue ? `${device.actual_selling_price.toLocaleString('ar-EG')} ج.م` : '•••') : null],
-                ['تاريخ البيع', device.sold_at ? new Date(device.sold_at).toLocaleDateString('ar-EG') : null],
+                ['تاريخ البيع', device.sold_at ? formatDate(device.sold_at) : null],
               ].map(([label, value]) =>
                 value ? (
                   <div key={String(label)} className="flex items-center justify-between gap-4">
@@ -99,7 +100,7 @@ export function DeviceDrawer({ device, onClose }: { device: MobileDeviceView; on
           {/* Meta */}
           <div className="text-xs text-gray-400 dark:text-gray-500 space-y-1">
             <p>أضافه: {device.added_by_name}</p>
-            <p>بتاريخ: {new Date(device.created_at).toLocaleDateString('ar-EG')}</p>
+            <p>بتاريخ: {formatDate(device.created_at)}</p>
             {device.location && <p>الموقع: {device.location}</p>}
             {device.notes    && <p>ملاحظات: {device.notes}</p>}
           </div>

@@ -1,4 +1,5 @@
 // src/pages/pos/CreateSaleModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import {
   Plus, X, Smartphone, Tag, AlertCircle, FileText,
@@ -479,7 +480,7 @@ export function CreateSaleModal({ onClose, onSold, initialDeviceId, initialProdu
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>تاريخ الفاتورة</label>
-                  <input type="date" value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)}
+                  <DateInput value={invoiceDate} onChange={setInvoiceDate}
                     required className={inputCls} />
                 </div>
                 <div className="flex flex-col gap-1.5">

@@ -1,7 +1,8 @@
 // src/pages/daily-close/printDailyClose.ts
 // ── طباعة إقفال اليوم — ورقة A4 بنفس شكل الفواتير (لوجو + عناوين + توقيعات) ─────
+import { printHtml } from '@/lib/printWindow'
 import { fmt } from '@/lib/fmt'
-import { formatDateKeyAr } from '@/lib/dateKey'
+import { formatDateWithDay } from '@/lib/dateKey'
 import { CASH_METHOD_LABELS } from '@/constants/paymentMethods'
 import type { DailyClose } from '@/types/dailyClose'
 
@@ -112,7 +113,7 @@ function build(d: DailyClose, logoUrl: string, now: string): string {
     <img class="logo" src="${esc(logoUrl)}" alt="ELSHAFEI">
     <div class="title">
       <h1>إقفال اليوم</h1>
-      <div class="num">${esc(formatDateKeyAr(d.date))}</div>
+      <div class="num">${esc(formatDateWithDay(d.date))}</div>
     </div>
   </div>
   <div class="rule"></div>
@@ -218,6 +219,5 @@ ${build(d, logoUrl, now)}
 </body>
 </html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }

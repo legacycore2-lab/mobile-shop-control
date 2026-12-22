@@ -1,4 +1,5 @@
 // src/pages/payments/AddPaymentModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { X, DollarSign, AlertCircle, TrendingDown, Info } from 'lucide-react'
 import { useCreatePayment } from '@/hooks/usePayments'
@@ -168,7 +169,7 @@ export function AddPaymentModal({
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">تاريخ الدفع</label>
-              <input type="date" value={paymentDate} onChange={e => setPaymentDate(e.target.value)} className={inp} />
+              <DateInput value={paymentDate} onChange={setPaymentDate} className={inp} />
             </div>
           </div>
 

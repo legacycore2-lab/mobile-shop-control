@@ -1,5 +1,6 @@
 // src/pages/purchases/components/InvoicePaymentsEditor.tsx
 // تعديل / حذف / إضافة دفعات فاتورة الشراء من نفس شاشة التعديل
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { Check, Plus, Trash2, X } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
@@ -38,7 +39,7 @@ function PaymentRow({ payment, onSave, onDelete, busy }: RowProps) {
       <select value={method} onChange={e => setMethod(e.target.value)} className={cn(inputCls, 'cursor-pointer')}>
         {METHODS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
       </select>
-      <input type="date" value={date} onChange={e => setDate(e.target.value)} className={inputCls} />
+      <DateInput value={date} onChange={setDate} className={inputCls} />
       <div className="flex gap-1.5">
         <button type="button" disabled={!changed || busy} onClick={() => void onSave(payment.id, Number(amount), method, date)}
           className="h-9 w-9 rounded-lg bg-green-600 hover:bg-green-700 text-white flex items-center justify-center disabled:opacity-30"
@@ -131,7 +132,7 @@ export function InvoicePaymentsEditor({ invoiceId, invoiceNumber, supplierId, pa
           <select value={newMethod} onChange={e => setNewMethod(e.target.value)} className={cn(inputCls, 'cursor-pointer')}>
             {METHODS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
           </select>
-          <input type="date" value={newDate} onChange={e => setNewDate(e.target.value)} className={inputCls} />
+          <DateInput value={newDate} onChange={setNewDate} className={inputCls} />
           <div className="flex gap-1.5">
             <button type="button" disabled={!Number(newAmount) || busy} onClick={() => void add()}
               className="h-9 w-9 rounded-lg bg-green-600 hover:bg-green-700 text-white flex items-center justify-center disabled:opacity-30"

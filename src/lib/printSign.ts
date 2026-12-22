@@ -1,4 +1,5 @@
 // src/lib/printSign.ts — لافتة جهاز للطباعة: لوجو المحل + بيانات بتتكتب بإيد المستخدم
+import { printHtml } from '@/lib/printWindow'
 export type SignSize = 'label' | 'a4'
 
 export interface SignData {
@@ -121,6 +122,5 @@ export function signBaseUrl(): string {
 }
 
 export function printSign(data: SignData, size: SignSize): void {
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(buildSignHtml(data, size, signBaseUrl(), true)); win.document.close() }
+  printHtml(buildSignHtml(data, size, signBaseUrl(), true))
 }

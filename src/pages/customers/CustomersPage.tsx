@@ -1,5 +1,7 @@
+import { formatDate } from '@/lib/dateKey'
 import { exportToExcel, visibleExportHeaders, CUSTOMER_EXPORT_HEADERS } from '@/lib/exportUtils'
 import { useState, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ConfirmModal } from '@/components/ui/ConfirmModal'
 import {
   Search, Plus, Download, Phone, MapPin,
@@ -16,7 +18,7 @@ import type { Customer } from '@/types/database'
 import { cn } from '@/lib/cn'
 import { StatCard } from '@/components/shared/StatCard'
 import { Sensitive } from '@/components/shared/Sensitive'
-import { useNumberVisibility } from '@/hooks/usePermissions'
+import { useNumberVisibility, usePermissions } from '@/hooks/usePermissions'
 
 type FilterStatus = 'all' | 'active' | 'inactive'
 
@@ -181,6 +183,8 @@ function CustomerModal({ customer, onClose }: {
 // ── Main Page ────────────────────────────────────────────────────────────────
 export function CustomersPage() {
   const vis = useNumberVisibility()
+  const { canView } = usePermissions()
+  const navigate = useNavigate()
   const { data: customers = [], isLoading } = useCustomers()
   const { data: stats } = useCustomerStats()
   const deleteMutation = useDeleteCustomer()
@@ -305,7 +309,7 @@ export function CustomersPage() {
                   <td className="px-4 py-3">
                     <p className="font-semibold text-gray-900 dark:text-white">{c.name}</p>
                     <p className="text-xs text-gray-400 dark:text-gray-600 mt-0.5">
-                      {new Date(c.created_at).toLocaleDateString('ar-EG')}
+                      {formatDate(c.created_at)}
                     </p>
                   </td>
                   <td className="px-4 py-3">
@@ -342,10 +346,12 @@ export function CustomersPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5 justify-center">
-                      <button title="عرض"
-                        className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                        <Eye size={13} />
-                      </button>
+                      {canView('ledger') && (
+                        <button title="كشف الحساب" onClick={() => navigate(`/ledger/customer/${c.id}`)}
+                          className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                          <Eye size={13} />
+                        </button>
+                      )}
                       <button title="تعديل" onClick={() => openEdit(c)}
                         className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors">
                         <Pencil size={13} />

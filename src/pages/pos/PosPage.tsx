@@ -1,4 +1,5 @@
 // src/pages/pos/PosPage.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState, useMemo, useEffect } from 'react'
 import {
   Search, Plus, ShoppingCart, DollarSign,
@@ -22,6 +23,9 @@ import type { SaleInvoiceView } from '@/types/database'
 import { AddPaymentModal } from '@/pages/payments/AddPaymentModal'
 import { Sensitive } from '@/components/shared/Sensitive'
 import { useNumberVisibility } from '@/hooks/usePermissions'
+
+/** مسددة = مؤكدة ومفيش عليها باقي — الملغاة والمسودة مش مسددين حتى لو الباقي صفر */
+const isPaid = (inv: SaleInvoiceView) => inv.status === 'confirmed' && inv.remaining <= 0
 
 export function PosPage() {
   const vis = useNumberVisibility()
@@ -70,7 +74,8 @@ export function PosPage() {
         inv.invoice_number.toLowerCase().includes(q) ||
         (inv.customer_name ?? '').toLowerCase().includes(q) ||
         inv.created_by_name.toLowerCase().includes(q)
-      const matchFilter = filter === 'all' || inv.status === filter
+      const matchFilter = filter === 'all' ||
+        (filter === 'paid' ? isPaid(inv) : inv.status === filter)
       return matchSearch && matchFilter
     })
   }, [invoices, search, filter])
@@ -99,6 +104,7 @@ export function PosPage() {
     { value: 'all',       label: 'الكل'   },
     { value: 'draft',     label: 'مسودات' },
     { value: 'confirmed', label: 'مؤكدة'  },
+    { value: 'paid',      label: 'مسددة'  },
     { value: 'cancelled', label: 'ملغاة'  },
   ]
 
@@ -196,7 +202,7 @@ export function PosPage() {
                   </td>
                   {/* التاريخ */}
                   <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap text-center">
-                    {new Date(inv.invoice_date).toLocaleDateString('ar-EG')}
+                    {formatDate(inv.invoice_date)}
                   </td>
                   {/* الأصناف */}
                   <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 min-w-[160px] max-w-[260px]">
@@ -233,12 +239,14 @@ export function PosPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1 justify-center">
-                      <button title="تسجيل دفعة" onClick={() => setPayInvoice(inv)}
-                        disabled={inv.status !== 'confirmed' || inv.remaining <= 0}
-                        className="h-8 px-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-500 dark:text-gray-400 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-600 dark:hover:text-green-400 hover:border-green-200 dark:hover:border-green-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
-                        <Banknote size={12} />
-                        {inv.remaining > 0 ? <Sensitive kind="revenue" fallback="دفع">{`${inv.remaining.toLocaleString('ar-EG')} ج`}</Sensitive> : 'مسدد'}
-                      </button>
+                      {inv.status === 'confirmed' && (
+                        <button title={isPaid(inv) ? 'مسددة بالكامل' : 'تسجيل دفعة'} onClick={() => setPayInvoice(inv)}
+                          disabled={isPaid(inv)}
+                          className="h-8 px-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-500 dark:text-gray-400 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-600 dark:hover:text-green-400 hover:border-green-200 dark:hover:border-green-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                          <Banknote size={12} />
+                          {inv.remaining > 0 ? <Sensitive kind="revenue" fallback="دفع">{`${inv.remaining.toLocaleString('ar-EG')} ج`}</Sensitive> : 'مسدد'}
+                        </button>
+                      )}
                       <button title="عرض" onClick={() => setDetailId(inv.id)}
                         className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                         <Eye size={13} />

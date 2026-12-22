@@ -16,10 +16,15 @@ export function fmt(value: number | string | null | undefined): string {
 }
 
 /**
- * Format as currency with ج suffix
+ * Format as currency with ج suffix (مسافة غير قابلة للكسر عشان «ج» ما تنزلش سطر لوحدها)
  */
 export function fmtCurrency(value: number | string | null | undefined): string {
-  return `${fmt(value)} ج`
+  return `${fmt(value)}\u00A0ج`
+}
+
+/** بيلزق «ج» في المبلغ اللي قبلها عشان ما تنزلش سطر لوحدها */
+export function keepCurrency(text: string): string {
+  return text.replace(/(\d) ج(?![\u0600-\u06FF])/g, '$1\u00A0ج')
 }
 
 /**

@@ -1,4 +1,5 @@
 // src/pages/debts/PayDebtModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { usePayDebt } from '@/hooks/useDebts'
 import { friendlyDbError } from '@/lib/errors'
@@ -33,7 +34,7 @@ export function PayDebtModal({ debt, onClose }: { debt: Debt; onClose: () => voi
           onChange={e => setAmount(e.target.value)} autoFocus />
       </label>
       <label className={label}>التاريخ
-        <input className={INPUT_CLS} type="date" value={paidOn} onChange={e => setPaidOn(e.target.value)} />
+        <DateInput className={INPUT_CLS} value={paidOn} onChange={setPaidOn} />
       </label>
     </ModalShell>
   )

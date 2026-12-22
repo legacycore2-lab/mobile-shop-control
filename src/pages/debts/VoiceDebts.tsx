@@ -54,8 +54,13 @@ export function VoiceDebts() {
         className={cn('flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-white',
           calling ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-700 hover:bg-emerald-800')}>
         {calling ? <PhoneOff size={16} /> : <Mic size={16} />}
-        {call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'إضافة بالصوت'}
+        {call.state === 'mic' ? 'بيفتح المايك...' : call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'إضافة بالصوت'}
       </button>
+      {call.state === 'mic' && (
+        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+          لو المتصفح طلب إذن المايك، دوس «سماح» عشان نبدأ.
+        </p>
+      )}
       {call.state === 'on' && (
         <p role="status" className="text-sm text-emerald-700 dark:text-emerald-300">
           سامعك.{call.heard && ` «${call.heard}»`}

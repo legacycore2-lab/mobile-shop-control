@@ -1,6 +1,7 @@
 // src/pages/reports/tabs/OverviewTab.tsx
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { cn } from '@/lib/cn'
+import { formatDayMonth } from '@/lib/dateKey'
 import { fmt } from '@/lib/fmt'
 import { KpiCard, BarChart } from '../components/ReportWidgets'
 import { useProfitability } from '@/hooks/useProfitability'
@@ -137,7 +138,7 @@ export function OverviewTabContent(props: Record<string, any>) {
                   const share = all > 0 ? (totals.revenue / all) * 100 : 0
                   return (
                     <div key={label}>
-                      <div className="flex justify-between text-xs mb-1">
+                      <div className="flex flex-wrap justify-between gap-x-3 text-xs mb-1">
                         <span className="font-semibold text-gray-700 dark:text-gray-300">{label} · {fmt(totals.units)} وحدة</span>
                         <span className="text-gray-600 dark:text-gray-400">
                           إيراد {fmt(totals.revenue)} ج · ربح {fmt(totals.profit)} ج · هامش {totals.margin_pct.toFixed(1)}% · حصة {share.toFixed(1)}%
@@ -156,7 +157,7 @@ export function OverviewTabContent(props: Record<string, any>) {
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
               <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4">نشاط الأجهزة — آخر 30 يوم</h3>
               {actLoad ? <div className="h-36 bg-gray-100 dark:bg-gray-800 rounded animate-pulse"/> : (
-                <BarChart data={activity as unknown as ({[key:string]:unknown})[]} valueKey="devices_sold" labelKey="date" color="green" height={140}/>
+                <BarChart data={activity as unknown as ({[key:string]:unknown})[]} valueKey="devices_sold" labelKey="date" formatLabel={formatDayMonth} color="green" height={140}/>
               )}
             </div>
           </>

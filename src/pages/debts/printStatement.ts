@@ -1,6 +1,7 @@
 // src/pages/debts/printStatement.ts
+import { printHtml } from '@/lib/printWindow'
 import { fmtCurrency } from '@/lib/fmt'
-import { formatDateKeyAr, todayKey } from '@/lib/dateKey'
+import { formatDateWithDay, todayKey } from '@/lib/dateKey'
 import { esc } from '@/pages/daily-close/printDailyClose'
 import type { DebtStatement } from '@/types/debtStatement'
 import { balanceText, lineLabel } from './statementText'
@@ -38,7 +39,7 @@ export function printStatement(statement: DebtStatement): void {
 <body>
   <header>
     <h1>كشف حساب — ${esc(statement.party)}</h1>
-    <p>تاريخ الطباعة: ${formatDateKeyAr(todayKey())}</p>
+    <p>تاريخ الطباعة: ${formatDateWithDay(todayKey())}</p>
   </header>
   <div class="summary">
     <div>المتبقي ليا<b>${fmtCurrency(statement.receivable)}</b></div>
@@ -53,6 +54,5 @@ export function printStatement(statement: DebtStatement): void {
 </body>
 </html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }

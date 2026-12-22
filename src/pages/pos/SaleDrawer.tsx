@@ -1,4 +1,5 @@
 // src/pages/pos/SaleDrawer.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState } from 'react'
 import { ConfirmModal } from '@/components/ui/ConfirmModal'
 import { X, Smartphone, Tag, CheckCircle, XCircle, AlertCircle, Printer } from 'lucide-react'
@@ -125,7 +126,7 @@ export function SaleDrawer({ invoiceId, onClose }: { invoiceId: string; onClose:
               <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 space-y-2.5">
                 <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">الملخص المالي</p>
                 {[
-                  ['التاريخ',      new Date(inv.invoice_date).toLocaleDateString('ar-EG')],
+                  ['التاريخ',      formatDate(inv.invoice_date)],
                   ['إجمالي البيع', `${fmt(inv.total_amount)} ج.م`],
                   ['الخصم',        `${fmt(inv.discount)} ج.م`],
                   ['المدفوع',      `${fmt(inv.paid_amount)} ج.م`],

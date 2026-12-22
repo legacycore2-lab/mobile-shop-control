@@ -1,4 +1,5 @@
 // src/pages/debts/DebtFormModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { useSaveDebt } from '@/hooks/useDebts'
 import { friendlyDbError } from '@/lib/errors'
@@ -49,7 +50,7 @@ export function DebtFormModal({ direction, debt, onClose }: DebtFormModalProps) 
         <input className={INPUT_CLS} type="number" min="0.01" step="0.01" value={form.amount} onChange={set('amount')} />
       </label>
       <label className={label}>تاريخ الاستحقاق
-        <input className={INPUT_CLS} type="date" value={form.due_date} onChange={set('due_date')} />
+        <DateInput className={INPUT_CLS} value={form.due_date} onChange={v => setForm(f => ({ ...f, due_date: v }))} />
       </label>
     </ModalShell>
   )

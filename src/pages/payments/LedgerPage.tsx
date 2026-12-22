@@ -1,4 +1,5 @@
 // src/pages/payments/LedgerPage.tsx
+import { KpiBody } from '@/components/shared/KpiBody'
 import { useState, useMemo, useEffect } from 'react'
 import { Search, TrendingDown, TrendingUp, Users, Truck, DollarSign, CreditCard, ExternalLink, Banknote } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
@@ -207,7 +208,7 @@ function LedgerPageContent() {
           { label: 'مديونية العملاء',  value: customerDebt, sub: `${customersOwed} عميل بمديونية`,  icon: TrendingUp,   color: 'amber' },
           { label: 'إجمالي الموردين',  value: supplierLedger.length, sub: 'مورد مسجل', icon: Truck,   color: 'blue', isCount: true },
           { label: 'إجمالي العملاء',   value: customerLedger.length, sub: 'عميل مسجل',  icon: Users,  color: 'purple', isCount: true },
-        ].map(({ label, value, sub, icon: Icon, color, isCount }) => {
+        ].map(({ label, value, sub, icon, color, isCount }) => {
           const C: Record<string, string> = {
             red:    'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border-red-100 dark:border-red-900',
             amber:  'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900',
@@ -216,18 +217,7 @@ function LedgerPageContent() {
           }
           return (
             <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
-                    {isCount ? value : `${fmt(value as number)} ج`}
-                  </p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{sub}</p>
-                </div>
-                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border', C[color])}>
-                  <Icon size={18} />
-                </div>
-              </div>
+              <KpiBody label={label} value={isCount ? value : `${fmt(value)} ج`} sub={sub} icon={icon} iconBox={cn('border', C[color])} />
             </div>
           )
         })}

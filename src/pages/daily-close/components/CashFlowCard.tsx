@@ -1,4 +1,5 @@
 // src/pages/daily-close/components/CashFlowCard.tsx
+import { FitText } from '@/components/shared/FitText'
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react'
 import { Card, CardHeader } from '@/components/ui/Card'
 import { CASH_METHOD_LABELS } from '@/constants/paymentMethods'
@@ -29,13 +30,13 @@ export function CashFlowCard({ cash }: Props) {
           <div className="flex items-center gap-1.5 text-xs text-green-700 dark:text-green-400">
             <ArrowDownLeft size={14} /> داخل
           </div>
-          <p className="text-lg font-bold text-green-700 dark:text-green-400 mt-1">{fmtCurrency(cash.totalIn)}</p>
+          <FitText maxRem={1.125} className="font-bold text-green-700 dark:text-green-400 mt-1">{fmtCurrency(cash.totalIn)}</FitText>
         </div>
         <div className="rounded-lg bg-red-50 dark:bg-red-900/20 p-3">
           <div className="flex items-center gap-1.5 text-xs text-red-700 dark:text-red-400">
             <ArrowUpRight size={14} /> خارج
           </div>
-          <p className="text-lg font-bold text-red-700 dark:text-red-400 mt-1">{fmtCurrency(cash.totalOut)}</p>
+          <FitText maxRem={1.125} className="font-bold text-red-700 dark:text-red-400 mt-1">{fmtCurrency(cash.totalOut)}</FitText>
         </div>
       </div>
 

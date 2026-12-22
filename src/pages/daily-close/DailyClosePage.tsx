@@ -1,4 +1,5 @@
 // src/pages/daily-close/DailyClosePage.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -12,7 +13,7 @@ import { Card } from '@/components/ui/Card'
 import { exportDailyClosePdf } from '@/lib/pdfExport'
 import { printDailyClose } from './printDailyClose'
 import { printDailyCloseReceipt } from './printDailyCloseReceipt'
-import { formatDateKeyAr, shiftDateKey, todayKey } from '@/lib/dateKey'
+import { formatDateWithDay, shiftDateKey, todayKey } from '@/lib/dateKey'
 import { fmtCurrency } from '@/lib/fmt'
 import { CashFlowCard } from './components/CashFlowCard'
 import { ProfitCard } from './components/ProfitCard'
@@ -35,17 +36,16 @@ export function DailyClosePage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white">إقفال اليوم</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{formatDateKeyAr(date)}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{formatDateWithDay(date)}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" variant="secondary" icon={<ChevronRight size={14} />}
             onClick={() => setDate(d => shiftDateKey(d, -1))} aria-label="اليوم السابق" />
-          <input
-            type="date"
+          <DateInput
             value={date}
             max={todayKey()}
-            onChange={e => e.target.value && setDate(e.target.value)}
+            required onChange={setDate}
             className="h-8 px-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
           />
           <Button size="sm" variant="secondary" icon={<ChevronLeft size={14} />}
@@ -62,7 +62,7 @@ export function DailyClosePage() {
             طباعة A4
           </Button>
           <Button size="sm" variant="secondary" icon={<FileDown size={14} />}
-            disabled={!data || !canPdf} onClick={() => data && exportDailyClosePdf(data, 'preview')}>
+            disabled={!data || !canPdf} onClick={() => data && exportDailyClosePdf(data)}>
             PDF
           </Button>
         </div>

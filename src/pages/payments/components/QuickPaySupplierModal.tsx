@@ -1,4 +1,5 @@
 // src/pages/payments/components/QuickPaySupplierModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useEffect } from 'react'
 import { Banknote } from 'lucide-react'
 import { cn } from '@/lib/cn'
@@ -133,7 +134,7 @@ export function QuickPaySupplierModal({
             </div>
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">التاريخ</label>
-              <input type="date" value={date} onChange={e => setDate(e.target.value)} className={inp} />
+              <DateInput value={date} onChange={setDate} className={inp} />
             </div>
           </div>
           {/* Notes */}

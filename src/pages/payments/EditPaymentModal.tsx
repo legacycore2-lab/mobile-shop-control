@@ -1,4 +1,6 @@
 // src/pages/payments/EditPaymentModal.tsx
+import { formatDate } from '@/lib/dateKey'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState } from 'react'
 import { X, DollarSign, AlertCircle, Pencil } from 'lucide-react'
 import { useUpdatePayment } from '@/hooks/usePayments'
@@ -146,10 +148,10 @@ export function EditPaymentModal({
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">تاريخ الدفع</label>
                 {unlocked ? (
-                  <input type="date" value={paymentDate} onChange={e => setPaymentDate(e.target.value)} className={inp} />
+                  <DateInput value={paymentDate} onChange={setPaymentDate} className={inp} />
                 ) : (
                   <div className={inpLocked}>
-                    <span>{new Date(currentDate).toLocaleDateString('ar-EG')}</span>
+                    <span>{formatDate(currentDate)}</span>
                   </div>
                 )}
               </div>

@@ -120,10 +120,10 @@ export function TopProfitTabContent({ from, to, kind, onKindChange }: Props) {
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
-                    <p dir="auto" className="text-sm font-semibold text-gray-900 dark:text-white truncate">{r.name}</p>
+                    <p dir="auto" className="text-sm font-semibold text-gray-900 dark:text-white min-w-0">{r.name}</p>
                     <KindChip kind={r.kind} />
                   </div>
-                  <p dir="auto" className="text-xs text-gray-400 truncate md:hidden">
+                  <p dir="auto" className="text-xs text-gray-400 md:hidden">
                     {fmt(r.units)} وحدة · إيراد {fmt(r.revenue)} ج · تكلفة {fmt(r.cost)} ج
                   </p>
                   <p dir="auto" className="hidden md:block text-xs text-gray-400 truncate">{r.subtitle}</p>

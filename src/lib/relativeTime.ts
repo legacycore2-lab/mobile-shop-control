@@ -1,12 +1,7 @@
 // src/lib/relativeTime.ts
 // وقت نسبي بالعربي بأرقام غربية (متوافق مع باقي النظام)
 
-function clock(d: Date): string {
-  const h24    = d.getHours()
-  const h12    = h24 % 12 === 0 ? 12 : h24 % 12
-  const minute = String(d.getMinutes()).padStart(2, '0')
-  return `${h12}:${minute} ${h24 < 12 ? 'ص' : 'م'}`
-}
+import { formatClock, formatDate } from '@/lib/dateKey'
 
 function dayStart(d: Date): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
@@ -32,7 +27,7 @@ export function formatRelativeAr(iso: string, now: Date): string {
   }
 
   const dayDiff = Math.round((dayStart(now) - dayStart(then)) / 86_400_000)
-  if (dayDiff <= 0) return clock(then)
-  if (dayDiff === 1) return `أمس ${clock(then)}`
-  return `${then.getDate()}/${then.getMonth() + 1}`
+  if (dayDiff <= 0) return formatClock(then)
+  if (dayDiff === 1) return `أمس ${formatClock(then)}`
+  return formatDate(then)
 }

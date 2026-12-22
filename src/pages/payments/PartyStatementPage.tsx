@@ -1,4 +1,8 @@
 // src/pages/payments/PartyStatementPage.tsx
+import { FitText } from '@/components/shared/FitText'
+import { printHtml } from '@/lib/printWindow'
+import { formatDate } from '@/lib/dateKey'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
@@ -58,7 +62,7 @@ function printStatement(opts: {
 }) {
   const { partyName, partyPhone, partyType, openingBal, totalInvoiced, totalPaid, balance, invoices, payments } = opts
   const isSupplier = partyType === 'supplier'
-  const today = new Date().toLocaleDateString('ar-EG')
+  const today = formatDate(new Date())
 
   const html = `
 <!DOCTYPE html>
@@ -119,15 +123,15 @@ function printStatement(opts: {
   <div class="summary">
     <div class="summary-card">
       <div class="label">رصيد افتتاحي</div>
-      <div class="value">${fmt(openingBal)} ج</div>
+      <div class="value">${fmt(openingBal)} ج</div>
     </div>
     <div class="summary-card">
       <div class="label">${isSupplier ? 'إجمالي المشتريات' : 'إجمالي المبيعات'}</div>
-      <div class="value">${fmt(totalInvoiced)} ج</div>
+      <div class="value">${fmt(totalInvoiced)} ج</div>
     </div>
     <div class="summary-card">
       <div class="label">إجمالي المدفوع</div>
-      <div class="value">${fmt(totalPaid)} ج</div>
+      <div class="value">${fmt(totalPaid)} ج</div>
     </div>
     <div class="summary-card ${balance > 0 ? 'balance-due' : balance < 0 ? 'balance-credit' : 'balance-ok'}">
       <div class="label">الرصيد المتبقي</div>
@@ -151,23 +155,23 @@ function printStatement(opts: {
       ${invoices.map(inv => `
         <tr>
           <td><strong>${inv.invoice_number}</strong></td>
-          <td>${new Date(inv.invoice_date).toLocaleDateString('ar-EG')}</td>
-          <td>${fmt(inv.total_amount)} ج</td>
+          <td>${formatDate(inv.invoice_date)}</td>
+          <td>${fmt(inv.total_amount)} ج</td>
           <td>${inv.discount > 0 ? fmt(inv.discount) + ' ج' : '—'}</td>
-          <td>${fmt(inv.paid_amount)} ج</td>
+          <td>${fmt(inv.paid_amount)} ج</td>
           <td>
             <span class="badge ${inv.remaining > 0 ? 'badge-red' : 'badge-green'}">
-              ${fmt(inv.remaining)} ج
+              ${fmt(inv.remaining)} ج
             </span>
           </td>
         </tr>
       `).join('')}
       <tr class="balance-row">
         <td colspan="2"><strong>الإجمالي</strong></td>
-        <td><strong>${fmt(invoices.reduce((s,i) => s + i.total_amount, 0))} ج</strong></td>
-        <td><strong>${fmt(invoices.reduce((s,i) => s + i.discount, 0))} ج</strong></td>
-        <td><strong>${fmt(invoices.reduce((s,i) => s + i.paid_amount, 0))} ج</strong></td>
-        <td><strong>${fmt(invoices.reduce((s,i) => s + i.remaining, 0))} ج</strong></td>
+        <td><strong>${fmt(invoices.reduce((s,i) => s + i.total_amount, 0))} ج</strong></td>
+        <td><strong>${fmt(invoices.reduce((s,i) => s + i.discount, 0))} ج</strong></td>
+        <td><strong>${fmt(invoices.reduce((s,i) => s + i.paid_amount, 0))} ج</strong></td>
+        <td><strong>${fmt(invoices.reduce((s,i) => s + i.remaining, 0))} ج</strong></td>
       </tr>
     </tbody>
   </table>
@@ -188,15 +192,15 @@ function printStatement(opts: {
       ${payments.map(p => `
         <tr>
           <td>${p.invoice_number}</td>
-          <td>${new Date(p.payment_date).toLocaleDateString('ar-EG')}</td>
+          <td>${formatDate(p.payment_date)}</td>
           <td>${METHOD_LABELS[p.payment_method] ?? p.payment_method}</td>
           <td>${p.notes ?? '—'}</td>
-          <td><strong>${fmt(p.amount)} ج</strong></td>
+          <td><strong>${fmt(p.amount)} ج</strong></td>
         </tr>
       `).join('')}
       <tr class="balance-row">
         <td colspan="4"><strong>إجمالي المدفوعات</strong></td>
-        <td><strong>${fmt(payments.reduce((s,p) => s + p.amount, 0))} ج</strong></td>
+        <td><strong>${fmt(payments.reduce((s,p) => s + p.amount, 0))} ج</strong></td>
       </tr>
     </tbody>
   </table>
@@ -212,8 +216,7 @@ function printStatement(opts: {
 </body>
 </html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }
 
 // ── Main Page ─────────────────────────────────────────────────────────────────
@@ -262,7 +265,7 @@ function SimplePayModal({
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
           <div>
             <p className="text-sm font-bold text-gray-900 dark:text-white">تسجيل دفعة</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{invoiceNumber} — المتبقي: {fmt(remaining)} ج</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{invoiceNumber} — المتبقي: {fmt(remaining)} ج</p>
           </div>
           <button onClick={onClose}
             className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600">
@@ -286,7 +289,7 @@ function SimplePayModal({
           </select>
 
           {/* Date */}
-          <input type="date" value={date} onChange={e => setDate(e.target.value)} className={inp} />
+          <DateInput value={date} onChange={setDate} className={inp} />
 
           {error && <p className="text-xs text-red-500 text-center">{error}</p>}
         </div>
@@ -404,14 +407,14 @@ function PartyStatementPageContent() {
         ].map(({ label, value, color }) => (
           <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
             <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
-            <p className={cn('text-2xl font-bold mt-1',
+            <FitText className={cn('font-bold mt-1',
               color === 'red'   ? 'text-red-600 dark:text-red-400' :
               color === 'green' ? 'text-green-600 dark:text-green-400' :
               color === 'blue'  ? 'text-blue-600 dark:text-blue-400' :
               'text-gray-900 dark:text-white'
             )}>
-              {fmt(Math.abs(value))} ج
-            </p>
+              {`${fmt(Math.abs(value))} ج`}
+            </FitText>
             {label === 'الرصيد المتبقي' && (
               <p className={cn('text-xs mt-1', value > 0 ? 'text-red-500' : 'text-green-500')}>
                 {value > 0 ? 'مديونية' : value < 0 ? '★ رصيد دائن — سيُخصم من الفواتير القادمة' : 'مسدد بالكامل ✓'}
@@ -431,7 +434,7 @@ function PartyStatementPageContent() {
           </div>
           {totalInvoiceRemaining > 0 && (
             <span className="text-xs font-bold text-red-600 dark:text-red-400">
-              إجمالي المتبقي: {fmt(totalInvoiceRemaining)} ج
+              إجمالي المتبقي: {fmt(totalInvoiceRemaining)} ج
             </span>
           )}
         </div>
@@ -465,18 +468,18 @@ function PartyStatementPageContent() {
                           <span className="font-mono text-xs font-bold text-gray-700 dark:text-gray-300">{inv.invoice_number}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500">{new Date(inv.invoice_date).toLocaleDateString('ar-EG')}</td>
-                      <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">{fmt(inv.total_amount)} ج</td>
+                      <td className="px-4 py-3 text-xs text-gray-500">{formatDate(inv.invoice_date)}</td>
+                      <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">{fmt(inv.total_amount)} ج</td>
                       <td className="px-4 py-3 text-gray-400">{inv.discount > 0 ? `${fmt(inv.discount)} ج` : '—'}</td>
-                      <td className="px-4 py-3 text-green-600 dark:text-green-400 font-medium">{fmt(inv.paid_amount)} ج</td>
+                      <td className="px-4 py-3 text-green-600 dark:text-green-400 font-medium">{fmt(inv.paid_amount)} ج</td>
                       <td className="px-4 py-3">
-                        <span className={cn('inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold',
+                        <span className={cn('inline-flex whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold',
                           inv.remaining > 0
                             ? 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
                             : 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
                         )}>
                           {inv.remaining > 0 ? <AlertCircle size={10} /> : <CheckCircle size={10} />}
-                          {fmt(inv.remaining)} ج
+                          {fmt(inv.remaining)} ج
                         </span>
                       </td>
                       <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
@@ -509,7 +512,7 @@ function PartyStatementPageContent() {
                                       <span className="text-xs text-gray-400 font-mono">{d.imei1}</span>
                                     </div>
                                     <span className="text-xs font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                                      {fmt(d.cost_price ?? d.price ?? 0)} ج
+                                      {fmt(d.cost_price ?? d.price ?? 0)} ج
                                     </span>
                                   </div>
                                 ))}
@@ -529,7 +532,7 @@ function PartyStatementPageContent() {
                                       <span className="text-xs text-gray-400">{p.quantity} {p.unit}</span>
                                     </div>
                                     <span className="text-xs font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                                      {fmt(p.quantity * p.unit_price)} ج
+                                      {fmt(p.quantity * p.unit_price)} ج
                                     </span>
                                   </div>
                                 ))}
@@ -547,10 +550,10 @@ function PartyStatementPageContent() {
               <tfoot>
                 <tr className="bg-blue-50 dark:bg-blue-900/10 border-t-2 border-blue-200 dark:border-blue-800">
                   <td className="px-4 py-3 text-xs font-bold text-blue-700 dark:text-blue-400" colSpan={2}>الإجمالي</td>
-                  <td className="px-4 py-3 text-sm font-bold text-gray-900 dark:text-white">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.total_amount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-gray-500">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.discount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.paid_amount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-red-600">{fmt(totalInvoiceRemaining)} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-gray-900 dark:text-white">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.total_amount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-gray-500">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.discount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.paid_amount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-red-600">{fmt(totalInvoiceRemaining)} ج</td>
                   <td />
                 </tr>
               </tfoot>
@@ -581,10 +584,10 @@ function PartyStatementPageContent() {
               ) : payments.map(p => (
                 <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
                   <td className="px-4 py-3 font-mono text-xs text-gray-500">{p.invoice_number}</td>
-                  <td className="px-4 py-3 text-xs text-gray-500">{new Date(p.payment_date).toLocaleDateString('ar-EG')}</td>
+                  <td className="px-4 py-3 text-xs text-gray-500">{formatDate(p.payment_date)}</td>
                   <td className="px-4 py-3 text-xs text-gray-600 dark:text-gray-400">{METHOD_LABELS[p.payment_method] ?? p.payment_method}</td>
                   <td className="px-4 py-3 text-xs text-gray-400">{p.notes ?? '—'}</td>
-                  <td className="px-4 py-3 font-bold text-green-600 dark:text-green-400">{fmt(p.amount)} ج</td>
+                  <td className="px-4 py-3 font-bold text-green-600 dark:text-green-400">{fmt(p.amount)} ج</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setEditPayModal({
@@ -608,7 +611,7 @@ function PartyStatementPageContent() {
               <tfoot>
                 <tr className="bg-green-50 dark:bg-green-900/10 border-t-2 border-green-200 dark:border-green-800">
                   <td className="px-4 py-3 text-xs font-bold text-green-700 dark:text-green-400" colSpan={4}>إجمالي المدفوعات</td>
-                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(payments.reduce((s,p)=>s+Number(p.amount),0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(payments.reduce((s,p)=>s+Number(p.amount),0))} ج</td>
                 </tr>
               </tfoot>
             )}

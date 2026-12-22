@@ -1,6 +1,8 @@
 // src/pages/reports/print/printEngine.ts
 // HTML print-to-window functions — all exported
 
+import { printHtml } from '@/lib/printWindow'
+import { formatDate } from '@/lib/dateKey'
 import { fmt } from '@/lib/fmt'
 
 export function printStyles() {
@@ -42,7 +44,7 @@ export function printStyles() {
 }
 
 export function printHeader(title: string, subtitle: string, dateRange?: string) {
-  const today = new Date().toLocaleDateString('ar-EG', { year:'numeric', month:'long', day:'numeric' })
+  const today = formatDate(new Date())
   return `
     <div class="header">
       <div class="header-title">
@@ -86,7 +88,7 @@ export function openPrint(body: string, title: string, dateRange?: string) {
       ${body}
       <div class="footer">
         <span>Mobile Shop Control — نظام إدارة المحل</span>
-        <span>${title} — ${new Date().toLocaleDateString('en-US')}</span>
+        <span>${title} — ${formatDate(new Date())}</span>
       </div>
     </div>
     <script>
@@ -94,8 +96,7 @@ export function openPrint(body: string, title: string, dateRange?: string) {
       document.fonts.ready.then(() => window.print())
     </script>
   </body></html>`
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }
 
 // ── Print functions per tab ───────────────────────────────────────────────────
@@ -237,7 +238,7 @@ export async function printSuppliers(suppliers: unknown[], suppliersWithIds: unk
   const rows = suppliers as {supplier_name:string;total_devices:number;total_cost:number}[]
   const suppIds = suppliersWithIds as {supplier_id:string;supplier_name:string;total_invoiced:number;total_paid:number;balance:number}[]
   const total = rows.reduce((s,r)=>s+r.total_cost,0)
-  const today = new Date().toLocaleDateString('ar-EG', {year:'numeric',month:'long',day:'numeric'})
+  const today = formatDate(new Date())
 
   // Fetch invoices + payments for each supplier
   const { paymentsService } = await import('@/services/payments.service')
@@ -335,7 +336,7 @@ export async function printSuppliers(suppliers: unknown[], suppliersWithIds: unk
                 <tr style="background:#f0fdf4!important">
                   <td></td>
                   <td colspan="2" style="font-size:10px;color:#15803d;padding-right:24px">
-                    ↳ دفعة ${pi+1}: ${new Date(p.payment_date).toLocaleDateString('ar-EG')} — ${METHOD[p.payment_method]??p.payment_method}
+                    ↳ دفعة ${pi+1}: ${formatDate(p.payment_date)} — ${METHOD[p.payment_method]??p.payment_method}
                   </td>
                   <td></td><td></td>
                   <td style="font-size:10px;color:#15803d;font-weight:700">${fmt(p.amount)} ج</td>
@@ -344,7 +345,7 @@ export async function printSuppliers(suppliers: unknown[], suppliersWithIds: unk
               return `<tr>
               <td>${i+1}</td>
               <td><strong>${inv.invoice_number}</strong></td>
-              <td>${new Date(inv.invoice_date).toLocaleDateString('ar-EG')}</td>
+              <td>${formatDate(inv.invoice_date)}</td>
               <td>${fmt(inv.total_amount)} ج</td>
               <td>${inv.discount > 0 ? fmt(inv.discount)+' ج' : '—'}</td>
               <td>
@@ -390,8 +391,7 @@ export async function printSuppliers(suppliers: unknown[], suppliersWithIds: unk
     <script>document.fonts.ready.then(()=>window.print())</script>
   </body></html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }
 
 export function printCustomers(customers: unknown[]) {

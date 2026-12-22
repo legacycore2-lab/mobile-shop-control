@@ -1,5 +1,6 @@
 // src/pages/reports/components/DateRangeBar.tsx
-import { Calendar, X } from 'lucide-react'
+import { DateInput } from '@/components/ui/DateInput'
+import { X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { toDateKey, todayKey, shiftDateKey } from '@/lib/dateKey'
 
@@ -47,11 +48,10 @@ export function DateRangeBar({ from, to, onChange }: Props) {
       ))}
       <span className="flex-1" />
       <div className="flex items-center gap-1.5 border border-gray-200 dark:border-gray-700 rounded-lg px-2">
-        <Calendar size={13} className="text-gray-400 flex-shrink-0" />
-        <input type="date" value={from} onChange={e => onChange(e.target.value, to)}
+        <DateInput aria-label="من تاريخ" value={from} onChange={v => onChange(v, to)}
           className="h-7 text-xs bg-transparent text-gray-900 dark:text-white focus:outline-none w-28" />
         <span className="text-gray-300 text-xs">—</span>
-        <input type="date" value={to} onChange={e => onChange(from, e.target.value)}
+        <DateInput aria-label="إلى تاريخ" value={to} onChange={v => onChange(from, v)}
           className="h-7 text-xs bg-transparent text-gray-900 dark:text-white focus:outline-none w-28" />
         {(from || to) && (
           <button onClick={() => onChange('', '')} aria-label="مسح الفترة" className="text-gray-400 hover:text-red-500">

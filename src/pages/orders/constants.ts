@@ -1,4 +1,5 @@
 // src/pages/orders/constants.ts
+import { formatDateTime } from '@/lib/dateKey'
 import type { CatalogOrderStatus } from '@/types/database'
 
 export const ORDER_STATUS_MAP: Record<CatalogOrderStatus, {
@@ -22,7 +23,5 @@ export const ORDER_FILTERS: { id: OrderFilter; label: string }[] = [
 ]
 
 export function fmtOrderDate(iso: string): string {
-  return new Date(iso).toLocaleString('ar-EG', {
-    day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
-  })
+  return formatDateTime(iso)
 }

@@ -1,5 +1,6 @@
 // src/pages/reports/tabs/MovementTab.tsx
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { DateInput } from '@/components/ui/DateInput'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/fmt'
 import { Badge } from '@/components/ui/Badge'
@@ -38,10 +39,10 @@ export function MovementTabContent(props: Record<string, any>) {
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Calendar size={14} className="text-gray-400"/>
-              <input type="date" value={movFrom} onChange={e=>setMovFrom(e.target.value)}
+              <DateInput value={movFrom} onChange={setMovFrom}
                 className="h-8 px-2 border border-gray-200 dark:border-gray-700 rounded-lg text-xs bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500"/>
               <span className="text-gray-400 text-xs">إلى</span>
-              <input type="date" value={movTo} onChange={e=>setMovTo(e.target.value)}
+              <DateInput value={movTo} onChange={setMovTo}
                 className="h-8 px-2 border border-gray-200 dark:border-gray-700 rounded-lg text-xs bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500"/>
             </div>
             <button onClick={()=>{void refetchProd();void refetchDev()}}

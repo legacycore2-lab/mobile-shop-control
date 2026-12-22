@@ -1,5 +1,6 @@
 // src/components/shared/ScanFlashCard.tsx
 // بطاقة سريعة تظهر لما تسكن IMEI أو باركود منتج — تختفي تلقائي بعد 8 ثواني
+import { formatDate } from '@/lib/dateKey'
 import { useEffect, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -470,7 +471,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
                     <div className="mt-1.5 pt-1.5 border-t border-gray-200 dark:border-gray-700">
                       {device.customer_name && <InfoRow label="العميل">{device.customer_name}</InfoRow>}
                       {device.sold_at && (
-                        <InfoRow label="تاريخ البيع">{new Date(device.sold_at).toLocaleDateString('en-GB')}</InfoRow>
+                        <InfoRow label="تاريخ البيع">{formatDate(device.sold_at)}</InfoRow>
                       )}
                     </div>
                   )}

@@ -1,4 +1,7 @@
 // src/pages/expenses/ExpensesPage.tsx
+import { KpiBody } from '@/components/shared/KpiBody'
+import { formatDate } from '@/lib/dateKey'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useMemo } from 'react'
 import {
   Plus, Pencil, Trash2, Search, TrendingDown,
@@ -116,7 +119,7 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={lbl}>التاريخ *</label>
-              <input type="date" value={form.expense_date} onChange={set('expense_date')} className={inp} />
+              <DateInput value={form.expense_date} onChange={v => setForm(f => ({ ...f, expense_date: v }))} className={inp} />
             </div>
             <div>
               <label className={lbl}>طريقة الدفع</label>
@@ -250,20 +253,11 @@ export function ExpensesPage() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {kpi.map(({ label, value, color, icon: Icon, sub }) => {
+        {kpi.map(({ label, value, color, icon, sub }) => {
           const c = colorMap[color]
           return (
             <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-                  <p className="text-xl font-bold text-gray-900 dark:text-white mt-1 leading-tight truncate">{value}</p>
-                  {sub && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 truncate">{sub}</p>}
-                </div>
-                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border', c.bg, c.bd)}>
-                  <Icon size={18} className={c.ic} />
-                </div>
-              </div>
+              <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={cn('border', c.bg, c.bd)} iconClass={c.ic} />
             </div>
           )
         })}
@@ -353,7 +347,7 @@ export function ExpensesPage() {
                 <tr key={exp.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
                     <span className="text-xs text-gray-500 dark:text-gray-400">
-                      {new Date(exp.expense_date).toLocaleDateString('ar-EG')}
+                      {formatDate(exp.expense_date)}
                     </span>
                   </td>
                   <td className="px-4 py-3">

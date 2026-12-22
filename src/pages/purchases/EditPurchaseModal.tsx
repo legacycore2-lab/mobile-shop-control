@@ -1,4 +1,6 @@
 // src/pages/purchases/EditPurchaseModal.tsx
+import { formatDate } from '@/lib/dateKey'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useCallback, useRef, useEffect } from 'react'
 import {
   X, Smartphone, Tag, AlertCircle, FileText,
@@ -76,7 +78,7 @@ function AddDeviceInlineForm({
   const { data: imeiLookup } = useDeviceByImei(form.imei1)
   const previousSale = imeiLookup?.device?.status === 'sold' ? imeiLookup.device : null
   const previousSaleDate = previousSale?.sold_at
-    ? new Date(previousSale.sold_at).toLocaleDateString('en-GB')
+    ? formatDate(previousSale.sold_at)
     : null
 
   const [newBrandName, setNewBrandName] = useState('')
@@ -614,7 +616,7 @@ export function EditPurchaseModal({
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className={labelCls}>تاريخ الفاتورة <span className="text-red-500">*</span></label>
-                <input type="date" value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)} className={inputCls} />
+                <DateInput value={invoiceDate} onChange={setInvoiceDate} className={inputCls} />
               </div>
               {detail && detail.invoice.status === 'confirmed' ? (
                 <InvoicePaymentsEditor invoiceId={invoiceId} invoiceNumber={detail.invoice.invoice_number}

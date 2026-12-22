@@ -1,4 +1,5 @@
 // src/pages/audit/AuditLogsPage.tsx
+import { formatDateTime } from '@/lib/dateKey'
 import { useState, useMemo } from 'react'
 import {
   Search, Shield, ChevronLeft, ChevronRight,
@@ -164,7 +165,7 @@ function DetailModal({ log, onClose }: { log: LogRow; onClose: () => void }) {
             </div>
             <div>
               <p className="font-bold text-gray-900 dark:text-white text-sm">تفاصيل العملية</p>
-              <p className="text-xs text-gray-400">{new Date(log.created_at).toLocaleString('ar-EG')}</p>
+              <p className="text-xs text-gray-400">{formatDateTime(log.created_at)}</p>
             </div>
           </div>
           <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
@@ -375,7 +376,7 @@ export function AuditLogsPage() {
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                         <Clock size={11} />
-                        {new Date(log.created_at).toLocaleString('ar-EG')}
+                        {formatDateTime(log.created_at)}
                       </div>
                     </td>
                     <td className="px-4 py-3">

@@ -1,5 +1,6 @@
 // src/pages/reports/tabs/StockTab.tsx
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { FitText } from '@/components/shared/FitText'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/fmt'
 import { Badge } from '@/components/ui/Badge'
@@ -136,11 +137,11 @@ export function StockTabContent(props: Record<string, any>) {
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-gray-500">قيمة الأجهزة</p>
-                  <p className="text-xl font-bold text-amber-600">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج</p>
+                  <FitText maxRem={1.25} className="font-bold text-amber-600">{`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}</FitText>
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-gray-500">قيمة المنتجات</p>
-                  <p className="text-xl font-bold text-purple-600">{fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج</p>
+                  <FitText maxRem={1.25} className="font-bold text-purple-600">{`${fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}</FitText>
                 </div>
               </div>
               <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-800 flex justify-between items-center">

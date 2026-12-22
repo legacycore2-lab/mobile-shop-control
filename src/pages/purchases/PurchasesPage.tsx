@@ -1,4 +1,5 @@
 // src/pages/purchases/PurchasesPage.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState, useMemo } from 'react'
 import {
   Search, Plus, Package, Truck, DollarSign, CheckCircle, Clock, XCircle,
@@ -167,7 +168,7 @@ export function PurchasesPage() {
                     </td>
                     {/* التاريخ */}
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap text-center">
-                      {new Date(inv.invoice_date).toLocaleDateString('ar-EG')}
+                      {formatDate(inv.invoice_date)}
                     </td>
                     {/* الأصناف */}
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 min-w-[160px] max-w-[260px]">

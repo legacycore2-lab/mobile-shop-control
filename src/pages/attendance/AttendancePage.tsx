@@ -1,4 +1,6 @@
 // src/pages/attendance/AttendancePage.tsx
+import { KpiBody } from '@/components/shared/KpiBody'
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useMemo } from 'react'
 import { ConfirmModal } from '@/components/ui/ConfirmModal'
 import {
@@ -171,7 +173,7 @@ export function AttendancePage() {
           { label: 'حضور اليوم',      value: presentCount,        icon: CheckCircle,   color: 'green' },
           { label: 'غياب اليوم',      value: absentCount,         icon: XCircle,       color: 'red'   },
           { label: 'متأخرين',         value: lateCount,           icon: AlertCircle,   color: 'amber' },
-        ].map(({ label, value, icon: Icon, color }) => {
+        ].map(({ label, value, icon, color }) => {
           const colors = {
             blue:  { bg: 'bg-blue-50   dark:bg-blue-900/20',   icon: 'text-blue-500',   border: 'border-blue-100   dark:border-blue-900'   },
             green: { bg: 'bg-green-50  dark:bg-green-900/20',  icon: 'text-green-500',  border: 'border-green-100  dark:border-green-900'  },
@@ -180,15 +182,7 @@ export function AttendancePage() {
           }[color]!
           return (
             <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{value}</p>
-                </div>
-                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border', colors.bg, colors.border)}>
-                  <Icon size={18} className={colors.icon} />
-                </div>
-              </div>
+              <KpiBody label={label} value={value} icon={icon} iconBox={cn('border', colors.bg, colors.border)} iconClass={colors.icon} />
             </div>
           )
         })}
@@ -228,9 +222,8 @@ export function AttendancePage() {
               className="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
               <ChevronRight size={16} />
             </button>
-            <input
-              type="date" value={selectedDate}
-              onChange={e => setSelectedDate(e.target.value)}
+            <DateInput value={selectedDate}
+              onChange={setSelectedDate}
               className="h-9 border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all"
             />
             <button onClick={() => stepDate(1)}

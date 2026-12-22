@@ -49,8 +49,13 @@ export function VoiceBar({
         )}
       >
         {calling ? <PhoneOff size={16} /> : <Mic size={16} />}
-        {call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'تسجيل الفاتورة بالصوت'}
+        {call.state === 'mic' ? 'بيفتح المايك...' : call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'تسجيل الفاتورة بالصوت'}
       </button>
+      {call.state === 'mic' && (
+        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+          لو المتصفح طلب إذن المايك، دوس «سماح» عشان نبدأ.
+        </p>
+      )}
       {call.state === 'on' && (
         <p role="status" className="text-sm text-blue-700 dark:text-blue-300">
           سامعك، والفاتورة بتتملي قدامك.{call.heard && ` «${call.heard}»`}

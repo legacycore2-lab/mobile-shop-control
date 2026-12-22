@@ -9,6 +9,8 @@ const ADDRESS =
 /** A forgotten call would eat the free quota. */
 const MAX_CALL_MS = 5 * 60_000
 const CONNECT_MS = 20_000
+/** الإذن ممكن يفضل معلّق من غير رد — من غير حد أقصى الزرار بيفضل واقف */
+const MIC_MS = 30_000
 
 type Message = {
   setupComplete?: unknown
@@ -21,7 +23,8 @@ type Message = {
   toolCall?: { functionCalls?: { id: string; name: string; args?: unknown }[] }
 }
 
-export type CallState = 'off' | 'connecting' | 'on'
+/** mic: مستنيين المستخدم يوافق على إذن المايك */
+export type CallState = 'off' | 'mic' | 'connecting' | 'on'
 
 /** What a call fills: the model's function name and where its one-use pass comes from. */
 export interface VoiceSource<C> {
@@ -81,7 +84,7 @@ export function useVoiceCall<T extends { reply?: string } = HeardInvoice, C = Vo
       if (message) handlers.current.onFail(message)
     }
     hangUp.current = () => end()
-    setState('connecting')
+    setState('mic')
     setHeard('')
     setReply('')
     // the microphone and the pass are fetched together: the call starts as soon as the slower of the two is done
@@ -90,7 +93,13 @@ export function useVoiceCall<T extends { reply?: string } = HeardInvoice, C = Vo
       () => false,
     )
     const asking = askPass(today, data, false)
-    if (!(await opening)) return end('مقدرتش أفتح المايك. اسمح للتطبيق يستخدمه من إعدادات المتصفح')
+    const unanswered = setTimeout(() => end('المتصفح مستني إذن المايك ومفيش رد. دوس على علامة القفل جنب عنوان الموقع واسمح بالمايك، وجرّب تاني'), MIC_MS)
+    timers.push(unanswered)
+    const opened = await opening
+    clearTimeout(unanswered)
+    if (over) return
+    if (!opened) return end('مقدرتش أفتح المايك. اسمح للتطبيق يستخدمه من إعدادات المتصفح')
+    setState('connecting')
     const first = await asking
     if (over) return
     // a new sentence replaces the one shown, once the model finished answering the old one

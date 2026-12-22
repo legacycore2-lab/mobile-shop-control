@@ -1,4 +1,5 @@
 // src/pages/debts/RecentActivity.tsx
+import { formatDateTime } from '@/lib/dateKey'
 import { ArrowDown, ArrowUp, History } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { fmtCurrency } from '@/lib/fmt'
@@ -32,7 +33,7 @@ export function RecentActivity({ activities }: { activities: DebtActivity[] }) {
                   {titleOf(a)} بمبلغ {fmtCurrency(a.amount)}
                 </p>
                 <p className="truncate text-xs text-gray-500">
-                  {a.party} · {new Date(a.at).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
+                  {a.party} · {formatDateTime(a.at)}
                 </p>
               </div>
             </li>

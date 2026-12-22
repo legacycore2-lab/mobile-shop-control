@@ -1,5 +1,5 @@
 // src/pages/reports/components/ReportWidgets.tsx
-import { cn } from '@/lib/cn'
+import { KpiBody } from '@/components/shared/KpiBody'
 import React from 'react'
 
 function fmtK(n: number) {
@@ -8,7 +8,7 @@ function fmtK(n: number) {
   return String(n)
 }
 
-export function KpiCard({ label, value, sub, icon: Icon, color }: {
+export function KpiCard({ label, value, sub, icon, color }: {
   label: string; value: string | number; sub?: string
   icon: React.ElementType
   color: 'blue' | 'green' | 'amber' | 'red' | 'purple' | 'teal'
@@ -23,54 +23,43 @@ export function KpiCard({ label, value, sub, icon: Icon, color }: {
   }
   return (
     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{value}</p>
-          {sub && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{sub}</p>}
-        </div>
-        <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', C[color])}>
-          <Icon size={18} />
-        </div>
-      </div>
+      <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={C[color]} />
     </div>
   )
 }
 
 // ── Bar Chart (pure CSS) ──────────────────────────────────────────────────────
 
-export function BarChart({ data, valueKey, labelKey, color = 'blue', height = 140 }: {
+const BAR_COLOR: Record<string, string> = {
+  green: 'bg-green-500', red: 'bg-red-500', amber: 'bg-amber-500', blue: 'bg-blue-500',
+}
+
+export function BarChart({ data, valueKey, labelKey, color = 'blue', height = 140, formatLabel = String }: {
   data: ({ [key: string]: unknown })[]
   valueKey: string; labelKey: string
   color?: string; height?: number
+  /** شكل النص تحت العمود (مثلاً تاريخ مختصر) */
+  formatLabel?: (label: string) => string
 }) {
   const max = Math.max(...data.map(d => Number(d[valueKey] ?? 0)), 1)
   return (
-    <div style={{ height }} className="flex items-end gap-1 overflow-x-auto px-1">
+    <div className="flex gap-1 overflow-x-auto px-1 pb-1">
       {data.map((d, i) => {
         const val = Number(d[valueKey] ?? 0)
         const pct = (val / max) * 100
         return (
-          <div key={i} className="flex flex-col items-center gap-0.5 flex-1 min-w-[28px]">
-            <div className="text-[9px] text-gray-500 dark:text-gray-400 truncate w-full text-center">
-              {fmtK(val)}
+          <div key={i} className="flex flex-col items-center gap-0.5 flex-1 min-w-[34px]">
+            <div style={{ height }} className="w-full flex flex-col items-center justify-end gap-0.5">
+              <span className="text-[10px] text-gray-500 dark:text-gray-400 whitespace-nowrap">{fmtK(val)}</span>
+              <div className={`w-full rounded-t-sm transition-all ${BAR_COLOR[color] ?? BAR_COLOR.blue}`}
+                style={{ height: `${Math.max(pct * 0.85, 1)}%` }} />
             </div>
-            <div
-              className={`w-full rounded-t-sm transition-all ${
-                color === 'green' ? 'bg-green-500' :
-                color === 'red'   ? 'bg-red-500'   :
-                color === 'amber' ? 'bg-amber-500' : 'bg-blue-500'
-              }`}
-              style={{ height: `${Math.max(pct, 2)}%` }}
-            />
-            <div className="text-[9px] text-gray-400 dark:text-gray-600 truncate w-full text-center">
-              {String(d[labelKey] ?? '').slice(0, 8)}
-            </div>
+            <span className="text-[10px] leading-tight text-gray-400 dark:text-gray-500 w-full text-center [overflow-wrap:anywhere]">
+              {formatLabel(String(d[labelKey] ?? ''))}
+            </span>
           </div>
         )
       })}
     </div>
   )
 }
-
-// ── Types ─────────────────────────────────────────────────────────────────────

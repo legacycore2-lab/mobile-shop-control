@@ -1,6 +1,7 @@
 // src/pages/purchases/components/DeviceInlineForm.tsx
 // Inline form to add a new device within a purchase invoice
 // src/pages/purchases/CreatePurchaseModal.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState, useCallback, useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import {
   Plus, X, Smartphone, Tag, AlertCircle, FileText,
@@ -109,7 +110,7 @@ export function AddDeviceInlineForm({
   const { data: imeiLookup } = useDeviceByImei(form.imei1)
   const previousSale = imeiLookup?.device?.status === 'sold' ? imeiLookup.device : null
   const previousSaleDate = previousSale?.sold_at
-    ? new Date(previousSale.sold_at).toLocaleDateString('en-GB')
+    ? formatDate(previousSale.sold_at)
     : null
 
   const [newBrandName, setNewBrandName] = useState('')

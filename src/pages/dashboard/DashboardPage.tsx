@@ -1,3 +1,6 @@
+import { FitText } from '@/components/shared/FitText'
+import { KpiBody } from '@/components/shared/KpiBody'
+import { formatDateWithDay } from '@/lib/dateKey'
 import { useMemo, useState } from 'react'
 import {
   Smartphone, TrendingUp, AlertTriangle, Package,
@@ -42,7 +45,7 @@ const COLOR_MAP: Record<ColorKey, { bg: string; icon: string; border: string; te
 }
 
 function KpiCard({
-  label, value, sub, icon: Icon, color, onClick, trend,
+  label, value, sub, icon, color, onClick, trend,
 }: {
   label: string
   value: string | number
@@ -61,25 +64,17 @@ function KpiCard({
         onClick && 'cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600',
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1 leading-tight">{value}</p>
-          {sub && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 truncate">{sub}</p>}
-          {trend && (
-            <div className={cn(
-              'flex items-center gap-1 mt-1.5 text-xs font-semibold',
-              trend.neutral ? 'text-gray-400' : trend.up ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400',
-            )}>
-              {trend.neutral ? <Minus size={10} /> : trend.up ? <ArrowUpRight size={10} /> : <ArrowDownRight size={10} />}
-              {trend.value}
-            </div>
-          )}
-        </div>
-        <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border', c.bg, c.border)}>
-          <Icon size={18} className={c.icon} />
-        </div>
-      </div>
+      <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={cn('border', c.bg, c.border)} iconClass={c.icon}>
+        {trend && (
+          <div className={cn(
+            'flex items-center gap-1 mt-1.5 text-xs font-semibold',
+            trend.neutral ? 'text-gray-400' : trend.up ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400',
+          )}>
+            {trend.neutral ? <Minus size={10} /> : trend.up ? <ArrowUpRight size={10} /> : <ArrowDownRight size={10} />}
+            {trend.value}
+          </div>
+        )}
+      </KpiBody>
     </div>
   )
 }
@@ -123,7 +118,7 @@ function FinBar({ label, value, color }: { label: string; value: number; color: 
   return (
     <div className={cn('rounded-xl border p-4 flex flex-col gap-1', c.bg, c.border)}>
       <p className={cn('text-xs font-semibold', c.text)}>{label}</p>
-      <p className="text-xl font-bold text-gray-900 dark:text-white">{fmt(value)} ج</p>
+      <FitText maxRem={1.25} className="font-bold text-gray-900 dark:text-white">{`${fmt(value)} ج`}</FitText>
     </div>
   )
 }
@@ -152,10 +147,10 @@ function DeviceRow({ d }: { d: MobileDeviceView }) {
   return (
     <div className="flex items-center justify-between py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0">
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
+        <p className="text-sm font-semibold text-gray-900 dark:text-white">
           {d.brand_name} {d.model_name}
         </p>
-        <p className="text-xs text-gray-400 dark:text-gray-600 font-mono mt-0.5 truncate">{d.imei1}</p>
+        <p className="text-xs text-gray-400 dark:text-gray-600 font-mono mt-0.5 break-all">{d.imei1}</p>
       </div>
       <div className="flex items-center gap-3 flex-shrink-0 mr-3">
         <span className="text-xs font-semibold text-gray-900 dark:text-white whitespace-nowrap">
@@ -299,7 +294,7 @@ export function DashboardPage() {
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white">لوحة التحكم</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-            {new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            {formatDateWithDay(new Date())}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -383,7 +378,7 @@ export function DashboardPage() {
               <p className={cn('text-xs font-semibold', netProfit >= 0 ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300')}>
                 {netProfit >= 0 ? 'صافي الربح' : 'صافي الخسارة'}
               </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">{fmt(Math.abs(netProfit))} ج</p>
+              <FitText className="font-bold text-gray-900 dark:text-white">{`${fmt(Math.abs(netProfit))} ج`}</FitText>
               {revenue > 0 && (
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   هامش صافي {((netProfit / revenue) * 100).toFixed(1)}% • إجمالي {((grossProfit / revenue) * 100).toFixed(1)}%

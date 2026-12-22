@@ -1,5 +1,7 @@
 // src/pages/pos/SaleInvoicePrint.ts
 // ── طباعة فاتورة البيع — A4 رسمية أو إيصال حراري 80mm (مع باركود كل صنف) ─────────
+import { printHtml } from '@/lib/printWindow'
+import { formatDate } from '@/lib/dateKey'
 import QRCode from 'qrcode'
 import { fmt } from '@/lib/fmt'
 import { SHOP_PHONE } from '@/constants/shop'
@@ -343,7 +345,7 @@ const RECEIPT_CSS = `
 // ── الطباعة ──────────────────────────────────────────────────────────────────
 
 export async function printSaleInvoice(data: SaleInvoicePrintData, format: SaleInvoiceFormat): Promise<void> {
-  const invDate = new Date(data.invoice_date).toLocaleDateString('en-GB')
+  const invDate = formatDate(data.invoice_date)
   const now     = new Date().toLocaleString('en-GB', { hour12: false })
   const logoFile = format === 'a4' ? 'elshafei-header.png' : 'elshafei-header-thermal.png'
   const logoUrl = `${window.location.origin}${import.meta.env.BASE_URL}brand/${logoFile}?v=20261106`
@@ -392,6 +394,5 @@ ${body}
 </body>
 </html>`
 
-  const win = window.open('', '_blank')
-  if (win) { win.document.write(html); win.document.close() }
+  printHtml(html)
 }

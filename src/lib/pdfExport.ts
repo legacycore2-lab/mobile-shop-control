@@ -2,12 +2,11 @@
 // PDF export via HTML print window — supports Arabic (Cairo font) correctly
 // jsPDF was replaced because it doesn't support Arabic without font embedding
 
-import { fmt } from '@/lib/fmt'
-import { formatDateKeyAr } from '@/lib/dateKey'
+import { fmt, keepCurrency } from '@/lib/fmt'
+import { openPrintWindow, printHtml, writePrintWindow } from '@/lib/printWindow'
+import { formatDateWithDay, formatDate } from '@/lib/dateKey'
 import { CASH_METHOD_LABELS } from '@/constants/paymentMethods'
 import type { DailyClose } from '@/types/dailyClose'
-
-export type PdfOutput = 'download' | 'preview'
 
 // ── Shared styles ─────────────────────────────────────────────────────────────
 function baseStyles() {
@@ -41,7 +40,7 @@ function baseStyles() {
 }
 
 function buildHeader(title: string, subtitle: string, dateRange?: string) {
-  const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })
+  const today = formatDate(new Date())
   return `
     <div class="header">
       <div>
@@ -70,8 +69,8 @@ function kpiGrid(items: { label: string; value: string; color?: string }[]) {
   `
 }
 
-function openWindow(html: string, filename: string, mode: PdfOutput) {
-  const full = `<!DOCTYPE html><html dir="rtl" lang="ar">
+function buildPage(html: string, filename: string): string {
+  return `<!DOCTYPE html><html dir="rtl" lang="ar">
 <head>
   <meta charset="UTF-8">
   <title>${filename}</title>
@@ -81,27 +80,25 @@ function openWindow(html: string, filename: string, mode: PdfOutput) {
   ${html}
   <div class="footer">
     <span>الشافعي ستور — نظام إدارة المحل</span>
-    <span>${new Date().toLocaleDateString('ar-EG', { year:'numeric', month:'long', day:'numeric' })}</span>
+    <span>${formatDate(new Date())}</span>
   </div>
   <script>
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function() {
-        ${mode === 'download' ? "window.print(); setTimeout(function(){ window.close(); }, 1000);" : "window.print();"}
+        window.print();
       });
     } else {
       setTimeout(function() {
         window.print();
-        ${mode === 'download' ? "setTimeout(function(){ window.close(); }, 1000);" : ""}
       }, 800);
     }
   <\/script>
 </body></html>`
+}
 
-  const win = window.open('', '_blank')
-  if (win) {
-    win.document.write(full)
-    win.document.close()
-  }
+/** بيفتح التقرير في تاب ومعاه نافذة الطباعة — الحفظ PDF بيتم منها */
+function openWindow(html: string, filename: string): void {
+  printHtml(buildPage(keepCurrency(html), filename))
 }
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -114,7 +111,6 @@ export type InvoiceRow  = { invoice_number: string; invoice_date: string; total_
 export type SupplierLedgerRow = { supplier_id: string; supplier_name: string; total_invoiced: number; total_paid: number; balance: number }
 
 export interface PdfReportOptions {
-  output:    PdfOutput
   dateRange: string
   sales:     SalesRow[]
   stock:     StockRow[]
@@ -127,8 +123,8 @@ export interface PdfReportOptions {
 // ── Overview ──────────────────────────────────────────────────────────────────
 export type ProductStockPdfRow = { name: string; category_name: string; current_stock: number; cost_price: number; stock_value: number }
 
-export function exportOverviewPdf(opts: Pick<PdfReportOptions, 'output' | 'dateRange' | 'sales' | 'stock' | 'summary'> & { productSales: ProductSalesPdfRow[]; productStock: ProductStockPdfRow[] }) {
-  const { output, dateRange, sales, stock, summary, productSales, productStock } = opts
+export function exportOverviewPdf(opts: Pick<PdfReportOptions, 'dateRange' | 'sales' | 'stock' | 'summary'> & { productSales: ProductSalesPdfRow[]; productStock: ProductStockPdfRow[] }) {
+  const { dateRange, sales, stock, summary, productSales, productStock } = opts
   let html = buildHeader('تقرير نظرة عامة — ملخص شامل', 'الشافعي ستور', dateRange)
 
   if (summary) {
@@ -186,11 +182,11 @@ export function exportOverviewPdf(opts: Pick<PdfReportOptions, 'output' | 'dateR
     </tbody></table></div>`
   }
 
-  openWindow(html, `تقرير-نظرة-عامة-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-نظرة-عامة-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Sales ─────────────────────────────────────────────────────────────────────
-export function exportSalesPdf(sales: SalesRow[], output: PdfOutput, dateRange: string) {
+export function exportSalesPdf(sales: SalesRow[], dateRange: string) {
   let html = buildHeader('تقرير مبيعات الأجهزة', 'تفاصيل المبيعات والأرباح', dateRange)
   html += kpiGrid([
     { label: 'موديلات مباعة',     value: String(sales.length) },
@@ -203,14 +199,14 @@ export function exportSalesPdf(sales: SalesRow[], output: PdfOutput, dateRange: 
   ${sales.map((r,i)=>`<tr><td>${i+1}</td><td>${r.brand_name}</td><td>${r.model_name}</td><td>${r.total_units}</td><td>${fmt(r.total_cost)} ج</td><td>${fmt(r.total_revenue)} ج</td><td>${fmt(r.profit)} ج</td><td>${r.margin_pct}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="3"><strong>الإجمالي</strong></td><td>${sales.reduce((s,r)=>s+r.total_units,0)}</td><td>${fmt(sales.reduce((s,r)=>s+r.total_cost,0))} ج</td><td>${fmt(sales.reduce((s,r)=>s+r.total_revenue,0))} ج</td><td>${fmt(sales.reduce((s,r)=>s+r.profit,0))} ج</td><td></td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-مبيعات-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-مبيعات-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Top profit ────────────────────────────────────────────────────────────────
 export type TopProfitPdfRow    = { kind: 'device' | 'product'; name: string; units: number; revenue: number; cost: number; profit: number; margin_pct: number }
 export type TopProfitPdfTotals = { units: number; revenue: number; cost: number; profit: number; margin_pct: number }
 
-export function exportTopProfitPdf(rows: TopProfitPdfRow[], totals: TopProfitPdfTotals, scope: string, output: PdfOutput, dateRange: string) {
+export function exportTopProfitPdf(rows: TopProfitPdfRow[], totals: TopProfitPdfTotals, scope: string, dateRange: string) {
   let html = buildHeader('تقرير الأكثر ربحاً', scope, dateRange)
   html += kpiGrid([
     { label: 'الوحدات المباعة',     value: fmt(totals.units),            color: 'blue'  },
@@ -223,13 +219,13 @@ export function exportTopProfitPdf(rows: TopProfitPdfRow[], totals: TopProfitPdf
   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.kind === 'device' ? 'جهاز' : 'منتج'}</td><td>${fmt(r.units)}</td><td>${fmt(r.revenue)} ج</td><td>${fmt(r.cost)} ج</td><td>${fmt(r.profit)} ج</td><td>${r.margin_pct.toFixed(1)}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="3"><strong>الإجمالي</strong></td><td>${fmt(totals.units)}</td><td>${fmt(totals.revenue)} ج</td><td>${fmt(totals.cost)} ج</td><td>${fmt(totals.profit)} ج</td><td>${totals.margin_pct.toFixed(1)}%</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-الأكثر-ربحا-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-الأكثر-ربحا-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Profitability ─────────────────────────────────────────────────────────────
 export type ProfitPdfRow = { brand_name: string; model_name: string; total_units: number; total_cost: number; total_revenue: number; profit: number; margin_pct: number }
 
-export function exportProfitPdf(sales: ProfitPdfRow[], totalExpenses: number, output: PdfOutput, dateRange: string) {
+export function exportProfitPdf(sales: ProfitPdfRow[], totalExpenses: number, dateRange: string) {
   const units  = sales.reduce((s, r) => s + Number(r.total_units), 0)
   const cost   = sales.reduce((s, r) => s + Number(r.total_cost), 0)
   const rev    = sales.reduce((s, r) => s + Number(r.total_revenue), 0)
@@ -255,14 +251,14 @@ export function exportProfitPdf(sales: ProfitPdfRow[], totalExpenses: number, ou
   <tr class="tot"><td colspan="7"><strong>مطروحاً: المصروفات</strong></td><td>− ${fmt(totalExpenses)} ج</td><td></td></tr>
   <tr class="tot"><td colspan="7"><strong>صافي الربح النهائي</strong></td><td>${fmt(net)} ج</td><td>${margin.toFixed(1)}%</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-الربحية-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-الربحية-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Brands ────────────────────────────────────────────────────────────────────
 export type BrandSalesPdfRow = { brand: string; units: number; revenue: number; cost: number; profit: number }
 export type BrandStockPdfRow = { brand: string; count: number; cost_value: number; sell_value: number }
 
-export function exportBrandsPdf(sales: BrandSalesPdfRow[], stock: BrandStockPdfRow[], output: PdfOutput, dateRange: string) {
+export function exportBrandsPdf(sales: BrandSalesPdfRow[], stock: BrandStockPdfRow[], dateRange: string) {
   const units  = sales.reduce((s, r) => s + r.units, 0)
   const rev    = sales.reduce((s, r) => s + r.revenue, 0)
   const profit = sales.reduce((s, r) => s + r.profit, 0)
@@ -287,13 +283,13 @@ export function exportBrandsPdf(sales: BrandSalesPdfRow[], stock: BrandStockPdfR
   ${stock.map((r,i)=>`<tr><td>${i+1}</td><td>${r.brand}</td><td>${fmt(r.count)}</td><td>${fmt(r.cost_value)} ج</td><td>${fmt(r.sell_value)} ج</td><td>${pct(r.count, stockUnits)}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="2"><strong>الإجمالي</strong></td><td>${fmt(stockUnits)}</td><td>${fmt(stockCost)} ج</td><td>${fmt(stockSell)} ج</td><td></td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-البراندات-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-البراندات-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Expenses ──────────────────────────────────────────────────────────────────
 export type ExpenseCategoryPdfRow = { name: string; total: number; count: number }
 
-export function exportExpensesPdf(byCategory: ExpenseCategoryPdfRow[], output: PdfOutput) {
+export function exportExpensesPdf(byCategory: ExpenseCategoryPdfRow[]) {
   const total = byCategory.reduce((s, r) => s + r.total, 0)
   const count = byCategory.reduce((s, r) => s + r.count, 0)
   let html = buildHeader('تقرير المصروفات', 'المصروفات حسب الفئة', 'كل الفترات')
@@ -307,13 +303,13 @@ export function exportExpensesPdf(byCategory: ExpenseCategoryPdfRow[], output: P
   ${byCategory.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.count)}</td><td>${fmt(r.total)} ج</td><td>${total > 0 ? ((r.total / total) * 100).toFixed(1) : '0'}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="2"><strong>الإجمالي</strong></td><td>${fmt(count)}</td><td>${fmt(total)} ج</td><td></td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-المصروفات-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-المصروفات-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Cashier ───────────────────────────────────────────────────────────────────
 export type CashierPdfRow = { cashier_name: string; invoice_count: number; total_devices: number; total_products: number; total_revenue: number; avg_invoice: number }
 
-export function exportCashierPdf(rows: CashierPdfRow[], output: PdfOutput, dateRange: string) {
+export function exportCashierPdf(rows: CashierPdfRow[], dateRange: string) {
   const rev      = rows.reduce((s, r) => s + r.total_revenue, 0)
   const invoices = rows.reduce((s, r) => s + r.invoice_count, 0)
   let html = buildHeader('تقرير أداء الكاشير', 'أداء الموظفين في المبيعات', dateRange)
@@ -328,13 +324,13 @@ export function exportCashierPdf(rows: CashierPdfRow[], output: PdfOutput, dateR
   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.cashier_name}</td><td>${fmt(r.invoice_count)}</td><td>${fmt(r.total_devices)}</td><td>${fmt(r.total_products)}</td><td>${fmt(r.total_revenue)} ج</td><td>${fmt(r.avg_invoice)} ج</td><td>${rev > 0 ? ((r.total_revenue / rev) * 100).toFixed(1) : '0'}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="2"><strong>الإجمالي</strong></td><td>${fmt(invoices)}</td><td colspan="2"></td><td>${fmt(rev)} ج</td><td colspan="2"></td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-الكاشير-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-الكاشير-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Device price list ─────────────────────────────────────────────────────────
 export type PriceListPdfRow = { brand_name: string; model_name: string; imei1: string; storage: string; color: string; battery_health: number | null; status_label: string; cost_price: number; selling_price: number; profit: number }
 
-export function exportPriceListPdf(rows: PriceListPdfRow[], scope: string, output: PdfOutput) {
+export function exportPriceListPdf(rows: PriceListPdfRow[], scope: string) {
   const cost = rows.reduce((s, r) => s + r.cost_price, 0)
   const sell = rows.reduce((s, r) => s + r.selling_price, 0)
   let html = buildHeader('قائمة أسعار الأجهزة', scope)
@@ -349,13 +345,13 @@ export function exportPriceListPdf(rows: PriceListPdfRow[], scope: string, outpu
   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.brand_name}</td><td>${r.model_name}</td><td>${r.imei1}</td><td>${r.storage}</td><td>${r.color}</td><td>${r.battery_health != null ? `${r.battery_health}%` : '—'}</td><td>${r.status_label}</td><td>${fmt(r.cost_price)} ج</td><td>${fmt(r.selling_price)} ج</td><td>${fmt(r.profit)} ج</td></tr>`).join('')}
   <tr class="tot"><td colspan="8"><strong>الإجمالي</strong></td><td>${fmt(cost)} ج</td><td>${fmt(sell)} ج</td><td>${fmt(sell - cost)} ج</td></tr>
   </tbody></table></div>`
-  openWindow(html, `قائمة-أسعار-الأجهزة-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `قائمة-أسعار-الأجهزة-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Product sales ─────────────────────────────────────────────────────────────
 export type ProductSalesPdfRow = { name: string; subtitle: string; units: number; revenue: number; cost: number; profit: number; margin_pct: number }
 
-export function exportProductSalesPdf(rows: ProductSalesPdfRow[], totals: TopProfitPdfTotals, output: PdfOutput, dateRange: string) {
+export function exportProductSalesPdf(rows: ProductSalesPdfRow[], totals: TopProfitPdfTotals, dateRange: string) {
   let html = buildHeader('تقرير مبيعات المنتجات', 'إكسسوارات وقطع غيار حسب الصنف', dateRange)
   html += kpiGrid([
     { label: 'أصناف مباعة',     value: fmt(rows.length) },
@@ -368,11 +364,11 @@ export function exportProductSalesPdf(rows: ProductSalesPdfRow[], totals: TopPro
   ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.subtitle}</td><td>${fmt(r.units)}</td><td>${fmt(r.units > 0 ? r.revenue / r.units : 0)} ج</td><td>${fmt(r.cost)} ج</td><td>${fmt(r.revenue)} ج</td><td>${fmt(r.profit)} ج</td><td>${r.margin_pct.toFixed(1)}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="3"><strong>الإجمالي</strong></td><td>${fmt(totals.units)}</td><td>${fmt(totals.units > 0 ? totals.revenue / totals.units : 0)} ج</td><td>${fmt(totals.cost)} ج</td><td>${fmt(totals.revenue)} ج</td><td>${fmt(totals.profit)} ج</td><td>${totals.margin_pct.toFixed(1)}%</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-مبيعات-المنتجات-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-مبيعات-المنتجات-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Stock ─────────────────────────────────────────────────────────────────────
-export function exportStockPdf(stock: StockRow[], output: PdfOutput) {
+export function exportStockPdf(stock: StockRow[]) {
   let html = buildHeader('تقرير مخزون الأجهزة', 'الأجهزة المتاحة وقيمتها')
   html += kpiGrid([
     { label: 'موديلات في المخزون',      value: String(stock.length) },
@@ -385,11 +381,16 @@ export function exportStockPdf(stock: StockRow[], output: PdfOutput) {
   ${stock.map((r,i)=>`<tr><td>${i+1}</td><td>${r.brand_name}</td><td>${r.model_name}</td><td>${r.count}</td><td>${fmt(r.total_cost)} ج</td><td>${fmt(r.total_selling)} ج</td><td>${fmt(r.total_selling-r.total_cost)} ج</td></tr>`).join('')}
   <tr class="tot"><td colspan="3"><strong>الإجمالي</strong></td><td>${stock.reduce((s,r)=>s+r.count,0)}</td><td>${fmt(stock.reduce((s,r)=>s+r.total_cost,0))} ج</td><td>${fmt(stock.reduce((s,r)=>s+r.total_selling,0))} ج</td><td>${fmt(stock.reduce((s,r)=>s+r.total_selling-r.total_cost,0))} ج</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-مخزون-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-مخزون-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Suppliers ─────────────────────────────────────────────────────────────────
-export async function exportSuppliersPdf(suppliersLedger: SupplierLedgerRow[], output: PdfOutput, dateRange: string) {
+export async function exportSuppliersPdf(suppliersLedger: SupplierLedgerRow[], dateRange: string) {
+  // النافذة لازم تتفتح مع الضغطة نفسها — بعد تحميل فواتير كل الموردين المتصفح بيمنعها
+  const win = openPrintWindow()
+  if (!win) return
+  writePrintWindow(win, '<p dir="rtl" style="font-family:sans-serif;padding:24px">جاري تجهيز التقرير...</p>')
+
   const { paymentsService } = await import('@/services/payments.service')
   let html = buildHeader('تقرير الموردين', 'كشف حساب تفصيلي لكل مورد', dateRange)
 
@@ -405,17 +406,17 @@ export async function exportSuppliersPdf(suppliersLedger: SupplierLedgerRow[], o
     try { invoices = await paymentsService.getPurchaseInvoicesBySupplier(s.supplier_id) as InvoiceRow[] } catch { /* skip */ }
     if (invoices.length > 0) {
       html += `<table><thead><tr><th>#</th><th>رقم الفاتورة</th><th>التاريخ</th><th>الإجمالي</th><th>الخصم</th><th>المدفوع</th><th>المتبقي</th></tr></thead><tbody>
-      ${invoices.map((inv,i)=>`<tr><td>${i+1}</td><td>${inv.invoice_number}</td><td>${new Date(inv.invoice_date).toLocaleDateString('ar-EG')}</td><td>${fmt(inv.total_amount)} ج</td><td>${inv.discount>0?fmt(inv.discount)+' ج':'--'}</td><td>${fmt(inv.paid_amount)} ج</td><td>${inv.remaining<0?`رصيد دائن ${fmt(Math.abs(inv.remaining))} ج`:inv.remaining>0?`${fmt(inv.remaining)} ج`:'مسدد'}</td></tr>`).join('')}
+      ${invoices.map((inv,i)=>`<tr><td>${i+1}</td><td>${inv.invoice_number}</td><td>${formatDate(inv.invoice_date)}</td><td>${fmt(inv.total_amount)} ج</td><td>${inv.discount>0?fmt(inv.discount)+' ج':'--'}</td><td>${fmt(inv.paid_amount)} ج</td><td>${inv.remaining<0?`رصيد دائن ${fmt(Math.abs(inv.remaining))} ج`:inv.remaining>0?`${fmt(inv.remaining)} ج`:'مسدد'}</td></tr>`).join('')}
       <tr class="tot"><td colspan="3"><strong>الإجمالي</strong></td><td>${fmt(invoices.reduce((x,i)=>x+i.total_amount,0))} ج</td><td>${fmt(invoices.reduce((x,i)=>x+i.discount,0))} ج</td><td>${fmt(invoices.reduce((x,i)=>x+i.paid_amount,0))} ج</td><td>${fmt(invoices.reduce((x,i)=>x+i.remaining,0))} ج</td></tr>
       </tbody></table>`
     }
     html += `</div>`
   }
-  openWindow(html, `تقرير-الموردين-${new Date().toISOString().split('T')[0]}`, output)
+  writePrintWindow(win, buildPage(keepCurrency(html), `تقرير-الموردين-${new Date().toISOString().split('T')[0]}`))
 }
 
 // ── Customers ─────────────────────────────────────────────────────────────────
-export function exportCustomersPdf(customers: CustomerRow[], output: PdfOutput, dateRange: string) {
+export function exportCustomersPdf(customers: CustomerRow[], dateRange: string) {
   const total = customers.reduce((s,r)=>s+r.total_spent,0)
   let html = buildHeader('تقرير العملاء', 'أفضل العملاء والمبيعات', dateRange)
   html += kpiGrid([
@@ -429,11 +430,11 @@ export function exportCustomersPdf(customers: CustomerRow[], output: PdfOutput, 
   ${customers.map((r,i)=>`<tr><td>${i+1}</td><td>${r.customer_name}</td><td>${r.device_count}</td><td>${fmt(r.total_spent)} ج</td><td>${fmt(r.device_count>0?r.total_spent/r.device_count:0)} ج</td><td>${total>0?((r.total_spent/total)*100).toFixed(1):0}%</td></tr>`).join('')}
   <tr class="tot"><td colspan="2"><strong>الإجمالي</strong></td><td>${customers.reduce((s,r)=>s+r.device_count,0)}</td><td>${fmt(total)} ج</td><td></td><td>100%</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-عملاء-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-عملاء-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Alerts ────────────────────────────────────────────────────────────────────
-export function exportAlertsPdf(alerts: AlertRow[], output: PdfOutput) {
+export function exportAlertsPdf(alerts: AlertRow[]) {
   let html = buildHeader('تقرير تنبيهات المخزون', 'منتجات تحتاج إعادة طلب')
   html += kpiGrid([
     { label: 'منتجات تحت الحد',      value: String(alerts.length),                             color: 'red'   },
@@ -446,15 +447,15 @@ export function exportAlertsPdf(alerts: AlertRow[], output: PdfOutput) {
   ${alerts.map((r,i)=>`<tr><td>${i+1}</td><td>${r.product_name}</td><td>${r.category_name}</td><td>${r.stock_qty}</td><td>${r.reorder_level}</td><td style="color:#dc2626;font-weight:700">-${Math.max(0,r.reorder_level-r.stock_qty)}</td><td>${fmt(r.cost_price)} ج</td><td>${fmt(r.stock_value)} ج</td></tr>`).join('')}
   <tr class="tot"><td colspan="7"><strong>إجمالي قيمة المخزون المنخفض</strong></td><td>${fmt(alerts.reduce((s,r)=>s+r.stock_value,0))} ج</td></tr>
   </tbody></table></div>`
-  openWindow(html, `تقرير-تنبيهات-${new Date().toISOString().split('T')[0]}`, output)
+  openWindow(html, `تقرير-تنبيهات-${new Date().toISOString().split('T')[0]}`)
 }
 
 // ── Daily close ───────────────────────────────────────────────────────────────
-export function exportDailyClosePdf(d: DailyClose, output: PdfOutput) {
+export function exportDailyClosePdf(d: DailyClose) {
   const profitColor = d.netProfit >= 0 ? 'green' : 'red'
   const cashColor   = d.cash.net   >= 0 ? 'green' : 'red'
 
-  let html = buildHeader('إقفال اليوم', 'ملخص النقدية والمبيعات والأرباح والمتبقي عند العملاء', formatDateKeyAr(d.date))
+  let html = buildHeader('إقفال اليوم', 'ملخص النقدية والمبيعات والأرباح والمتبقي عند العملاء', formatDateWithDay(d.date))
   html += kpiGrid([
     { label: 'صافي النقدية',      value: `${fmt(d.cash.net)} ج`,                    color: cashColor   },
     { label: 'إجمالي المبيعات',   value: `${fmt(d.sales.revenue)} ج`,               color: 'blue'      },
@@ -530,5 +531,5 @@ export function exportDailyClosePdf(d: DailyClose, output: PdfOutput) {
   </tbody></table>` : ''}</div>`
 
   const page = `<style>.dc{max-width:800px;margin:0 auto} .dc table.kv td:first-child{width:60%;color:#374151}</style><div class="dc">${html.replace(/<table( style="margin-top:8px")?><tbody>/g, (_m, st) => `<table class="kv"${st ?? ''}><tbody>`)}</div>`
-  openWindow(page, `إقفال-يوم-${d.date}`, output)
+  openWindow(page, `إقفال-يوم-${d.date}`)
 }

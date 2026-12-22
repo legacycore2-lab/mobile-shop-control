@@ -1,5 +1,6 @@
 // src/pages/purchases/CreatePurchaseModal.tsx
 // src/pages/purchases/CreatePurchaseModal.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import { useState, useCallback, useEffect, useRef } from 'react'
 import {
   Plus, X, Smartphone, Tag, AlertCircle, FileText, CheckCircle,
@@ -484,7 +485,7 @@ export function CreatePurchaseModal({ onClose }: { onClose: () => void }) {
                 </SellerField>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>تاريخ الفاتورة <span className="text-red-500">*</span></label>
-                  <input type="date" value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)}
+                  <DateInput value={invoiceDate} onChange={setInvoiceDate}
                     required className={inputCls} />
                 </div>
                 <div ref={paidField} className="flex flex-col gap-1.5">

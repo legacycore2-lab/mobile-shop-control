@@ -1,4 +1,5 @@
 // src/components/shared/StatCard.tsx
+import { KpiBody } from '@/components/shared/KpiBody'
 import { cn } from '@/lib/cn'
 
 // ── Color presets (used by Purchases, POS) ────────────────────────────────────
@@ -38,7 +39,7 @@ interface StatCardProps {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export function StatCard({
-  label, value, sub, icon: Icon, onClick,
+  label, value, sub, icon, onClick,
   color, bgClass, colorClass,
 }: StatCardProps) {
   const resolved = color
@@ -49,23 +50,11 @@ export function StatCard({
     <div
       onClick={onClick}
       className={cn(
-        'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex items-center gap-4',
+        'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4',
         onClick && 'cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-700 transition-all',
       )}
     >
-      <div className={cn(
-        'w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0',
-        resolved.bg,
-      )}>
-        <Icon size={18} className={resolved.icon} />
-      </div>
-      <div className="min-w-0">
-        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{label}</p>
-        <p className="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{value}</p>
-        {sub && (
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 truncate">{sub}</p>
-        )}
-      </div>
+      <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={resolved.bg} iconClass={resolved.icon} />
     </div>
   )
 }

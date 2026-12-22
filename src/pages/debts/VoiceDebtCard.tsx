@@ -1,4 +1,5 @@
 // src/pages/debts/VoiceDebtCard.tsx
+import { DateInput } from '@/components/ui/DateInput'
 import type { DebtDirection, VoiceDebt } from '@/types/debts'
 import { INPUT_CLS } from './constants'
 
@@ -30,7 +31,7 @@ export function VoiceDebtCard({ draft, disabled, onChange, onSave, onRemove }: V
         <input className={INPUT_CLS} placeholder="البيان" value={form.notes} onChange={set('notes')} />
         <input className={INPUT_CLS} placeholder="المبلغ" type="number" min="0.01" step="0.01"
           value={form.amount} onChange={set('amount')} />
-        <input className={INPUT_CLS} aria-label="تاريخ الاستحقاق" type="date" value={form.due_date} onChange={set('due_date')} />
+        <DateInput className={INPUT_CLS} aria-label="تاريخ الاستحقاق" value={form.due_date} onChange={v => onChange({ form: { ...form, due_date: v } })} />
       </div>
       <div className="flex gap-2">
         <button type="button" onClick={onSave} disabled={disabled || !ready}

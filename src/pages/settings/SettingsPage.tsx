@@ -1,4 +1,5 @@
 // src/pages/settings/SettingsPage.tsx
+import { formatDate } from '@/lib/dateKey'
 import { useState } from 'react'
 import {
   Store, Users, Shield, Moon, Sun, Bell,
@@ -325,7 +326,7 @@ export function SettingsPage() {
                 {[
                   ['الدور الوظيفي', ROLE_MAP[profile?.role ?? '']?.label ?? '—'],
                   ['حالة الحساب',   profile?.is_active ? 'نشط' : 'موقوف'],
-                  ['تاريخ الإنشاء', profile ? new Date(profile.created_at).toLocaleDateString('ar-EG') : '—'],
+                  ['تاريخ الإنشاء', profile ? formatDate(profile.created_at) : '—'],
                 ].map(([label, value]) => (
                   <StatRow key={label} label={label} value={value} />
                 ))}
