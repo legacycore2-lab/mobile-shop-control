@@ -192,8 +192,9 @@ function DueRow({ name, balance, onPay, color }: {
 function MiniDonut({ paidPct, duePct }: { paidPct: number; duePct: number }) {
   const r = 40
   const circ = 2 * Math.PI * r
-  const paid = (paidPct / 100) * circ
-  const due  = (duePct  / 100) * circ
+  // المحصّل ممكن يعدي 100% لو فاتورة مدفوع فيها زيادة — والقيم السالبة بتخلي الدايرة تبان فاضية
+  const paid = Math.min(paidPct / 100, 1) * circ
+  const due  = Math.min(Math.max(duePct / 100, 0) * circ, circ - paid)
   const rest = circ - paid - due
   return (
     <svg width="100" height="100" viewBox="0 0 100 100" className="rotate-[-90deg]">
