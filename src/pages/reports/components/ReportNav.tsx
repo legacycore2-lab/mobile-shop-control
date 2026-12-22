@@ -13,7 +13,7 @@ export function ReportNav({ tab, onChange }: Props) {
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-1.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-surface border border-line rounded-xl p-1.5">
         {groups.map(g => {
           const Icon = g.icon
           const on   = g.id === active.id
@@ -21,10 +21,10 @@ export function ReportNav({ tab, onChange }: Props) {
             <button key={g.id} onClick={() => onChange(g.tabs[0].value)}
               className={cn(
                 'flex flex-col items-center justify-center gap-0.5 rounded-lg py-2 px-2 transition-colors',
-                on ? 'bg-[#0F2552] text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800',
+                on ? 'bg-accent text-on-accent' : 'text-muted hover:bg-surface-2',
               )}>
               <span className="flex items-center gap-1.5 text-sm font-bold"><Icon size={15} /> {g.label}</span>
-              <span className={cn('text-[11px]', on ? 'text-white/70' : 'text-gray-400')}>{g.tabs.length} تقارير</span>
+              <span className={cn('text-[11px]', on ? 'text-on-accent/70' : 'text-muted')}>{g.tabs.length} تقارير</span>
             </button>
           )
         })}
@@ -36,8 +36,8 @@ export function ReportNav({ tab, onChange }: Props) {
             className={cn(
               'flex items-center gap-1.5 h-8 px-3.5 text-xs rounded-full border whitespace-nowrap transition-colors',
               tab === value
-                ? 'bg-[#DBE5FA] border-[#0F2552] text-[#0F2552] font-bold dark:bg-blue-900/30 dark:text-blue-200 dark:border-blue-400'
-                : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300',
+                ? 'bg-accent/15 border-accent text-accent font-bold'
+                : 'bg-surface border-line text-muted hover:border-line',
             )}>
             <Icon size={13} /> {label}
           </button>

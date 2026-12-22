@@ -12,13 +12,13 @@ export function ExpensesCard({ expenses }: Props) {
     <Card>
       <CardHeader title="المصروفات" subtitle={`الإجمالي ${fmtCurrency(expenses.total)}`} />
       {expenses.byCategory.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-4">لا توجد مصروفات في هذا اليوم</p>
+        <p className="text-sm text-muted text-center py-4">لا توجد مصروفات في هذا اليوم</p>
       ) : (
-        <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+        <ul className="divide-y divide-line">
           {expenses.byCategory.map(c => (
             <li key={c.name} className="flex items-center justify-between py-2 text-sm">
-              <span className="text-gray-700 dark:text-gray-300">{c.name}</span>
-              <span className="font-medium text-gray-900 dark:text-white">{fmtCurrency(c.amount)}</span>
+              <span className="text-fg">{c.name}</span>
+              <span className="font-medium text-fg">{fmtCurrency(c.amount)}</span>
             </li>
           ))}
         </ul>

@@ -30,8 +30,8 @@ function Form({ initial }: { initial: StoreInfo }) {
       <Input label="العنوان" value={form.address} onChange={e => set('address', e.target.value)} />
       <Input label="مواعيد العمل" placeholder="يوميًا من 10 ص إلى 10 م" value={form.working_hours} onChange={e => set('working_hours', e.target.value)} />
       <Input label="رابط الموقع على الخريطة" placeholder="https://maps.google.com/..." dir="ltr" value={form.map_url} onChange={e => set('map_url', e.target.value)} />
-      <div className="border-t border-gray-100 dark:border-gray-800 pt-4 space-y-4">
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">طرق الدفع (بتظهر للعملاء في الكتالوج)</p>
+      <div className="border-t border-line pt-4 space-y-4">
+        <p className="text-sm font-semibold text-fg">طرق الدفع (بتظهر للعملاء في الكتالوج)</p>
         {([
           ['pay_cash', 'كاش عند الاستلام'],
           ['pay_vodafone_cash', 'محافظ إلكترونية'],
@@ -40,17 +40,17 @@ function Form({ initial }: { initial: StoreInfo }) {
           <label key={k} className="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" checked={form[k]}
               onChange={e => set(k, e.target.checked)}
-              className="w-4 h-4 accent-blue-600 cursor-pointer" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
+              className="w-4 h-4 accent-accent cursor-pointer" />
+            <span className="text-sm font-medium text-fg">{label}</span>
           </label>
         ))}
       </div>
-      <div className="border-t border-gray-100 dark:border-gray-800 pt-4 space-y-4">
+      <div className="border-t border-line pt-4 space-y-4">
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={form.installment_enabled}
             onChange={e => set('installment_enabled', e.target.checked)}
-            className="w-4 h-4 accent-blue-600 cursor-pointer" />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">إظهار حاسبة التقسيط للموبايلات في الكتالوج</span>
+            className="w-4 h-4 accent-accent cursor-pointer" />
+          <span className="text-sm font-medium text-fg">إظهار حاسبة التقسيط للموبايلات في الكتالوج</span>
         </label>
         {form.installment_enabled && (
           <div className="grid grid-cols-2 gap-4">
@@ -65,7 +65,7 @@ function Form({ initial }: { initial: StoreInfo }) {
       </div>
       <div className="flex items-center gap-3">
         <Button onClick={() => void save()} loading={update.isPending}>حفظ</Button>
-        {msg && <span className={`text-sm ${msg.ok ? 'text-green-600' : 'text-red-600'}`}>{msg.text}</span>}
+        {msg && <span className={`text-sm ${msg.ok ? 'text-success' : 'text-danger'}`}>{msg.text}</span>}
       </div>
     </div>
   )
@@ -73,7 +73,7 @@ function Form({ initial }: { initial: StoreInfo }) {
 
 export function StoreInfoSection() {
   const { data, isLoading, isError } = useStoreInfo()
-  if (isLoading) return <p className="text-sm text-gray-500">جاري التحميل...</p>
-  if (isError || !data) return <p className="text-sm text-red-600">تعذّر تحميل بيانات المحل</p>
+  if (isLoading) return <p className="text-sm text-muted">جاري التحميل...</p>
+  if (isError || !data) return <p className="text-sm text-danger">تعذّر تحميل بيانات المحل</p>
   return <Form initial={data} />
 }

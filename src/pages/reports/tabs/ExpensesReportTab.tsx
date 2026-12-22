@@ -62,9 +62,9 @@ export function ExpensesReportTabContent(props: Record<string, any>) {
 
       {/* Chart شهري */}
       {monthly.length > 0 && (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <p className="text-sm font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <Calendar size={14} className="text-amber-500" /> المصروفات الشهرية (آخر 12 شهر)
+        <div className="bg-surface border border-line rounded-xl p-5">
+          <p className="text-sm font-bold text-fg mb-4 flex items-center gap-2">
+            <Calendar size={14} className="text-accent-2-ink" /> المصروفات الشهرية (آخر 12 شهر)
           </p>
           <BarChart data={monthly} valueKey="value" labelKey="label" color="amber" height={160} />
         </div>
@@ -74,39 +74,39 @@ export function ExpensesReportTabContent(props: Record<string, any>) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         {/* حسب الفئة */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-            <h3 className="text-sm font-bold text-gray-900 dark:text-white">المصروفات حسب الفئة</h3>
+        <div className="bg-surface border border-line rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-line">
+            <h3 className="text-sm font-bold text-fg">المصروفات حسب الفئة</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                <tr className="bg-surface-2 border-b border-line">
                   {['الفئة', 'عدد', 'الإجمالي', 'النسبة'].map(h => (
-                    <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400">{h}</th>
+                    <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              <tbody className="divide-y divide-line">
                 {expLoad ? (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                 ) : byCategory.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-gray-400">لا توجد مصروفات</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-muted">لا توجد مصروفات</td></tr>
                 ) : byCategory.map((c, i) => {
                   const pct = totalAll > 0 ? ((c.total / totalAll) * 100).toFixed(1) : '0'
                   return (
-                    <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                      <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                        <Tag size={12} className="text-amber-500 flex-shrink-0" /> {c.name}
+                    <tr key={i} className="hover:bg-surface-2">
+                      <td className="px-3 py-2.5 font-semibold text-fg flex items-center gap-2">
+                        <Tag size={12} className="text-accent-2-ink flex-shrink-0" /> {c.name}
                       </td>
-                      <td className="px-3 py-2.5 text-gray-500 dark:text-gray-400">{c.count}</td>
-                      <td className="px-3 py-2.5 font-bold text-red-600 dark:text-red-400">{fmt(c.total)} ج</td>
+                      <td className="px-3 py-2.5 text-muted">{c.count}</td>
+                      <td className="px-3 py-2.5 font-bold text-danger">{fmt(c.total)} ج</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-1.5">
-                          <div className="flex-1 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                            <div className="h-full bg-amber-500 rounded-full" style={{ width: `${pct}%` }} />
+                          <div className="flex-1 h-1.5 bg-surface-2 rounded-full overflow-hidden">
+                            <div className="h-full bg-accent-2 rounded-full" style={{ width: `${pct}%` }} />
                           </div>
-                          <span className="text-xs text-gray-500 w-8 text-left">{pct}%</span>
+                          <span className="text-xs text-muted w-8 text-left">{pct}%</span>
                         </div>
                       </td>
                     </tr>
@@ -115,10 +115,10 @@ export function ExpensesReportTabContent(props: Record<string, any>) {
               </tbody>
               {byCategory.length > 0 && (
                 <tfoot>
-                  <tr className="bg-amber-50 dark:bg-amber-900/10 border-t-2 border-amber-200 dark:border-amber-800">
-                    <td className="px-3 py-2.5 text-xs font-bold text-amber-700 dark:text-amber-400">الإجمالي</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-gray-400 font-semibold">{expenses.length}</td>
-                    <td className="px-3 py-2.5 font-bold text-red-600">{fmt(totalAll)} ج</td>
+                  <tr className="bg-accent-2/10 border-t-2 border-accent-2/30">
+                    <td className="px-3 py-2.5 text-xs font-bold text-accent-2-ink">الإجمالي</td>
+                    <td className="px-3 py-2.5 text-muted font-semibold">{expenses.length}</td>
+                    <td className="px-3 py-2.5 font-bold text-danger">{fmt(totalAll)} ج</td>
                     <td />
                   </tr>
                 </tfoot>
@@ -128,30 +128,30 @@ export function ExpensesReportTabContent(props: Record<string, any>) {
         </div>
 
         {/* آخر 15 مصروف */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-            <h3 className="text-sm font-bold text-gray-900 dark:text-white">آخر المصروفات</h3>
+        <div className="bg-surface border border-line rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-line">
+            <h3 className="text-sm font-bold text-fg">آخر المصروفات</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                <tr className="bg-surface-2 border-b border-line">
                   {['التاريخ', 'الفئة', 'الوصف', 'المبلغ'].map(h => (
-                    <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400">{h}</th>
+                    <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              <tbody className="divide-y divide-line">
                 {expLoad ? (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                 ) : expenses.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-gray-400">لا توجد مصروفات</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-sm text-muted">لا توجد مصروفات</td></tr>
                 ) : expenses.slice(0, 15).map((e: any, i: number) => (
-                  <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                    <td className="px-3 py-2.5 text-xs text-gray-500 whitespace-nowrap">{e.expense_date}</td>
-                    <td className="px-3 py-2.5 text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">{e.category_name}</td>
-                    <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300 max-w-[120px] truncate">{e.description ?? '—'}</td>
-                    <td className="px-3 py-2.5 font-bold text-red-600 dark:text-red-400 whitespace-nowrap">{fmt(Number(e.amount))} ج</td>
+                  <tr key={i} className="hover:bg-surface-2">
+                    <td className="px-3 py-2.5 text-xs text-muted whitespace-nowrap">{e.expense_date}</td>
+                    <td className="px-3 py-2.5 text-xs text-muted whitespace-nowrap">{e.category_name}</td>
+                    <td className="px-3 py-2.5 text-fg max-w-[120px] truncate">{e.description ?? '—'}</td>
+                    <td className="px-3 py-2.5 font-bold text-danger whitespace-nowrap">{fmt(Number(e.amount))} ج</td>
                   </tr>
                 ))}
               </tbody>

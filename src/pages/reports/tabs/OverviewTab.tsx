@@ -29,7 +29,7 @@ export function OverviewTabContent(props: Record<string, any>) {
       <div className="space-y-5">
         {sumLoad ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {Array.from({length:10}).map((_,i)=><div key={i} className="h-24 bg-gray-100 dark:bg-gray-800 rounded-xl animate-pulse"/>)}
+            {Array.from({length:10}).map((_,i)=><div key={i} className="h-24 bg-surface-2 rounded-xl animate-pulse"/>)}
           </div>
         ) : summary && (
           <>
@@ -48,38 +48,38 @@ export function OverviewTabContent(props: Record<string, any>) {
             </div>
 
             {/* Row 2 — Profit breakdown visual */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">تفصيل الربحية</p>
+            <div className="bg-surface border border-line rounded-xl p-5">
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-4">تفصيل الربحية</p>
               <div className="space-y-3">
                 {/* Revenue bar */}
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="font-semibold text-gray-700 dark:text-gray-300">الإيرادات</span>
-                    <span className="text-green-600 dark:text-green-400 font-bold">{fmt(summary.totalRevenue)} ج</span>
+                    <span className="font-semibold text-fg">الإيرادات</span>
+                    <span className="text-success font-bold">{fmt(summary.totalRevenue)} ج</span>
                   </div>
-                  <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-green-500 rounded-full w-full" />
+                  <div className="h-3 bg-surface-2 rounded-full overflow-hidden">
+                    <div className="h-full bg-success rounded-full w-full" />
                   </div>
                 </div>
                 {/* Cost bar */}
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="font-semibold text-gray-700 dark:text-gray-300">التكلفة</span>
-                    <span className="text-purple-600 dark:text-purple-400 font-bold">− {fmt(summary.totalCostSold)} ج</span>
+                    <span className="font-semibold text-fg">التكلفة</span>
+                    <span className="text-accent font-bold">− {fmt(summary.totalCostSold)} ج</span>
                   </div>
-                  <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-purple-500 rounded-full" style={{ width: summary.totalRevenue > 0 ? `${(summary.totalCostSold / summary.totalRevenue) * 100}%` : '0%' }} />
+                  <div className="h-3 bg-surface-2 rounded-full overflow-hidden">
+                    <div className="h-full bg-accent rounded-full" style={{ width: summary.totalRevenue > 0 ? `${(summary.totalCostSold / summary.totalRevenue) * 100}%` : '0%' }} />
                   </div>
                 </div>
                 {/* Expenses bar */}
                 {(summary.totalExpenses ?? 0) > 0 && (
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="font-semibold text-gray-700 dark:text-gray-300">المصروفات</span>
-                      <span className="text-red-600 dark:text-red-400 font-bold">− {fmt(summary.totalExpenses)} ج</span>
+                      <span className="font-semibold text-fg">المصروفات</span>
+                      <span className="text-danger font-bold">− {fmt(summary.totalExpenses)} ج</span>
                     </div>
-                    <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                      <div className="h-full bg-red-500 rounded-full" style={{ width: summary.totalRevenue > 0 ? `${(summary.totalExpenses / summary.totalRevenue) * 100}%` : '0%' }} />
+                    <div className="h-3 bg-surface-2 rounded-full overflow-hidden">
+                      <div className="h-full bg-danger rounded-full" style={{ width: summary.totalRevenue > 0 ? `${(summary.totalExpenses / summary.totalRevenue) * 100}%` : '0%' }} />
                     </div>
                   </div>
                 )}
@@ -87,13 +87,13 @@ export function OverviewTabContent(props: Record<string, any>) {
                 <div className={cn(
                   'rounded-xl border p-3 flex items-center justify-between mt-2',
                   (summary.netProfit ?? summary.totalProfit) >= 0
-                    ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
-                    : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
+                    ? 'bg-success/10 border-success/30'
+                    : 'bg-danger/10 border-danger/30',
                 )}>
-                  <span className={cn('text-sm font-bold', (summary.netProfit ?? summary.totalProfit) >= 0 ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300')}>
+                  <span className={cn('text-sm font-bold', (summary.netProfit ?? summary.totalProfit) >= 0 ? 'text-success' : 'text-danger')}>
                     صافي الربح النهائي
                   </span>
-                  <span className="text-lg font-bold text-gray-900 dark:text-white">
+                  <span className="text-lg font-bold text-fg">
                     {fmt(Math.abs(summary.netProfit ?? summary.totalProfit))} ج
                   </span>
                 </div>
@@ -127,24 +127,24 @@ export function OverviewTabContent(props: Record<string, any>) {
             </div>
 
             {/* Devices vs products */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">الأجهزة مقابل المنتجات</p>
+            <div className="bg-surface border border-line rounded-xl p-5">
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-4">الأجهزة مقابل المنتجات</p>
               <div className="space-y-3">
                 {[
-                  { label: 'الأجهزة',  totals: deviceTotals,  bar: 'bg-blue-500'   },
-                  { label: 'المنتجات', totals: productTotals, bar: 'bg-purple-500' },
+                  { label: 'الأجهزة',  totals: deviceTotals,  bar: 'bg-accent'   },
+                  { label: 'المنتجات', totals: productTotals, bar: 'bg-accent' },
                 ].map(({ label, totals, bar }) => {
                   const all   = deviceTotals.revenue + productTotals.revenue
                   const share = all > 0 ? (totals.revenue / all) * 100 : 0
                   return (
                     <div key={label}>
                       <div className="flex flex-wrap justify-between gap-x-3 text-xs mb-1">
-                        <span className="font-semibold text-gray-700 dark:text-gray-300">{label} · {fmt(totals.units)} وحدة</span>
-                        <span className="text-gray-600 dark:text-gray-400">
+                        <span className="font-semibold text-fg">{label} · {fmt(totals.units)} وحدة</span>
+                        <span className="text-muted">
                           إيراد {fmt(totals.revenue)} ج · ربح {fmt(totals.profit)} ج · هامش {totals.margin_pct.toFixed(1)}% · حصة {share.toFixed(1)}%
                         </span>
                       </div>
-                      <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                      <div className="h-3 bg-surface-2 rounded-full overflow-hidden">
                         <div className={cn('h-full rounded-full', bar)} style={{ width: `${share}%` }} />
                       </div>
                     </div>
@@ -154,9 +154,9 @@ export function OverviewTabContent(props: Record<string, any>) {
             </div>
 
             {/* Activity chart */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4">نشاط الأجهزة — آخر 30 يوم</h3>
-              {actLoad ? <div className="h-36 bg-gray-100 dark:bg-gray-800 rounded animate-pulse"/> : (
+            <div className="bg-surface border border-line rounded-xl p-4">
+              <h3 className="text-sm font-bold text-fg mb-4">نشاط الأجهزة — آخر 30 يوم</h3>
+              {actLoad ? <div className="h-36 bg-surface-2 rounded animate-pulse"/> : (
                 <BarChart data={activity as unknown as ({[key:string]:unknown})[]} valueKey="devices_sold" labelKey="date" formatLabel={formatDayMonth} color="green" height={140}/>
               )}
             </div>

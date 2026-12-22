@@ -29,26 +29,26 @@ export function ImageField({ value, folder, label, onChange }: Props) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</span>
+      <span className="text-sm font-semibold text-fg">{label}</span>
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={upload.isPending}
-          className="relative w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden hover:border-blue-400 transition-colors flex-shrink-0"
+          className="relative w-20 h-20 rounded-xl border-2 border-dashed border-line bg-surface-2 flex items-center justify-center overflow-hidden hover:border-accent transition-colors flex-shrink-0"
         >
           {upload.isPending
-            ? <Loader2 size={20} className="animate-spin text-blue-600" />
+            ? <Loader2 size={20} className="animate-spin text-accent" />
             : value
               ? <img src={value} alt="" className="w-full h-full object-contain p-1" />
-              : <ImagePlus size={22} className="text-gray-400" />}
+              : <ImagePlus size={22} className="text-muted" />}
         </button>
         <div className="flex flex-col gap-1.5 items-start">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={upload.isPending}
-            className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50"
+            className="text-sm font-semibold text-accent hover:underline disabled:opacity-50"
           >
             {value ? 'تغيير الصورة' : 'رفع صورة'}
           </button>
@@ -56,12 +56,12 @@ export function ImageField({ value, folder, label, onChange }: Props) {
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="text-xs text-red-500 hover:underline flex items-center gap-1"
+              className="text-xs text-danger hover:underline flex items-center gap-1"
             >
               <X size={12} /> إزالة
             </button>
           )}
-          {error && <p className="text-xs text-red-500">{error}</p>}
+          {error && <p className="text-xs text-danger">{error}</p>}
         </div>
       </div>
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={e => void handleFile(e)} />

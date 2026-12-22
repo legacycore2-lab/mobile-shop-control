@@ -57,15 +57,15 @@ function DefaultErrorFallback({
 }) {
   return (
     <div className="min-h-[400px] flex flex-col items-center justify-center gap-6 p-8 text-center">
-      <div className="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-        <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
+      <div className="w-16 h-16 rounded-full bg-danger/15 flex items-center justify-center">
+        <AlertTriangle className="w-8 h-8 text-danger" />
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <h2 className="text-lg font-semibold text-fg">
           حدث خطأ غير متوقع
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm">
+        <p className="text-sm text-muted max-w-sm">
           {import.meta.env.DEV ? error.message : 'يرجى المحاولة مرة أخرى أو إعادة تحميل الصفحة'}
         </p>
       </div>
@@ -73,14 +73,14 @@ function DefaultErrorFallback({
       <div className="flex gap-3">
         <button
           onClick={onRetry}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-on-accent text-sm font-medium hover:bg-accent/90 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
           حاول مرة أخرى
         </button>
         <button
           onClick={() => window.location.href = '/mobile-shop-control/'}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-line text-fg text-sm font-medium hover:bg-surface-2 transition-colors"
         >
           <Home className="w-4 h-4" />
           الرئيسية
@@ -111,21 +111,21 @@ export function AppErrorBoundary({ children }: { children: ReactNode }) {
   return (
     <ErrorBoundary
       fallback={
-        <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-50 dark:bg-gray-950 p-8 text-center">
-          <div className="w-20 h-20 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-            <AlertTriangle className="w-10 h-10 text-red-600 dark:text-red-400" />
+        <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-bg p-8 text-center">
+          <div className="w-20 h-20 rounded-full bg-danger/15 flex items-center justify-center">
+            <AlertTriangle className="w-10 h-10 text-danger" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <h1 className="text-2xl font-bold text-fg">
               الشافعي ستور
             </h1>
-            <p className="text-gray-500 dark:text-gray-400">
+            <p className="text-muted">
               توقف التطبيق بسبب خطأ غير متوقع
             </p>
           </div>
           <button
             onClick={() => window.location.reload()}
-            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-on-accent font-medium hover:bg-accent/90 transition-colors"
           >
             <RefreshCw className="w-5 h-5" />
             إعادة تحميل التطبيق

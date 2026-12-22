@@ -62,12 +62,12 @@ export function OrdersPage() {
 
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">طلبات العملاء</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">الطلبات اللي جت من صفحة المعرض العامة</p>
+          <h1 className="text-xl font-bold text-fg">طلبات العملاء</h1>
+          <p className="text-sm text-muted">الطلبات اللي جت من صفحة المعرض العامة</p>
         </div>
         <button onClick={() => void copyLink()}
-          className="h-9 px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700">
-          {copied ? <><Check size={14} className="text-green-600" /> تم النسخ</> : <><Link2 size={14} /> نسخ رابط المعرض</>}
+          className="h-9 px-3 rounded-lg border border-line bg-surface text-sm font-medium text-fg flex items-center gap-2 hover:bg-surface-2">
+          {copied ? <><Check size={14} className="text-success" /> تم النسخ</> : <><Link2 size={14} /> نسخ رابط المعرض</>}
         </button>
       </div>
 
@@ -76,25 +76,25 @@ export function OrdersPage() {
       <ReviewsPanel canEdit={perm.canEdit('orders')} />
 
       {top.length > 0 && (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-          <p className="text-sm font-bold text-gray-900 dark:text-white mb-3">الأكثر طلبًا من الكتالوج</p>
+        <div className="bg-surface border border-line rounded-xl p-4">
+          <p className="text-sm font-bold text-fg mb-3">الأكثر طلبًا من الكتالوج</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
             {top.map((t, i) => (
-              <div key={t.name} className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 px-3 py-2">
-                <p className="text-xs text-gray-400">#{i + 1}</p>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{t.name}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{t.quantity} قطعة · {t.orders} طلب</p>
+              <div key={t.name} className="rounded-lg bg-surface-2 border border-line px-3 py-2">
+                <p className="text-xs text-muted">#{i + 1}</p>
+                <p className="text-sm font-semibold text-fg truncate">{t.name}</p>
+                <p className="text-xs text-muted">{t.quantity} قطعة · {t.orders} طلب</p>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-3 space-y-3">
+      <div className="bg-surface border border-line rounded-xl p-3 space-y-3">
         <div className="relative">
-          <Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="بحث بالرقم أو الاسم أو الموبايل..."
-            className="w-full h-9 pr-9 pl-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="w-full h-9 pr-9 pl-3 rounded-lg border border-line bg-surface text-sm text-fg focus:outline-none focus:ring-2 focus:ring-accent" />
         </div>
         <div className="flex gap-2 overflow-x-auto">
           {ORDER_FILTERS.map(f => (
@@ -102,8 +102,8 @@ export function OrdersPage() {
               className={cn(
                 'h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap border transition-colors',
                 filter === f.id
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700',
+                  ? 'bg-accent text-on-accent border-accent'
+                  : 'bg-surface text-muted border-line',
               )}>
               {f.label} ({countOf(f.id)})
             </button>
@@ -113,12 +113,12 @@ export function OrdersPage() {
 
       {isLoading && (
         <div className="flex justify-center py-12">
-          <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
         </div>
       )}
 
       {!isLoading && visible.length === 0 && (
-        <div className="flex flex-col items-center gap-2 py-16 text-gray-400 dark:text-gray-600">
+        <div className="flex flex-col items-center gap-2 py-16 text-muted">
           <ClipboardList size={36} className="opacity-40" />
           <p className="text-sm">مفيش طلبات</p>
         </div>
@@ -129,15 +129,15 @@ export function OrdersPage() {
           const st = ORDER_STATUS_MAP[o.status]
           return (
             <button key={o.id} onClick={() => setSelectedId(o.id)}
-              className="text-right bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-blue-300 dark:hover:border-blue-700 rounded-xl p-4 space-y-2 transition-colors">
+              className="text-right bg-surface border border-line hover:border-accent/30 rounded-xl p-4 space-y-2 transition-colors">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-gray-900 dark:text-white" dir="ltr">{o.order_number}</span>
+                <span className="text-sm font-bold text-fg" dir="ltr">{o.order_number}</span>
                 <Badge variant={st.variant}>{st.label}</Badge>
               </div>
-              <p className="text-sm text-gray-700 dark:text-gray-300">{o.customer_name}</p>
-              <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-fg">{o.customer_name}</p>
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>{o.items.length} صنف · {fmtOrderDate(o.created_at)}</span>
-                <span className="text-sm font-bold text-gray-900 dark:text-white">{fmt(o.total)} ج</span>
+                <span className="text-sm font-bold text-fg">{fmt(o.total)} ج</span>
               </div>
             </button>
           )

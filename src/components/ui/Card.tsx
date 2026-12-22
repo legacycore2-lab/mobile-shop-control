@@ -16,7 +16,7 @@ interface CardHeaderProps {
 export function Card({ children, className, padding = true }: CardProps) {
   return (
     <div className={cn(
-      'bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800',
+      'bg-surface rounded-xl border border-line',
       padding && 'p-5',
       className,
     )}>
@@ -29,8 +29,8 @@ export function CardHeader({ title, subtitle, actions, className }: CardHeaderPr
   return (
     <div className={cn('flex items-center justify-between mb-4', className)}>
       <div>
-        <h2 className="text-base font-semibold text-gray-900 dark:text-white">{title}</h2>
-        {subtitle && <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{subtitle}</p>}
+        <h2 className="text-base font-semibold text-fg">{title}</h2>
+        {subtitle && <p className="text-sm text-muted mt-0.5">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
@@ -47,23 +47,23 @@ interface StatCardProps {
 }
 
 const colors = {
-  blue:   { bg: 'bg-blue-50   dark:bg-blue-900/20',   icon: 'text-blue-600   dark:text-blue-400'   },
-  green:  { bg: 'bg-green-50  dark:bg-green-900/20',  icon: 'text-green-600  dark:text-green-400'  },
-  amber:  { bg: 'bg-amber-50  dark:bg-amber-900/20',  icon: 'text-amber-600  dark:text-amber-400'  },
-  red:    { bg: 'bg-red-50    dark:bg-red-900/20',    icon: 'text-red-600    dark:text-red-400'    },
-  purple: { bg: 'bg-purple-50 dark:bg-purple-900/20', icon: 'text-purple-600 dark:text-purple-400' },
+  blue:   { bg: 'bg-accent/10',   icon: 'text-accent'   },
+  green:  { bg: 'bg-success/10',  icon: 'text-success'  },
+  amber:  { bg: 'bg-accent-2/10',  icon: 'text-accent-2-ink'  },
+  red:    { bg: 'bg-danger/10',    icon: 'text-danger'    },
+  purple: { bg: 'bg-accent/10', icon: 'text-accent' },
 }
 
 export function StatCard({ label, value, icon, trend, color = 'blue', className }: StatCardProps) {
   const c = colors[color]
   return (
-    <div className={cn('bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4', className)}>
+    <div className={cn('bg-surface rounded-xl border border-line p-4', className)}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{label}</p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
+          <p className="text-sm text-muted mb-1">{label}</p>
+          <p className="text-2xl font-bold text-fg">{value}</p>
           {trend && (
-            <p className={cn('text-xs mt-1', trend.value >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
+            <p className={cn('text-xs mt-1', trend.value >= 0 ? 'text-success' : 'text-danger')}>
               {trend.value >= 0 ? '↑' : '↓'} {Math.abs(trend.value)}% {trend.label}
             </p>
           )}

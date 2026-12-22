@@ -4,9 +4,9 @@ import { cn } from '@/lib/cn'
 import { CONDITION_MAP } from '@/constants/statusMaps'
 
 const STYLE: Record<string, string> = {
-  new:         'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-  used:        'bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-300',
-  refurbished: 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300',
+  new:         'bg-accent/15 text-accent',
+  used:        'bg-accent-2/15 text-accent-2-ink',
+  refurbished: 'bg-accent/15 text-accent',
 }
 
 export function ConditionBadge({ condition }: { condition: string }) {

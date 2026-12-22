@@ -14,15 +14,15 @@ export function KpiCard({ label, value, sub, icon, color }: {
   color: 'blue' | 'green' | 'amber' | 'red' | 'purple' | 'teal'
 }) {
   const C: Record<string, string> = {
-    blue:   'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
-    green:  'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400',
-    amber:  'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400',
-    red:    'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400',
-    purple: 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
-    teal:   'bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400',
+    blue:   'bg-accent/10 text-accent',
+    green:  'bg-success/10 text-success',
+    amber:  'bg-accent-2/10 text-accent-2-ink',
+    red:    'bg-danger/10 text-danger',
+    purple: 'bg-accent/10 text-accent',
+    teal:   'bg-accent/10 text-accent',
   }
   return (
-    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+    <div className="bg-surface border border-line rounded-xl p-4">
       <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={C[color]} />
     </div>
   )
@@ -31,7 +31,7 @@ export function KpiCard({ label, value, sub, icon, color }: {
 // ── Bar Chart (pure CSS) ──────────────────────────────────────────────────────
 
 const BAR_COLOR: Record<string, string> = {
-  green: 'bg-green-500', red: 'bg-red-500', amber: 'bg-amber-500', blue: 'bg-blue-500',
+  green: 'bg-success', red: 'bg-danger', amber: 'bg-accent-2', blue: 'bg-accent',
 }
 
 export function BarChart({ data, valueKey, labelKey, color = 'blue', height = 140, formatLabel = String }: {
@@ -50,11 +50,11 @@ export function BarChart({ data, valueKey, labelKey, color = 'blue', height = 14
         return (
           <div key={i} className="flex flex-col items-center gap-0.5 flex-1 min-w-[34px]">
             <div style={{ height }} className="w-full flex flex-col items-center justify-end gap-0.5">
-              <span className="text-[10px] text-gray-500 dark:text-gray-400 whitespace-nowrap">{fmtK(val)}</span>
+              <span className="text-[10px] text-muted whitespace-nowrap">{fmtK(val)}</span>
               <div className={`w-full rounded-t-sm transition-all ${BAR_COLOR[color] ?? BAR_COLOR.blue}`}
                 style={{ height: `${Math.max(pct * 0.85, 1)}%` }} />
             </div>
-            <span className="text-[10px] leading-tight text-gray-400 dark:text-gray-500 w-full text-center [overflow-wrap:anywhere]">
+            <span className="text-[10px] leading-tight text-muted w-full text-center [overflow-wrap:anywhere]">
               {formatLabel(String(d[labelKey] ?? ''))}
             </span>
           </div>

@@ -37,7 +37,7 @@ export function DateInput({ value, onChange, className, max, required, 'aria-lab
         onKeyDown={e => { if (e.key === 'Enter' && draft !== null) commit(e.currentTarget.value) }}
         className={cn(className, 'text-right pl-7')}
       />
-      <Calendar size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+      <Calendar size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
       {/* الحقل الأصلي شفاف: زرار التقويم على الكمبيوتر، والحقل كله على شاشات اللمس */}
       <input
         type="date" tabIndex={-1} aria-hidden="true" value={value} max={max}

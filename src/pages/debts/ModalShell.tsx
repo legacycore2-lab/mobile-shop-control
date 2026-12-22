@@ -12,28 +12,28 @@ interface ModalShellProps {
 
 export function ModalShell({ title, error, saving, onSubmit, onClose, children }: ModalShellProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/50 p-4">
       <form
         onSubmit={e => { e.preventDefault(); onSubmit() }}
-        className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 shadow-2xl"
+        className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-surface shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-5 py-4">
-          <h2 className="text-sm font-bold text-gray-900 dark:text-white">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="إغلاق" className="text-gray-400 hover:text-gray-600">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <h2 className="text-sm font-bold text-fg">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="إغلاق" className="text-muted hover:text-muted">
             <X size={18} />
           </button>
         </div>
         <div className="space-y-3 px-5 py-4">
           {children}
-          {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
         </div>
         <div className="flex gap-3 px-5 pb-5">
           <button type="button" onClick={onClose}
-            className="h-10 flex-1 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300">
+            className="h-10 flex-1 rounded-lg border border-line text-sm text-fg">
             إلغاء
           </button>
           <button type="submit" disabled={saving}
-            className="h-10 flex-1 rounded-lg bg-emerald-700 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+            className="h-10 flex-1 rounded-lg bg-accent text-sm font-semibold text-on-accent hover:bg-accent/90 disabled:opacity-50">
             حفظ
           </button>
         </div>

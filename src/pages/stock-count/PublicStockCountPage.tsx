@@ -15,7 +15,7 @@ const EMPTY_DRAFT: AnswerDraft = { isCorrect: null, countedQty: '' }
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-xl mx-auto px-4 py-6 space-y-4">{children}</div>
     </div>
   )
@@ -23,7 +23,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function Notice({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 gap-3 text-gray-500 dark:text-gray-400">
+    <div className="flex flex-col items-center justify-center py-16 gap-3 text-muted">
       {icon}
       <p className="text-sm font-semibold text-center">{text}</p>
     </div>
@@ -34,14 +34,14 @@ function SubmittedView({ session }: { session: PublicStockCount }) {
   const summary = summarize(session.items)
   return (
     <>
-      <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 flex items-center gap-3">
-        <CheckCircle2 size={22} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+      <div className="bg-success/10 border border-success/30 rounded-xl p-4 flex items-center gap-3">
+        <CheckCircle2 size={22} className="text-success flex-shrink-0" />
         <div>
-          <p className="text-sm font-semibold text-green-800 dark:text-green-300">تم إرسال الجرد، شكراً</p>
-          <p className="text-xs text-green-700 dark:text-green-400 mt-0.5">صح {summary.correct} · غلط {summary.wrong}</p>
+          <p className="text-sm font-semibold text-success">تم إرسال الجرد، شكراً</p>
+          <p className="text-xs text-success mt-0.5">صح {summary.correct} · غلط {summary.wrong}</p>
         </div>
       </div>
-      <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 px-4 divide-y divide-gray-100 dark:divide-gray-800">
+      <div className="bg-surface rounded-xl border border-line px-4 divide-y divide-line">
         {session.items.map(item => <ItemResultRow key={item.id} item={item} />)}
       </div>
     </>
@@ -67,7 +67,7 @@ function PendingForm({ token, session }: { token: string; session: PublicStockCo
 
   return (
     <>
-      <p className="text-sm text-gray-600 dark:text-gray-300">
+      <p className="text-sm text-muted">
         علّم كل صنف <span className="font-semibold">صح</span> لو العدد مطابق، أو{' '}
         <span className="font-semibold">غلط</span> واكتب العدد الصحيح.
       </p>
@@ -77,8 +77,8 @@ function PendingForm({ token, session }: { token: string; session: PublicStockCo
           onChange={d => setDrafts(prev => ({ ...prev, [item.id]: d }))} />
       ))}
 
-      <div className="sticky bottom-0 -mx-4 px-4 py-3 bg-gray-50/95 dark:bg-gray-950/95 backdrop-blur border-t border-gray-200 dark:border-gray-800 space-y-2">
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      <div className="sticky bottom-0 -mx-4 px-4 py-3 bg-bg backdrop-blur border-t border-line space-y-2">
+        {error && <p className="text-sm text-danger">{error}</p>}
         <Button variant="primary" size="lg" className="w-full" loading={submit.isPending}
           disabled={!ready} onClick={() => void handleSubmit()}>
           إرسال الجرد ({answered}/{session.items.length})
@@ -95,18 +95,18 @@ export function PublicStockCountPage() {
   return (
     <Shell>
       <div className="flex items-center gap-2">
-        <ClipboardCheck size={22} className="text-blue-600" />
+        <ClipboardCheck size={22} className="text-accent" />
         <div>
-          <h1 className="text-lg font-bold text-gray-900 dark:text-white">جرد اليوم</h1>
+          <h1 className="text-lg font-bold text-fg">جرد اليوم</h1>
           {session && (
-            <p className="text-xs text-gray-500 dark:text-gray-400">{session.employee_name} · {session.count_date}</p>
+            <p className="text-xs text-muted">{session.employee_name} · {session.count_date}</p>
           )}
         </div>
       </div>
 
       {isLoading && (
         <div className="flex justify-center py-16">
-          <div className="w-7 h-7 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-7 h-7 border-4 border-accent border-t-transparent rounded-full animate-spin" />
         </div>
       )}
 

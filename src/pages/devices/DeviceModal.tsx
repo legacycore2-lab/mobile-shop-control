@@ -159,8 +159,8 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
   const loading = updateMutation.isPending
 
-  const labelCls  = 'text-sm font-semibold text-gray-700 dark:text-gray-300'
-  const inputCls  = 'h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const labelCls  = 'text-sm font-semibold text-fg'
+  const inputCls  = 'h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
   const selectCls = inputCls + ' cursor-pointer'
 
   // Show label after save
@@ -181,22 +181,22 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl shadow-2xl my-4">
+      <div className="bg-surface rounded-2xl w-full max-w-2xl shadow-2xl my-4">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
           <div>
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">
+            <h2 className="text-base font-bold text-fg">
               {device ? 'تعديل جهاز' : 'إضافة جهاز جديد'}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {device ? `تعديل بيانات ${device.brand_name} ${device.model_name}` : 'أدخل بيانات الجهاز الجديد'}
             </p>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -206,16 +206,16 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
             {/* IMEI */}
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات التعريف</p>
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بيانات التعريف</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className={labelCls}>IMEI 1 <span className="text-red-500">*</span></label>
+                  <label className={labelCls}>IMEI 1 <span className="text-danger">*</span></label>
                   <div className="flex gap-2">
                     <input value={form.imei1} onChange={e => set('imei1', e.target.value)}
                       placeholder="355XXXXXXXXXXXX" dir="ltr" required
                       className={cn(inputCls, 'font-mono')} />
                     <button type="button" onClick={() => setScanImei1(true)}
-                      className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors flex-shrink-0">
+                      className="h-10 w-10 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors flex-shrink-0">
                       <ScanLine size={15} />
                     </button>
                   </div>
@@ -227,7 +227,7 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                       placeholder="355XXXXXXXXXXXX" dir="ltr"
                       className={cn(inputCls, 'font-mono')} />
                     <button type="button" onClick={() => setScanImei2(true)}
-                      className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors flex-shrink-0">
+                      className="h-10 w-10 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors flex-shrink-0">
                       <ScanLine size={15} />
                     </button>
                   </div>
@@ -242,21 +242,21 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
             {/* Brand & Model */}
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">الماركة والموديل</p>
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">الماركة والموديل</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className={labelCls}>الماركة <span className="text-red-500">*</span></label>
+                  <label className={labelCls}>الماركة <span className="text-danger">*</span></label>
                   {showNewBrand ? (
                     <div className="flex gap-2">
                       <input value={newBrandName} onChange={e => setNewBrandName(e.target.value)}
                         placeholder="اسم الماركة" className={inputCls} autoFocus />
                       <button type="button" onClick={() => void handleAddBrand()}
                         disabled={createBrandMutation.isPending}
-                        className="h-10 px-3 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap">
+                        className="h-10 px-3 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 whitespace-nowrap">
                         حفظ
                       </button>
                       <button type="button" onClick={() => { setShowNewBrand(false); setNewBrandName('') }}
-                        className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0">
+                        className="h-10 w-10 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0">
                         <X size={14} />
                       </button>
                     </div>
@@ -268,7 +268,7 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                         {brands.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
                       </select>
                       <button type="button" onClick={() => setShowNewBrand(true)}
-                        className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors flex-shrink-0">
+                        className="h-10 w-10 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors flex-shrink-0">
                         <Plus size={14} />
                       </button>
                     </div>
@@ -276,18 +276,18 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className={labelCls}>الموديل <span className="text-red-500">*</span></label>
+                  <label className={labelCls}>الموديل <span className="text-danger">*</span></label>
                   {showNewModel ? (
                     <div className="flex gap-2">
                       <input value={newModelName} onChange={e => setNewModelName(e.target.value)}
                         placeholder="اسم الموديل" className={inputCls} autoFocus />
                       <button type="button" onClick={() => void handleAddModel()}
                         disabled={createModelMutation.isPending || !form.brand_id}
-                        className="h-10 px-3 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap">
+                        className="h-10 px-3 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 whitespace-nowrap">
                         حفظ
                       </button>
                       <button type="button" onClick={() => { setShowNewModel(false); setNewModelName('') }}
-                        className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0">
+                        className="h-10 w-10 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0">
                         <X size={14} />
                       </button>
                     </div>
@@ -301,7 +301,7 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                       </select>
                       <button type="button" onClick={() => setShowNewModel(true)}
                         disabled={!form.brand_id}
-                        className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">
+                        className="h-10 w-10 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">
                         <Plus size={14} />
                       </button>
                     </div>
@@ -320,8 +320,8 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                     value={model?.image_url ?? null}
                     onChange={url => updateModelCatalog.mutate({ modelId: form.model_id, patch: { image_url: url } })}
                   />
-                  <div className="rounded-xl border border-blue-200 dark:border-blue-800 p-3 space-y-3">
-                    <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">صور الجهاز ده بس (بتتقدم على صورة الموديل في الكتالوج)</p>
+                  <div className="rounded-xl border border-accent/30 p-3 space-y-3">
+                    <p className="text-xs font-semibold text-accent">صور الجهاز ده بس (بتتقدم على صورة الموديل في الكتالوج)</p>
                     <div className="grid grid-cols-2 gap-3">
                       <ImageField label="صورة 1" folder="devices" value={form.image_url}
                         onChange={url => setForm(f => ({ ...f, image_url: url }))} />
@@ -332,8 +332,8 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" checked={model?.show_in_catalog ?? true}
                       onChange={e => updateModelCatalog.mutate({ modelId: form.model_id, patch: { show_in_catalog: e.target.checked } })}
-                      className="w-4 h-4 accent-blue-600 cursor-pointer" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">الموديل ده يظهر في كتالوج العملاء</span>
+                      className="w-4 h-4 accent-accent cursor-pointer" />
+                    <span className="text-sm text-fg">الموديل ده يظهر في كتالوج العملاء</span>
                   </label>
                 </div>
               )
@@ -341,7 +341,7 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
             {/* Specs */}
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">المواصفات</p>
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">المواصفات</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>السعة التخزينية</label>
@@ -381,28 +381,28 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
             {/* Purchase */}
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات الشراء</p>
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بيانات الشراء</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>المورد</label>
-                  <div className="h-10 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 px-3 flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <div className="h-10 rounded-xl border border-line bg-surface-2 px-3 flex items-center text-sm text-muted">
                     {suppliers.find(s => s.id === form.supplier_id)?.name ?? '—'}
                   </div>
-                  <p className="text-xs text-gray-400 dark:text-gray-600">يُحدَّد من فاتورة الشراء</p>
+                  <p className="text-xs text-muted">يُحدَّد من فاتورة الشراء</p>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>تاريخ الشراء</label>
-                  <div className="h-10 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 px-3 flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <div className="h-10 rounded-xl border border-line bg-surface-2 px-3 flex items-center text-sm text-muted">
                     {form.purchase_date || '—'}
                   </div>
-                  <p className="text-xs text-gray-400 dark:text-gray-600">يُحدَّد من فاتورة الشراء</p>
+                  <p className="text-xs text-muted">يُحدَّد من فاتورة الشراء</p>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>سعر الشراء (ج.م)</label>
-                  <div className="h-10 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 px-3 flex items-center text-sm text-gray-600 dark:text-gray-400">
+                  <div className="h-10 rounded-xl border border-line bg-surface-2 px-3 flex items-center text-sm text-muted">
                     {form.cost_price || '—'}
                   </div>
-                  <p className="text-xs text-gray-400 dark:text-gray-600">يُحدَّد من فاتورة الشراء</p>
+                  <p className="text-xs text-muted">يُحدَّد من فاتورة الشراء</p>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>سعر البيع المقترح (ج.م)</label>
@@ -419,7 +419,7 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
 
             {/* Extra */}
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات إضافية</p>
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بيانات إضافية</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>مدة الضمان (شهر)</label>
@@ -435,22 +435,22 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
                   <label className={labelCls}>ملاحظات</label>
                   <textarea value={form.notes} onChange={e => set('notes', e.target.value)}
                     placeholder="أي ملاحظات إضافية..." rows={2}
-                    className="border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all resize-none w-full" />
+                    className="border border-line rounded-lg px-3 py-2 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all resize-none w-full" />
                 </div>
               </div>
             </div>
 
             {!device && (
-              <div className="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl p-3 flex items-center gap-2">
+              <div className="bg-success/10 border border-success/30 rounded-xl p-3 flex items-center gap-2">
                 <span className="text-lg">🏷️</span>
-                <span className="text-xs text-green-700 dark:text-green-400">
+                <span className="text-xs text-success">
                   بعد الحفظ سيظهر باركود الـ IMEI جاهزاً للطباعة تلقائياً
                 </span>
               </div>
             )}
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 text-sm text-red-700 dark:text-red-400">
+              <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 text-sm text-danger">
                 {error}
               </div>
             )}
@@ -467,14 +467,14 @@ export function DeviceModal({ device, onClose, initImei = '' }: {
               onClose={() => setScanImei2(false)} />
           )}
 
-          <div className="flex gap-3 justify-end px-6 py-4 border-t border-gray-100 dark:border-gray-800">
+          <div className="flex gap-3 justify-end px-6 py-4 border-t border-line">
             <button type="button" onClick={onClose}
-              className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              className="h-9 px-4 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors">
               إلغاء
             </button>
             <button type="submit" disabled={loading}
-              className="h-9 px-5 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-2">
-              {loading && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+              className="h-9 px-5 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-2">
+              {loading && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
               {device ? 'حفظ التعديلات' : 'إضافة الجهاز 🏷️'}
             </button>
           </div>

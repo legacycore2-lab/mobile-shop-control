@@ -67,7 +67,7 @@ export function VoiceDeviceList({
     <div className="space-y-3">
       {devices.map((device, i) => (
         <div key={device.key} ref={i === devices.length - 1 ? newest : undefined} className="scroll-mt-32">
-          <p className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1">
+          <p className="text-xs font-bold text-muted mb-1">
             جهاز {i + 1}: <bdi>{device.title}</bdi>
           </p>
           <fieldset disabled={saving || (live && device.key.startsWith(`${liveCall}-`))} className="min-w-0">
@@ -94,7 +94,7 @@ export function VoiceDeviceList({
       {!live && devices.length > 1 && (
         <div className="space-y-2">
           {(!sellerReady || problems.length > 0) && (
-            <div role="status" className="text-sm text-amber-700 dark:text-amber-400">
+            <div role="status" className="text-sm text-accent-2-ink">
               <p className="font-semibold">عشان تحفظ الكل، كمّل الأول:</p>
               {!sellerReady && <p>حدد المورد أو الشخص</p>}
               {problems.map(p => <p key={p}>{p}</p>)}
@@ -102,9 +102,9 @@ export function VoiceDeviceList({
           )}
           <button type="button" onClick={() => void saveAll()}
             disabled={saving || !sellerReady || problems.length > 0}
-            className="w-full h-11 rounded-xl text-sm font-bold text-white bg-green-600 hover:bg-green-700 flex items-center justify-center gap-2 transition-colors disabled:opacity-50">
+            className="w-full h-11 rounded-xl text-sm font-bold text-on-accent bg-accent hover:bg-accent/90 flex items-center justify-center gap-2 transition-colors disabled:opacity-50">
             {saving
-              ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ? <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
               : <CheckCheck size={16} />}
             حفظ الكل ({devices.length})
           </button>

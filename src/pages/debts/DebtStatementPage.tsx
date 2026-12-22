@@ -12,11 +12,11 @@ export function DebtStatementPage() {
   const { id = '' } = useParams()
   const { data: statement, isLoading, error } = useDebtStatement(id)
 
-  if (isLoading) return <p className="py-12 text-center text-sm text-gray-400">جاري التحميل...</p>
-  if (error) return <p className="py-12 text-center text-sm text-red-600">{friendlyDbError(error)}</p>
+  if (isLoading) return <p className="py-12 text-center text-sm text-muted">جاري التحميل...</p>
+  if (error) return <p className="py-12 text-center text-sm text-danger">{friendlyDbError(error)}</p>
   if (!statement) return (
-    <p className="py-12 text-center text-sm text-gray-400">
-      الحساب غير موجود — <Link to="/debts" className="text-blue-600">رجوع</Link>
+    <p className="py-12 text-center text-sm text-muted">
+      الحساب غير موجود — <Link to="/debts" className="text-accent">رجوع</Link>
     </p>
   )
 
@@ -32,42 +32,42 @@ export function DebtStatementPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link to="/debts" aria-label="رجوع"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 dark:border-gray-700">
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted">
             <ArrowRight size={16} />
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{statement.party}</h1>
-            <p className="text-xs text-gray-500">كشف حساب وتاريخ الدفعات</p>
+            <h1 className="text-xl font-bold text-fg">{statement.party}</h1>
+            <p className="text-xs text-muted">كشف حساب وتاريخ الدفعات</p>
           </div>
         </div>
         <button onClick={() => printStatement(statement)}
-          className="flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800">
+          className="flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent/90">
           <Printer size={15} /> طباعة
         </button>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {cards.map(c => (
-          <div key={c.label} className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-xs text-gray-500">{c.label}</p>
-            <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">{c.value}</p>
+          <div key={c.label} className="rounded-xl border border-line bg-surface p-4">
+            <p className="text-xs text-muted">{c.label}</p>
+            <p className="mt-1 text-xl font-bold text-fg">{c.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-gray-800/50 dark:text-gray-400">
+          <thead className="bg-surface-2 text-xs text-muted">
             <tr>
               {['التاريخ', 'الحركة', 'البيان', 'المبلغ', 'الرصيد'].map(h => <th key={h} className={cell}>{h}</th>)}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-gray-700 dark:divide-gray-800 dark:text-gray-300">
+          <tbody className="divide-y divide-line text-fg">
             {statement.lines.map(l => (
               <tr key={l.id}>
                 <td className={cn(cell, 'whitespace-nowrap')}>{l.date}</td>
                 <td className={cn(cell, 'whitespace-nowrap font-semibold',
-                  l.kind === 'payment' && 'text-green-700 dark:text-green-400')}>{lineLabel(l)}</td>
+                  l.kind === 'payment' && 'text-success')}>{lineLabel(l)}</td>
                 <td className={cell}>{l.notes || '—'}</td>
                 <td className={cn(cell, 'whitespace-nowrap')}>{fmtCurrency(l.amount)}</td>
                 <td className={cn(cell, 'whitespace-nowrap font-bold')}>{balanceText(l.balance)}</td>

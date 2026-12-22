@@ -31,31 +31,31 @@ export function SalesTabContent(props: Record<string, any>) {
             <KpiCard label="إجمالي الإيرادات" value={`${fmt(sales.reduce((s: number, r: any) => s + Number(r.total_revenue),0))} ج`}              icon={DollarSign} color="green"  />
             <KpiCard label="صافي الربح"       value={`${fmt(sales.reduce((s: number, r: any) => s + Number(r.profit),0))} ج`}                     icon={TrendingUp} color="green"  />
           </div>
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">مبيعات الأجهزة حسب الموديل</h3>
-              <span className="text-xs text-gray-400">{sales.length} موديل</span>
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-line flex items-center justify-between">
+              <h3 className="text-sm font-bold text-fg">مبيعات الأجهزة حسب الموديل</h3>
+              <span className="text-xs text-muted">{sales.length} موديل</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['#','الماركة','الموديل','وحدات','إجمالي التكلفة','إجمالي الإيرادات','صافي الربح','هامش %'].map(h=>(
-                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                  {saleLoad ? <tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                <tbody className="divide-y divide-line">
+                  {saleLoad ? <tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                   : sales.map((r: any, i: number) =>(
-                    <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                      <td className="px-3 py-2.5 text-xs text-gray-400">{i+1}</td>
-                      <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.brand_name}</td>
-                      <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{r.model_name}</td>
-                      <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.total_units}</td>
-                      <td className="px-3 py-2.5 text-red-600 dark:text-red-400">{fmt(r.total_cost)} ج</td>
-                      <td className="px-3 py-2.5 text-green-600 dark:text-green-400 font-semibold">{fmt(r.total_revenue)} ج</td>
-                      <td className={cn('px-3 py-2.5 font-bold', r.profit>=0?'text-green-600 dark:text-green-400':'text-red-600 dark:text-red-400')}>
+                    <tr key={i} className="hover:bg-surface-2">
+                      <td className="px-3 py-2.5 text-xs text-muted">{i+1}</td>
+                      <td className="px-3 py-2.5 font-semibold text-fg">{r.brand_name}</td>
+                      <td className="px-3 py-2.5 text-fg">{r.model_name}</td>
+                      <td className="px-3 py-2.5 text-center font-bold text-accent">{r.total_units}</td>
+                      <td className="px-3 py-2.5 text-danger">{fmt(r.total_cost)} ج</td>
+                      <td className="px-3 py-2.5 text-success font-semibold">{fmt(r.total_revenue)} ج</td>
+                      <td className={cn('px-3 py-2.5 font-bold', r.profit>=0?'text-success':'text-danger')}>
                         {fmt(r.profit)} ج
                       </td>
                       <td className="px-3 py-2.5 text-center">
@@ -65,12 +65,12 @@ export function SalesTabContent(props: Record<string, any>) {
                   ))}
                 </tbody>
                 {sales.length>0&&<tfoot>
-                  <tr className="bg-blue-50 dark:bg-blue-900/10 border-t-2 border-blue-200 dark:border-blue-800">
-                    <td className="px-3 py-2.5 text-xs font-bold text-blue-700 dark:text-blue-400" colSpan={3}>الإجمالي</td>
-                    <td className="px-3 py-2.5 text-center font-bold text-gray-900 dark:text-white">{sales.reduce((s: number, r: any) => s + Number(r.total_units),0)}</td>
-                    <td className="px-3 py-2.5 font-bold text-red-600">{fmt(sales.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج</td>
-                    <td className="px-3 py-2.5 font-bold text-green-600">{fmt(sales.reduce((s: number, r: any) => s + Number(r.total_revenue),0))} ج</td>
-                    <td className="px-3 py-2.5 font-bold text-green-600">{fmt(sales.reduce((s: number, r: any) => s + Number(r.profit),0))} ج</td>
+                  <tr className="bg-accent/10 border-t-2 border-accent/30">
+                    <td className="px-3 py-2.5 text-xs font-bold text-accent" colSpan={3}>الإجمالي</td>
+                    <td className="px-3 py-2.5 text-center font-bold text-fg">{sales.reduce((s: number, r: any) => s + Number(r.total_units),0)}</td>
+                    <td className="px-3 py-2.5 font-bold text-danger">{fmt(sales.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج</td>
+                    <td className="px-3 py-2.5 font-bold text-success">{fmt(sales.reduce((s: number, r: any) => s + Number(r.total_revenue),0))} ج</td>
+                    <td className="px-3 py-2.5 font-bold text-success">{fmt(sales.reduce((s: number, r: any) => s + Number(r.profit),0))} ج</td>
                     <td/>
                   </tr>
                 </tfoot>}

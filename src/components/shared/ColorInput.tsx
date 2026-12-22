@@ -75,7 +75,7 @@ export function ColorInput({
         <ul
           className={cn(
             'absolute z-50 mt-1 w-full max-h-56 overflow-y-auto rounded-lg border shadow-lg',
-            'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 py-1',
+            'border-line bg-surface py-1',
           )}
         >
           {options.map(opt => (
@@ -84,10 +84,10 @@ export function ColorInput({
                 type="button"
                 // mousedown بدل click عشان الـ blur ميقفلش القائمة قبل الاختيار
                 onMouseDown={e => { e.preventDefault(); onChange(opt.value); setOpen(false) }}
-                className="w-full flex items-center justify-between gap-3 px-3 py-1.5 text-sm text-right text-gray-800 dark:text-gray-100 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                className="w-full flex items-center justify-between gap-3 px-3 py-1.5 text-sm text-right text-fg hover:bg-accent/10 transition-colors"
               >
                 <span className="font-medium">{opt.value}</span>
-                {opt.alias && <span className="text-xs text-gray-400">{opt.alias}</span>}
+                {opt.alias && <span className="text-xs text-muted">{opt.alias}</span>}
               </button>
             </li>
           ))}

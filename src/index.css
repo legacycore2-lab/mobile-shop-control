@@ -2,8 +2,62 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* ── ألوان النظام: المصدر الوحيد — أي لون في الواجهة بييجي من هنا ── */
 :root {
   --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --bg: #FAF5EC;
+  --surface: #FFFFFF;
+  --surface-2: #F3EDE0;
+  --border: rgba(0,0,0,0.08);
+  --text: #14130F;
+  --muted: #6B675E;
+  --accent: #0C4A3C;
+  --accent-2: #C39B3E;
+
+  /* مشتقة من نفس الباليتة: أغمق درجة عشان تتقري على الأبيض */
+  --success: color-mix(in srgb, #2E9E6B 70%, var(--text));
+  --danger: color-mix(in srgb, #E05B4B 75%, var(--text));
+  --accent-2-ink: color-mix(in srgb, var(--accent-2) 58%, var(--text));
+  --on-accent: #FAF5EC;
+  --on-accent-2: #14130F;
+  --scrim: #000000;
+  /* خلفية بيضا ثابتة تحت لوجوهات البراندات ومعاينة الورق في الثيمين */
+  --paper: #FFFFFF;
+}
+
+.dark {
+  --bg: #08080A;
+  --surface: #17171E;
+  --surface-2: #1F1F28;
+  --border: rgba(255,255,255,0.08);
+  --text: #F3EDE0;
+  --muted: #9A958C;
+  --accent: #D9A93F;
+  --accent-2: #D9A93F;
+  --success: #2E9E6B;
+  --danger: #E05B4B;
+
+  --accent-2-ink: var(--accent-2);
+  --on-accent: #14130F;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-ink: var(--accent-2-ink);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-2: var(--on-accent-2);
+  --color-scrim: var(--scrim);
+  --color-paper: var(--paper);
 }
 
 * { box-sizing: border-box; }
@@ -12,19 +66,12 @@ body {
   font-family: var(--font);
   direction: rtl;
   margin: 0;
-  background: #f4f5f7;
-  color: #1a1a2e;
+  background: var(--bg);
+  color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.dark body, body.dark {
-  background: #0f1117;
-  color: #e2e8f0;
 }
 
 /* scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
-.dark ::-webkit-scrollbar-track { background: #1e2130; }
-.dark ::-webkit-scrollbar-thumb { background: #3d4460; border-radius: 3px; }
+::-webkit-scrollbar-track { background: var(--surface-2); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }

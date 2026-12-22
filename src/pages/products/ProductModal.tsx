@@ -48,22 +48,22 @@ function QuickStockCard({
   const [cost, setCost] = useState(product.cost_price)
 
   return (
-    <div className="bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-400 dark:border-blue-600 rounded-xl p-4 space-y-4">
+    <div className="bg-accent/10 border-2 border-accent rounded-xl p-4 space-y-4">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
-            <PackagePlus size={18} className="text-blue-600 dark:text-blue-400" />
+          <div className="w-9 h-9 rounded-xl bg-accent/15 flex items-center justify-center flex-shrink-0">
+            <PackagePlus size={18} className="text-accent" />
           </div>
           <div>
-            <p className="text-sm font-bold text-gray-900 dark:text-white">{product.name}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              {product.category_name} · مخزون حالي: <span className="font-bold text-blue-600 dark:text-blue-400">{product.stock_qty} {product.unit}</span>
+            <p className="text-sm font-bold text-fg">{product.name}</p>
+            <p className="text-xs text-muted">
+              {product.category_name} · مخزون حالي: <span className="font-bold text-accent">{product.stock_qty} {product.unit}</span>
             </p>
           </div>
         </div>
         <button onClick={onDismiss}
-          className="w-6 h-6 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          className="w-6 h-6 rounded-lg flex items-center justify-center text-muted hover:text-muted">
           <X size={14} />
         </button>
       </div>
@@ -75,9 +75,9 @@ function QuickStockCard({
           ['سعر البيع',         `${product.selling_price.toLocaleString('ar-EG')} ج`],
           ['الرصيد الحالي',     `${product.stock_qty} ${product.unit}`],
         ].map(([l, v]) => (
-          <div key={l} className="bg-white dark:bg-gray-900 rounded-lg p-2">
-            <p className="text-xs text-gray-400 dark:text-gray-500">{l}</p>
-            <p className="text-xs font-bold text-gray-900 dark:text-white mt-0.5">{v}</p>
+          <div key={l} className="bg-surface rounded-lg p-2">
+            <p className="text-xs text-muted">{l}</p>
+            <p className="text-xs font-bold text-fg mt-0.5">{v}</p>
           </div>
         ))}
       </div>
@@ -85,29 +85,29 @@ function QuickStockCard({
       {/* Add quantity inputs */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-            الكمية المضافة <span className="text-red-500">*</span>
+          <label className="text-xs font-semibold text-fg">
+            الكمية المضافة <span className="text-danger">*</span>
           </label>
           <input
             type="number" min="1" value={qty}
             onChange={e => setQty(Math.max(1, Number(e.target.value)))}
-            className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 text-center font-bold"
+            className="h-10 border border-line rounded-lg px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 text-center font-bold"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-gray-700 dark:text-gray-300">سعر الشراء الجديد</label>
+          <label className="text-xs font-semibold text-fg">سعر الشراء الجديد</label>
           <input
             type="number" min="0" step="0.01" value={cost}
             onChange={e => setCost(Number(e.target.value))}
-            className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 text-center"
+            className="h-10 border border-line rounded-lg px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 text-center"
           />
         </div>
       </div>
 
       {/* Preview */}
-      <div className="bg-white dark:bg-gray-900 rounded-lg px-4 py-2.5 flex items-center justify-between">
-        <span className="text-xs text-gray-500 dark:text-gray-400">المخزون بعد الإضافة</span>
-        <span className="text-sm font-bold text-green-600 dark:text-green-400">
+      <div className="bg-surface rounded-lg px-4 py-2.5 flex items-center justify-between">
+        <span className="text-xs text-muted">المخزون بعد الإضافة</span>
+        <span className="text-sm font-bold text-success">
           {product.stock_qty} + {qty} = <span className="text-lg">{product.stock_qty + qty}</span> {product.unit}
         </span>
       </div>
@@ -115,11 +115,11 @@ function QuickStockCard({
       {/* Actions */}
       <div className="flex gap-2">
         <button onClick={onEditInstead}
-          className="flex-1 h-9 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 transition-colors">
+          className="flex-1 h-9 text-sm font-medium rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 transition-colors">
           تعديل بياناته
         </button>
         <button onClick={() => onAdd(qty, cost)}
-          className="flex-1 h-9 text-sm font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center gap-1.5">
+          className="flex-1 h-9 text-sm font-bold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center justify-center gap-1.5">
           <Plus size={14} /> أضف {qty} {product.unit} للمخزون
         </button>
       </div>
@@ -291,8 +291,8 @@ export function ProductModal({ product, onClose }: {
   }
 
   const loading  = createMutation.isPending || updateMutation.isPending || adjustStockMutation.isPending
-  const labelCls = 'text-sm font-semibold text-gray-700 dark:text-gray-300'
-  const inputCls = 'h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const labelCls = 'text-sm font-semibold text-fg'
+  const inputCls = 'h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
 
   if (printLabel) {
     return (
@@ -304,22 +304,22 @@ export function ProductModal({ product, onClose }: {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl shadow-2xl my-4">
+      <div className="bg-surface rounded-2xl w-full max-w-2xl shadow-2xl my-4">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
           <div>
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">
+            <h2 className="text-base font-bold text-fg">
               {product ? 'تعديل منتج' : 'إضافة منتج'}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {product ? product.name : 'ابحث أولاً — لو موجود أضف كمية، لو لأ أضفه جديد'}
             </p>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -329,11 +329,11 @@ export function ProductModal({ product, onClose }: {
           {/* ── Step 1: Smart Search (add mode only) ── */}
           {!product && (
             <div>
-              <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
+              <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">
                 ابحث عن المنتج أولاً
               </p>
               <div className="relative">
-                <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   value={nameSearch}
                   onChange={e => {
@@ -343,15 +343,15 @@ export function ProductModal({ product, onClose }: {
                   }}
                   placeholder="اكتب اسم المنتج أو SKU أو الباركود..."
                   autoFocus
-                  className="w-full h-11 pr-9 pl-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 transition-all"
+                  className="w-full h-11 pr-9 pl-3 border-2 border-line rounded-xl text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent transition-all"
                 />
               </div>
 
               {/* Suggestions dropdown */}
               {suggestions.length > 0 && !matchedProduct && (
-                <div className="mt-2 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-lg">
-                  <div className="px-3 py-2 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800">
-                    <p className="text-xs text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-1">
+                <div className="mt-2 border border-line rounded-xl overflow-hidden shadow-lg">
+                  <div className="px-3 py-2 bg-accent-2/10 border-b border-accent-2/30">
+                    <p className="text-xs text-accent-2-ink font-semibold flex items-center gap-1">
                       <AlertCircle size={12} /> منتجات مشابهة موجودة — اختر أو تابع الإضافة
                     </p>
                   </div>
@@ -359,23 +359,23 @@ export function ProductModal({ product, onClose }: {
                     <button
                       key={p.id}
                       onClick={() => selectSuggestion(p)}
-                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors text-right border-b border-gray-100 dark:border-gray-800 last:border-0"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-accent/10 transition-colors text-right border-b border-line last:border-0"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{p.name}</p>
-                        <p className="text-xs text-gray-400 dark:text-gray-600 mt-0.5">
+                        <p className="text-sm font-semibold text-fg truncate">{p.name}</p>
+                        <p className="text-xs text-muted mt-0.5">
                           {p.category_name} · مخزون: {p.stock_qty} {p.unit}
                           {p.sku ? ` · ${p.sku}` : ''}
                         </p>
                       </div>
                       <div className="text-left flex-shrink-0 mr-3">
-                        <p className="text-sm font-bold text-blue-600 dark:text-blue-400">{p.selling_price.toLocaleString('ar-EG')} ج</p>
+                        <p className="text-sm font-bold text-accent">{p.selling_price.toLocaleString('ar-EG')} ج</p>
                       </div>
                     </button>
                   ))}
                   <button
                     onClick={() => { setShowForm(true); setForm(f => ({ ...f, name: nameSearch })) }}
-                    className="w-full px-4 py-3 text-sm font-semibold text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-right flex items-center gap-2">
+                    className="w-full px-4 py-3 text-sm font-semibold text-success bg-success/10 hover:bg-success/15 transition-colors text-right flex items-center gap-2">
                     <Plus size={14} /> أضف "{nameSearch}" كمنتج جديد
                   </button>
                 </div>
@@ -385,7 +385,7 @@ export function ProductModal({ product, onClose }: {
               {nameSearch.trim().length >= 2 && suggestions.length === 0 && !matchedProduct && !showForm && (
                 <button
                   onClick={() => { setShowForm(true); setForm(f => ({ ...f, name: nameSearch })) }}
-                  className="mt-2 w-full h-10 rounded-xl border-2 border-dashed border-green-300 dark:border-green-700 text-sm font-semibold text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors flex items-center justify-center gap-2">
+                  className="mt-2 w-full h-10 rounded-xl border-2 border-dashed border-success/30 text-sm font-semibold text-success hover:bg-success/10 transition-colors flex items-center justify-center gap-2">
                   <Plus size={14} /> "{nameSearch}" غير موجود — أضفه كمنتج جديد
                 </button>
               )}
@@ -408,27 +408,27 @@ export function ProductModal({ product, onClose }: {
 
               {/* Identity */}
               <div>
-                <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">هوية المنتج</p>
+                <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">هوية المنتج</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                   {/* Category */}
                   <div className="flex flex-col gap-1.5 sm:col-span-2">
-                    <label className={labelCls}>التصنيف <span className="text-red-500">*</span></label>
+                    <label className={labelCls}>التصنيف <span className="text-danger">*</span></label>
                     {showNewCat ? (
                       <div className="flex gap-2 flex-wrap">
                         <input value={newCatName} onChange={e => setNewCatName(e.target.value)}
                           placeholder="اسم التصنيف" autoFocus
-                          className="flex-1 h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+                          className="flex-1 h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
                         <select value={newCatType} onChange={e => setNewCatType(e.target.value as ProductType)}
-                          className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all cursor-pointer">
+                          className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg focus:outline-none focus:border-accent transition-all cursor-pointer">
                           <option value="accessory">إكسسوار</option>
                           <option value="spare_part">قطعة غيار</option>
                         </select>
                         <button type="button" onClick={() => void handleAddCategory()}
                           disabled={createCatMutation.isPending}
-                          className="h-10 px-3 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap">حفظ</button>
+                          className="h-10 px-3 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 whitespace-nowrap">حفظ</button>
                         <button type="button" onClick={() => { setShowNewCat(false); setNewCatName('') }}
-                          className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0">
+                          className="h-10 w-10 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0">
                           <X size={14} /></button>
                       </div>
                     ) : (
@@ -439,14 +439,14 @@ export function ProductModal({ product, onClose }: {
                           {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                         </select>
                         <button type="button" onClick={() => setShowNewCat(true)}
-                          className="h-10 w-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors flex-shrink-0">
+                          className="h-10 w-10 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors flex-shrink-0">
                           <Plus size={14} /></button>
                       </div>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1.5 sm:col-span-2">
-                    <label className={labelCls}>اسم المنتج <span className="text-red-500">*</span></label>
+                    <label className={labelCls}>اسم المنتج <span className="text-danger">*</span></label>
                     <input
                       value={product ? form.name : nameSearch}
                       onChange={e => product ? set('name', e.target.value) : setNameSearch(e.target.value)}
@@ -484,15 +484,15 @@ export function ProductModal({ product, onClose }: {
 
               {/* Pricing */}
               <div>
-                <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">الأسعار والمخزون</p>
+                <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">الأسعار والمخزون</p>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label className={labelCls}>سعر الشراء (ج.م) <span className="text-red-500">*</span></label>
+                    <label className={labelCls}>سعر الشراء (ج.م) <span className="text-danger">*</span></label>
                     <input type="number" min="0" step="0.01" value={form.cost_price}
                       onChange={e => set('cost_price', e.target.value)} placeholder="0.00" required className={inputCls} />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className={labelCls}>سعر البيع (ج.م) <span className="text-red-500">*</span></label>
+                    <label className={labelCls}>سعر البيع (ج.م) <span className="text-danger">*</span></label>
                     <input type="number" min="0" step="0.01" value={form.selling_price}
                       onChange={e => set('selling_price', e.target.value)} placeholder="0.00" required className={inputCls} />
                   </div>
@@ -518,7 +518,7 @@ export function ProductModal({ product, onClose }: {
 
               {/* Extra */}
               <div>
-                <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات إضافية</p>
+                <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بيانات إضافية</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5 sm:col-span-2">
                     <label className={labelCls}>المورد الافتراضي</label>
@@ -533,8 +533,8 @@ export function ProductModal({ product, onClose }: {
                   <label className="flex items-center gap-3 cursor-pointer sm:col-span-2">
                     <input type="checkbox" checked={form.show_in_catalog}
                       onChange={e => set('show_in_catalog', e.target.checked)}
-                      className="w-4 h-4 accent-blue-600 cursor-pointer" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">يظهر في كتالوج العملاء</span>
+                      className="w-4 h-4 accent-accent cursor-pointer" />
+                    <span className="text-sm text-fg">يظهر في كتالوج العملاء</span>
                   </label>
                   <div className="sm:col-span-2">
                     <ImageField
@@ -548,14 +548,14 @@ export function ProductModal({ product, onClose }: {
                     <label className={labelCls}>ملاحظات</label>
                     <textarea value={form.notes} onChange={e => set('notes', e.target.value)}
                       placeholder="أي ملاحظات إضافية..." rows={2}
-                      className="border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all resize-none w-full" />
+                      className="border border-line rounded-lg px-3 py-2 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all resize-none w-full" />
                   </div>
                   {product && (
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" checked={form.is_active}
                         onChange={e => set('is_active', e.target.checked)}
-                        className="w-4 h-4 accent-blue-600 cursor-pointer" />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">منتج نشط</span>
+                        className="w-4 h-4 accent-accent cursor-pointer" />
+                      <span className="text-sm text-fg">منتج نشط</span>
                     </label>
                   )}
                 </div>
@@ -563,9 +563,9 @@ export function ProductModal({ product, onClose }: {
 
               {/* Margin */}
               {form.cost_price && form.selling_price && (
-                <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-3 flex items-center justify-between">
-                  <span className="text-xs text-blue-700 dark:text-blue-400">هامش الربح</span>
-                  <span className="text-sm font-bold text-blue-700 dark:text-blue-400">
+                <div className="bg-accent/10 border border-accent/30 rounded-xl p-3 flex items-center justify-between">
+                  <span className="text-xs text-accent">هامش الربح</span>
+                  <span className="text-sm font-bold text-accent">
                     {(Number(form.selling_price) - Number(form.cost_price)).toLocaleString('ar-EG')} ج.م
                     {' '}
                     ({Number(form.cost_price) > 0
@@ -576,14 +576,14 @@ export function ProductModal({ product, onClose }: {
               )}
 
               {!product && (
-                <div className="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl p-3 flex items-center gap-2">
+                <div className="bg-success/10 border border-success/30 rounded-xl p-3 flex items-center gap-2">
                   <span className="text-lg">🏷️</span>
-                  <span className="text-xs text-green-700 dark:text-green-400">بعد الحفظ سيظهر الباركود جاهزاً للطباعة تلقائياً</span>
+                  <span className="text-xs text-success">بعد الحفظ سيظهر الباركود جاهزاً للطباعة تلقائياً</span>
                 </div>
               )}
 
               {error && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 text-sm text-red-700 dark:text-red-400">
+                <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 text-sm text-danger">
                   {error}
                 </div>
               )}
@@ -592,7 +592,7 @@ export function ProductModal({ product, onClose }: {
 
           {/* Error for quick add */}
           {error && matchedProduct && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 text-sm text-red-700 dark:text-red-400">
+            <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 text-sm text-danger">
               {error}
             </div>
           )}
@@ -600,14 +600,14 @@ export function ProductModal({ product, onClose }: {
 
         {/* Footer — show only for full form */}
         {(showForm || product) && !matchedProduct && (
-          <div className="flex gap-3 justify-end px-6 py-4 border-t border-gray-100 dark:border-gray-800">
+          <div className="flex gap-3 justify-end px-6 py-4 border-t border-line">
             <button type="button" onClick={onClose}
-              className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              className="h-9 px-4 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors">
               إلغاء
             </button>
             <button type="submit" form="product-form" disabled={loading}
-              className="h-9 px-5 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-2">
-              {loading && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+              className="h-9 px-5 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-2">
+              {loading && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
               {product ? 'حفظ التعديلات' : 'إضافة المنتج 🏷️'}
             </button>
           </div>

@@ -239,7 +239,7 @@ function SimplePayModal({
   const [saving,  setSaving]  = useState(false)
   const [error,   setError]   = useState('')
 
-  const inp = 'h-11 border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const inp = 'h-11 border border-line rounded-xl px-3 text-sm bg-surface-2 text-fg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
 
   async function handlePay() {
     const amt = Number(amount)
@@ -258,17 +258,17 @@ function SimplePayModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-[60] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-xs shadow-2xl">
+      <div className="bg-surface rounded-2xl w-full max-w-xs shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div>
-            <p className="text-sm font-bold text-gray-900 dark:text-white">تسجيل دفعة</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{invoiceNumber} — المتبقي: {fmt(remaining)} ج</p>
+            <p className="text-sm font-bold text-fg">تسجيل دفعة</p>
+            <p className="text-xs text-muted mt-0.5">{invoiceNumber} — المتبقي: {fmt(remaining)} ج</p>
           </div>
           <button onClick={onClose}
-            className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600">
+            className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted">
             <span className="text-base leading-none">×</span>
           </button>
         </div>
@@ -291,14 +291,14 @@ function SimplePayModal({
           {/* Date */}
           <DateInput value={date} onChange={setDate} className={inp} />
 
-          {error && <p className="text-xs text-red-500 text-center">{error}</p>}
+          {error && <p className="text-xs text-danger text-center">{error}</p>}
         </div>
 
         {/* Footer */}
         <div className="px-5 pb-5">
           <button onClick={() => void handlePay()} disabled={saving}
-            className="w-full h-11 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
-            {saving && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            {saving && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             <DollarSign size={15} /> تسجيل الدفعة
           </button>
         </div>
@@ -349,7 +349,7 @@ function PartyStatementPageContent() {
 
   if (!ledger) return (
     <div className="flex items-center justify-center h-64">
-      <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
@@ -365,15 +365,15 @@ function PartyStatementPageContent() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate('/ledger')}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
             <ArrowRight size={16} />
           </button>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-50 dark:bg-blue-900/20">
-            {isSupplier ? <Truck size={18} className="text-blue-600" /> : <Users size={18} className="text-blue-600" />}
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-accent/10">
+            {isSupplier ? <Truck size={18} className="text-accent" /> : <Users size={18} className="text-accent" />}
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{partyName}</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <h1 className="text-xl font-bold text-fg">{partyName}</h1>
+            <p className="text-sm text-muted">
               {partyPhone ?? ''} — كشف حساب {isSupplier ? 'مورد' : 'عميل'}
             </p>
           </div>
@@ -392,7 +392,7 @@ function PartyStatementPageContent() {
               notes: p.notes,
             })),
           })}
-          className="flex items-center gap-2 h-9 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors">
+          className="flex items-center gap-2 h-9 px-4 bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold rounded-lg transition-colors">
           <Printer size={14} /> طباعة PDF
         </button>
       </div>
@@ -405,18 +405,18 @@ function PartyStatementPageContent() {
           { label: 'إجمالي المدفوع', value: totalPaid,     color: 'green' },
           { label: 'الرصيد المتبقي', value: balance,       color: balance > 0 ? 'red' : balance < 0 ? 'blue' : 'green' },
         ].map(({ label, value, color }) => (
-          <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-            <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
+          <div key={label} className="bg-surface border border-line rounded-xl p-4">
+            <p className="text-xs text-muted">{label}</p>
             <FitText className={cn('font-bold mt-1',
-              color === 'red'   ? 'text-red-600 dark:text-red-400' :
-              color === 'green' ? 'text-green-600 dark:text-green-400' :
-              color === 'blue'  ? 'text-blue-600 dark:text-blue-400' :
-              'text-gray-900 dark:text-white'
+              color === 'red'   ? 'text-danger' :
+              color === 'green' ? 'text-success' :
+              color === 'blue'  ? 'text-accent' :
+              'text-fg'
             )}>
               {`${fmt(Math.abs(value))} ج`}
             </FitText>
             {label === 'الرصيد المتبقي' && (
-              <p className={cn('text-xs mt-1', value > 0 ? 'text-red-500' : 'text-green-500')}>
+              <p className={cn('text-xs mt-1', value > 0 ? 'text-danger' : 'text-success')}>
                 {value > 0 ? 'مديونية' : value < 0 ? '★ رصيد دائن — سيُخصم من الفواتير القادمة' : 'مسدد بالكامل ✓'}
               </p>
             )}
@@ -425,15 +425,15 @@ function PartyStatementPageContent() {
       </div>
 
       {/* Invoices Table */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText size={16} className="text-blue-600" />
-            <h2 className="text-sm font-bold text-gray-900 dark:text-white">الفواتير</h2>
-            <span className="text-xs text-gray-400">({invoices.length})</span>
+            <FileText size={16} className="text-accent" />
+            <h2 className="text-sm font-bold text-fg">الفواتير</h2>
+            <span className="text-xs text-muted">({invoices.length})</span>
           </div>
           {totalInvoiceRemaining > 0 && (
-            <span className="text-xs font-bold text-red-600 dark:text-red-400">
+            <span className="text-xs font-bold text-danger">
               إجمالي المتبقي: {fmt(totalInvoiceRemaining)} ج
             </span>
           )}
@@ -441,42 +441,42 @@ function PartyStatementPageContent() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+              <tr className="bg-surface-2 border-b border-line">
                 {['رقم الفاتورة', 'التاريخ', 'الإجمالي', 'الخصم', 'المدفوع', 'المتبقي', ''].map(h => (
-                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody className="divide-y divide-line">
               {invoices.length === 0 ? (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-gray-400">لا توجد فواتير مؤكدة</td></tr>
+                <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-muted">لا توجد فواتير مؤكدة</td></tr>
               ) : invoices.map((inv: InvoiceWithLines) => {
                 const isExpanded = expandedInvoices.has(inv.id)
                 const hasLines   = (inv.devices?.length ?? 0) + (inv.products?.length ?? 0) > 0
                 return (
                   <>
                     <tr key={inv.id} className={cn('transition-colors cursor-pointer',
-                      isExpanded ? 'bg-blue-50 dark:bg-blue-900/10' : 'hover:bg-gray-50 dark:hover:bg-gray-800/30')}
+                      isExpanded ? 'bg-accent/10' : 'hover:bg-surface-2')}
                       onClick={() => hasLines && toggleInvoice(inv.id)}>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1.5">
                           {hasLines && (
                             isExpanded
-                              ? <ChevronUp size={13} className="text-blue-500 flex-shrink-0" />
-                              : <ChevronDown size={13} className="text-gray-400 flex-shrink-0" />
+                              ? <ChevronUp size={13} className="text-accent flex-shrink-0" />
+                              : <ChevronDown size={13} className="text-muted flex-shrink-0" />
                           )}
-                          <span className="font-mono text-xs font-bold text-gray-700 dark:text-gray-300">{inv.invoice_number}</span>
+                          <span className="font-mono text-xs font-bold text-fg">{inv.invoice_number}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500">{formatDate(inv.invoice_date)}</td>
-                      <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">{fmt(inv.total_amount)} ج</td>
-                      <td className="px-4 py-3 text-gray-400">{inv.discount > 0 ? `${fmt(inv.discount)} ج` : '—'}</td>
-                      <td className="px-4 py-3 text-green-600 dark:text-green-400 font-medium">{fmt(inv.paid_amount)} ج</td>
+                      <td className="px-4 py-3 text-xs text-muted">{formatDate(inv.invoice_date)}</td>
+                      <td className="px-4 py-3 font-medium text-fg">{fmt(inv.total_amount)} ج</td>
+                      <td className="px-4 py-3 text-muted">{inv.discount > 0 ? `${fmt(inv.discount)} ج` : '—'}</td>
+                      <td className="px-4 py-3 text-success font-medium">{fmt(inv.paid_amount)} ج</td>
                       <td className="px-4 py-3">
                         <span className={cn('inline-flex whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold',
                           inv.remaining > 0
-                            ? 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
-                            : 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+                            ? 'bg-danger/10 text-danger'
+                            : 'bg-success/10 text-success'
                         )}>
                           {inv.remaining > 0 ? <AlertCircle size={10} /> : <CheckCircle size={10} />}
                           {fmt(inv.remaining)} ج
@@ -486,7 +486,7 @@ function PartyStatementPageContent() {
                         {inv.remaining > 0 && (
                           <button
                             onClick={() => setPayModal({ invoiceId: inv.id, invoiceNumber: inv.invoice_number, remaining: inv.remaining })}
-                            className="h-7 px-2.5 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 text-xs font-semibold text-green-700 dark:text-green-400 hover:bg-green-100 transition-colors flex items-center gap-1 whitespace-nowrap">
+                            className="h-7 px-2.5 rounded-lg border border-success/30 bg-success/10 text-xs font-semibold text-success hover:bg-success/15 transition-colors flex items-center gap-1 whitespace-nowrap">
                             <DollarSign size={11} /> دفع
                           </button>
                         )}
@@ -496,22 +496,22 @@ function PartyStatementPageContent() {
                     {/* Expanded lines */}
                     {isExpanded && (
                       <tr key={inv.id + '-lines'}>
-                        <td colSpan={7} className="px-0 py-0 border-b border-blue-100 dark:border-blue-900">
-                          <div className="bg-blue-50/60 dark:bg-blue-900/10 px-6 py-3 space-y-2">
+                        <td colSpan={7} className="px-0 py-0 border-b border-accent/30">
+                          <div className="bg-accent/10 px-6 py-3 space-y-2">
 
                             {/* Devices */}
                             {(inv.devices?.length ?? 0) > 0 && (
                               <div className="space-y-1">
-                                <p className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 mb-1.5">
+                                <p className="text-xs font-bold text-accent flex items-center gap-1 mb-1.5">
                                   <Smartphone size={11} /> أجهزة ({inv.devices!.length})
                                 </p>
                                 {inv.devices!.map((d, i) => (
-                                  <div key={i} className="flex items-center justify-between bg-white dark:bg-gray-900 rounded-lg px-3 py-1.5 border border-blue-100 dark:border-blue-800">
+                                  <div key={i} className="flex items-center justify-between bg-surface rounded-lg px-3 py-1.5 border border-accent/30">
                                     <div className="flex items-center gap-2 min-w-0">
-                                      <span className="text-xs font-semibold text-gray-800 dark:text-gray-200">{d.brand} {d.model}</span>
-                                      <span className="text-xs text-gray-400 font-mono">{d.imei1}</span>
+                                      <span className="text-xs font-semibold text-fg">{d.brand} {d.model}</span>
+                                      <span className="text-xs text-muted font-mono">{d.imei1}</span>
                                     </div>
-                                    <span className="text-xs font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap">
+                                    <span className="text-xs font-bold text-fg whitespace-nowrap">
                                       {fmt(d.cost_price ?? d.price ?? 0)} ج
                                     </span>
                                   </div>
@@ -522,16 +522,16 @@ function PartyStatementPageContent() {
                             {/* Products */}
                             {(inv.products?.length ?? 0) > 0 && (
                               <div className="space-y-1">
-                                <p className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1 mb-1.5">
+                                <p className="text-xs font-bold text-accent flex items-center gap-1 mb-1.5">
                                   <Tag size={11} /> منتجات ({inv.products!.length})
                                 </p>
                                 {inv.products!.map((p, i) => (
-                                  <div key={i} className="flex items-center justify-between bg-white dark:bg-gray-900 rounded-lg px-3 py-1.5 border border-purple-100 dark:border-purple-800">
+                                  <div key={i} className="flex items-center justify-between bg-surface rounded-lg px-3 py-1.5 border border-accent/30">
                                     <div className="flex items-center gap-2 min-w-0">
-                                      <span className="text-xs font-semibold text-gray-800 dark:text-gray-200">{p.name}</span>
-                                      <span className="text-xs text-gray-400">{p.quantity} {p.unit}</span>
+                                      <span className="text-xs font-semibold text-fg">{p.name}</span>
+                                      <span className="text-xs text-muted">{p.quantity} {p.unit}</span>
                                     </div>
-                                    <span className="text-xs font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap">
+                                    <span className="text-xs font-bold text-fg whitespace-nowrap">
                                       {fmt(p.quantity * p.unit_price)} ج
                                     </span>
                                   </div>
@@ -548,12 +548,12 @@ function PartyStatementPageContent() {
             </tbody>
             {invoices.length > 0 && (
               <tfoot>
-                <tr className="bg-blue-50 dark:bg-blue-900/10 border-t-2 border-blue-200 dark:border-blue-800">
-                  <td className="px-4 py-3 text-xs font-bold text-blue-700 dark:text-blue-400" colSpan={2}>الإجمالي</td>
-                  <td className="px-4 py-3 text-sm font-bold text-gray-900 dark:text-white">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.total_amount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-gray-500">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.discount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.paid_amount,0))} ج</td>
-                  <td className="px-4 py-3 text-sm font-bold text-red-600">{fmt(totalInvoiceRemaining)} ج</td>
+                <tr className="bg-accent/10 border-t-2 border-accent/30">
+                  <td className="px-4 py-3 text-xs font-bold text-accent" colSpan={2}>الإجمالي</td>
+                  <td className="px-4 py-3 text-sm font-bold text-fg">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.total_amount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-muted">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.discount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-success">{fmt(invoices.reduce((s:number,i:InvoiceWithLines)=>s+i.paid_amount,0))} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-danger">{fmt(totalInvoiceRemaining)} ج</td>
                   <td />
                 </tr>
               </tfoot>
@@ -563,31 +563,31 @@ function PartyStatementPageContent() {
       </div>
 
       {/* Payments Table */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2">
-          <DollarSign size={16} className="text-green-600" />
-          <h2 className="text-sm font-bold text-gray-900 dark:text-white">سجل المدفوعات</h2>
-          <span className="text-xs text-gray-400">({payments.length})</span>
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex items-center gap-2">
+          <DollarSign size={16} className="text-success" />
+          <h2 className="text-sm font-bold text-fg">سجل المدفوعات</h2>
+          <span className="text-xs text-muted">({payments.length})</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+              <tr className="bg-surface-2 border-b border-line">
                 {['رقم الفاتورة', 'التاريخ', 'طريقة الدفع', 'ملاحظات', 'المبلغ', ''].map(h => (
-                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody className="divide-y divide-line">
               {payments.length === 0 ? (
-                <tr><td colSpan={5} className="px-4 py-8 text-center text-sm text-gray-400">لا توجد مدفوعات مسجلة</td></tr>
+                <tr><td colSpan={5} className="px-4 py-8 text-center text-sm text-muted">لا توجد مدفوعات مسجلة</td></tr>
               ) : payments.map(p => (
-                <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                  <td className="px-4 py-3 font-mono text-xs text-gray-500">{p.invoice_number}</td>
-                  <td className="px-4 py-3 text-xs text-gray-500">{formatDate(p.payment_date)}</td>
-                  <td className="px-4 py-3 text-xs text-gray-600 dark:text-gray-400">{METHOD_LABELS[p.payment_method] ?? p.payment_method}</td>
-                  <td className="px-4 py-3 text-xs text-gray-400">{p.notes ?? '—'}</td>
-                  <td className="px-4 py-3 font-bold text-green-600 dark:text-green-400">{fmt(p.amount)} ج</td>
+                <tr key={p.id} className="hover:bg-surface-2 transition-colors">
+                  <td className="px-4 py-3 font-mono text-xs text-muted">{p.invoice_number}</td>
+                  <td className="px-4 py-3 text-xs text-muted">{formatDate(p.payment_date)}</td>
+                  <td className="px-4 py-3 text-xs text-muted">{METHOD_LABELS[p.payment_method] ?? p.payment_method}</td>
+                  <td className="px-4 py-3 text-xs text-muted">{p.notes ?? '—'}</td>
+                  <td className="px-4 py-3 font-bold text-success">{fmt(p.amount)} ج</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setEditPayModal({
@@ -598,7 +598,7 @@ function PartyStatementPageContent() {
                         date:          p.payment_date,
                         notes:         p.notes,
                       })}
-                      className="h-7 w-7 rounded-lg border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/40 transition-colors"
+                      className="h-7 w-7 rounded-lg border border-accent-2/30 bg-accent-2/10 flex items-center justify-center text-accent-2-ink hover:bg-accent-2/15 transition-colors"
                       title="تعديل الدفعة"
                     >
                       <Pencil size={12} />
@@ -609,9 +609,9 @@ function PartyStatementPageContent() {
             </tbody>
             {payments.length > 0 && (
               <tfoot>
-                <tr className="bg-green-50 dark:bg-green-900/10 border-t-2 border-green-200 dark:border-green-800">
-                  <td className="px-4 py-3 text-xs font-bold text-green-700 dark:text-green-400" colSpan={4}>إجمالي المدفوعات</td>
-                  <td className="px-4 py-3 text-sm font-bold text-green-600">{fmt(payments.reduce((s,p)=>s+Number(p.amount),0))} ج</td>
+                <tr className="bg-success/10 border-t-2 border-success/30">
+                  <td className="px-4 py-3 text-xs font-bold text-success" colSpan={4}>إجمالي المدفوعات</td>
+                  <td className="px-4 py-3 text-sm font-bold text-success">{fmt(payments.reduce((s,p)=>s+Number(p.amount),0))} ج</td>
                 </tr>
               </tfoot>
             )}

@@ -3,7 +3,7 @@
 import { Store } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
-const GOLD = 'bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 bg-clip-text text-transparent'
+const GOLD = 'bg-gradient-to-b from-accent-2 via-accent-2 to-accent-2 bg-clip-text text-transparent'
 
 export function BrandWordmark({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark'
@@ -11,9 +11,9 @@ export function BrandWordmark({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     <div className="flex items-center gap-3">
       <div className={cn(
         'w-11 h-11 rounded-xl flex items-center justify-center border',
-        dark ? 'bg-white/5 border-amber-400/40' : 'bg-slate-900 border-amber-500/60',
+        dark ? 'bg-on-accent/10 dark:bg-fg/5 border-accent-2' : 'bg-accent dark:bg-surface border-accent-2',
       )}>
-        <Store size={20} className="text-amber-400" />
+        <Store size={20} className="text-accent-2" />
       </div>
       <div className="leading-none">
         <p
@@ -26,7 +26,7 @@ export function BrandWordmark({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
           dir="ltr"
           className={cn(
             'text-[9px] font-semibold tracking-[0.42em] uppercase',
-            dark ? 'text-slate-400' : 'text-slate-500',
+            dark ? 'text-on-accent/70 dark:text-muted' : 'text-muted',
           )}
         >
           Al-Shafei Store

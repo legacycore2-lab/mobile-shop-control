@@ -13,7 +13,7 @@ interface Props {
 
 const ALL_OF_BRAND = '__all__'
 
-const SELECT = 'h-10 w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500 disabled:opacity-50'
+const SELECT = 'h-10 w-full border border-line rounded-lg px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent disabled:opacity-50'
 
 // اختيار الموديلات اللي فيها المشكلة: الماركة ثم الموديل — لو مفيش اختيار المطابقة بتشمل كل الأنواع
 export function ScopePicker({ models, selected, onChange }: Props) {
@@ -55,7 +55,7 @@ export function ScopePicker({ models, selected, onChange }: Props) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className="block">
-          <span className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">الماركة</span>
+          <span className="block text-xs font-medium text-muted mb-1">الماركة</span>
           <select value={brand} onChange={e => setBrand(e.target.value)} className={SELECT}>
             <option value="">اختار الماركة…</option>
             {brands.map(b => <option key={b.name} value={b.name}>{b.name} ({b.count})</option>)}
@@ -63,7 +63,7 @@ export function ScopePicker({ models, selected, onChange }: Props) {
         </label>
 
         <label className="block">
-          <span className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">الموديل</span>
+          <span className="block text-xs font-medium text-muted mb-1">الموديل</span>
           <select value="" onChange={e => handleModelPick(e.target.value)} disabled={!brand || brandModels.length === 0} className={SELECT}>
             <option value="">
               {!brand ? 'اختار الماركة الأول' : brandModels.length === 0 ? 'كل موديلات الماركة مضافة' : 'اختار الموديل…'}
@@ -77,10 +77,10 @@ export function ScopePicker({ models, selected, onChange }: Props) {
       {selectedModels.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           {selectedModels.map(m => (
-            <span key={m.key} className="inline-flex items-center gap-1.5 h-8 ps-3 pe-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 text-sm font-medium">
+            <span key={m.key} className="inline-flex items-center gap-1.5 h-8 ps-3 pe-1.5 rounded-lg bg-accent/10 text-accent text-sm font-medium">
               {m.label} ({m.in_stock})
               <button type="button" aria-label={`شيل ${m.label}`} onClick={() => onChange(selected.filter(k => k !== m.key))}
-                className="w-5 h-5 rounded-md flex items-center justify-center hover:bg-blue-100 dark:hover:bg-blue-900/40">
+                className="w-5 h-5 rounded-md flex items-center justify-center hover:bg-accent/15">
                 <X size={12} />
               </button>
             </span>

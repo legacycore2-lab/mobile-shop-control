@@ -38,32 +38,32 @@ export function VoiceBar({
 
   return (
     // stays on screen during the call while the form below scrolls
-    <div className={cn('space-y-2', calling && 'sticky -top-5 z-10 bg-white dark:bg-gray-900 py-2')}>
+    <div className={cn('space-y-2', calling && 'sticky -top-5 z-10 bg-surface py-2')}>
       <button
         type="button"
         onClick={toggle}
         disabled={!calling && !brands.data}
         className={cn(
-          'w-full h-11 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-colors disabled:opacity-50',
-          calling ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700',
+          'w-full h-11 rounded-xl text-sm font-bold text-on-accent flex items-center justify-center gap-2 transition-colors disabled:opacity-50',
+          calling ? 'bg-danger hover:bg-danger/90' : 'bg-accent hover:bg-accent/90',
         )}
       >
         {calling ? <PhoneOff size={16} /> : <Mic size={16} />}
         {call.state === 'mic' ? 'بيفتح المايك...' : call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'تسجيل الفاتورة بالصوت'}
       </button>
       {call.state === 'mic' && (
-        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+        <p role="status" className="text-sm text-accent-2-ink">
           لو المتصفح طلب إذن المايك، دوس «سماح» عشان نبدأ.
         </p>
       )}
       {call.state === 'on' && (
-        <p role="status" className="text-sm text-blue-700 dark:text-blue-300">
+        <p role="status" className="text-sm text-accent">
           سامعك، والفاتورة بتتملي قدامك.{call.heard && ` «${call.heard}»`}
         </p>
       )}
-      {calling && call.reply && <p className="text-sm text-gray-700 dark:text-gray-300">{call.reply}</p>}
-      {brands.isError && <p className="text-sm text-red-600 dark:text-red-400">مقدرناش نحمّل القوايم، جرّب تاني</p>}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {calling && call.reply && <p className="text-sm text-fg">{call.reply}</p>}
+      {brands.isError && <p className="text-sm text-danger">مقدرناش نحمّل القوايم، جرّب تاني</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </div>
   )
 }

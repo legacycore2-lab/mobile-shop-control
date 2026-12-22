@@ -23,9 +23,9 @@ export function PaymentChips({ methods }: { methods: Method[] }) {
   return (
     <div className="flex flex-wrap gap-2.5">
       {methods.map(({ key, title, logos }) => (
-        <div key={key} className="min-h-11 px-3.5 py-1.5 rounded-2xl bg-slate-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 flex items-center gap-3 text-sm">
-          <span className="font-semibold text-gray-900 dark:text-white">{title}</span>
-          <span className="flex items-center gap-2.5 bg-white rounded-xl px-2.5 py-1">
+        <div key={key} className="min-h-11 px-3.5 py-1.5 rounded-2xl bg-surface-2 border border-line flex items-center gap-3 text-sm">
+          <span className="font-semibold text-fg">{title}</span>
+          <span className="flex items-center gap-2.5 bg-paper rounded-xl px-2.5 py-1">
             {logos.map(l => (
               <img key={l} src={logoUrl(l)} alt={l} loading="lazy" className="h-6 w-auto object-contain" />
             ))}

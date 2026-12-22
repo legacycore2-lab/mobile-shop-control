@@ -132,18 +132,18 @@ function DetailModal({ log, onClose }: { log: LogRow; onClose: () => void }) {
     )
     if (changed.length === 0) return null
     return (
-      <div className="rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
-        <p className="text-xs font-semibold mb-2 text-amber-700 dark:text-amber-400">الحقول المعدّلة ({changed.length})</p>
+      <div className="rounded-lg border border-accent-2/30 bg-accent-2/10 p-3">
+        <p className="text-xs font-semibold mb-2 text-accent-2-ink">الحقول المعدّلة ({changed.length})</p>
         <div className="space-y-2">
           {changed.map(k => (
             <div key={k} className="text-xs">
-              <span className="font-mono text-amber-600 dark:text-amber-400 font-semibold">{k}</span>
+              <span className="font-mono text-accent-2-ink font-semibold">{k}</span>
               <div className="flex gap-2 mt-0.5 pr-2">
-                <div className="flex-1 bg-red-100 dark:bg-red-900/30 rounded px-2 py-1 text-red-700 dark:text-red-400 line-through">
+                <div className="flex-1 bg-danger/15 rounded px-2 py-1 text-danger line-through">
                   {String(log.old_data![k] ?? 'null')}
                 </div>
-                <span className="text-gray-400 flex-shrink-0 self-center">←</span>
-                <div className="flex-1 bg-green-100 dark:bg-green-900/30 rounded px-2 py-1 text-green-700 dark:text-green-400 font-semibold">
+                <span className="text-muted flex-shrink-0 self-center">←</span>
+                <div className="flex-1 bg-success/15 rounded px-2 py-1 text-success font-semibold">
                   {String(log.new_data![k] ?? 'null')}
                 </div>
               </div>
@@ -155,20 +155,20 @@ function DetailModal({ log, onClose }: { log: LogRow; onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/50 backdrop-blur-sm">
+      <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-              <Eye size={16} className="text-blue-600 dark:text-blue-400" />
+            <div className="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center">
+              <Eye size={16} className="text-accent" />
             </div>
             <div>
-              <p className="font-bold text-gray-900 dark:text-white text-sm">تفاصيل العملية</p>
-              <p className="text-xs text-gray-400">{formatDateTime(log.created_at)}</p>
+              <p className="font-bold text-fg text-sm">تفاصيل العملية</p>
+              <p className="text-xs text-muted">{formatDateTime(log.created_at)}</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
+          <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:bg-surface-2">
             <X size={16} />
           </button>
         </div>
@@ -177,27 +177,27 @@ function DetailModal({ log, onClose }: { log: LogRow; onClose: () => void }) {
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {/* Meta */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-              <p className="text-xs text-gray-400 mb-1">المستخدم</p>
+            <div className="bg-surface-2 rounded-lg p-3">
+              <p className="text-xs text-muted mb-1">المستخدم</p>
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
-                  <User size={11} className="text-blue-600" />
+                <div className="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0">
+                  <User size={11} className="text-accent" />
                 </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">{log.user_name}</p>
+                <p className="text-sm font-semibold text-fg">{log.user_name}</p>
               </div>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-              <p className="text-xs text-gray-400 mb-1">الإجراء</p>
+            <div className="bg-surface-2 rounded-lg p-3">
+              <p className="text-xs text-muted mb-1">الإجراء</p>
               <Badge variant={action.variant}>{action.label}</Badge>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-              <p className="text-xs text-gray-400 mb-1">نوع السجل</p>
-              <p className="text-sm font-semibold text-gray-900 dark:text-white">{entity}</p>
+            <div className="bg-surface-2 rounded-lg p-3">
+              <p className="text-xs text-muted mb-1">نوع السجل</p>
+              <p className="text-sm font-semibold text-fg">{entity}</p>
             </div>
             {log.description && (
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-                <p className="text-xs text-gray-400 mb-1">الوصف</p>
-                <p className="text-sm text-gray-700 dark:text-gray-300">{log.description}</p>
+              <div className="bg-surface-2 rounded-lg p-3">
+                <p className="text-xs text-muted mb-1">الوصف</p>
+                <p className="text-sm text-fg">{log.description}</p>
               </div>
             )}
           </div>
@@ -207,12 +207,12 @@ function DetailModal({ log, onClose }: { log: LogRow; onClose: () => void }) {
 
           {/* Old / New data */}
           <div className="space-y-3">
-            {renderJson(log.old_data, 'البيانات قبل التعديل', 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/10 text-red-800 dark:text-red-300')}
-            {renderJson(log.new_data, 'البيانات بعد التعديل', 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/10 text-green-800 dark:text-green-300')}
+            {renderJson(log.old_data, 'البيانات قبل التعديل', 'border-danger/30 bg-danger/10 text-danger')}
+            {renderJson(log.new_data, 'البيانات بعد التعديل', 'border-success/30 bg-success/10 text-success')}
           </div>
 
           {!log.old_data && !log.new_data && !log.description && (
-            <div className="text-center py-8 text-gray-400">
+            <div className="text-center py-8 text-muted">
               <FileText size={32} className="mx-auto mb-2 opacity-30" />
               <p className="text-sm">لا توجد تفاصيل إضافية لهذه العملية</p>
             </div>
@@ -269,39 +269,39 @@ export function AuditLogsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">سجل العمليات</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">تتبع كل حركة في النظام</p>
+          <h1 className="text-xl font-bold text-fg">سجل العمليات</h1>
+          <p className="text-sm text-muted mt-0.5">تتبع كل حركة في النظام</p>
         </div>
         <div className="flex items-center gap-2">
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 space-y-3">
+      <div className="bg-surface border border-line rounded-xl p-4 space-y-3">
         <div className="relative">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }}
             placeholder="بحث بالإجراء، المستخدم، الوصف..."
-            className="w-full h-9 pr-9 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
+            className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all"
           />
         </div>
 
         <div className="flex flex-wrap gap-2 items-center">
-          <Filter size={13} className="text-gray-400" />
+          <Filter size={13} className="text-muted" />
 
           {/* Filter by user */}
           <div className="relative">
             <select
               value={filterUser}
               onChange={e => { setFilterUser(e.target.value); setPage(1) }}
-              className="h-8 pr-3 pl-7 border border-gray-200 dark:border-gray-700 rounded-lg text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
+              className="h-8 pr-3 pl-7 border border-line rounded-lg text-xs bg-surface text-fg focus:outline-none focus:border-accent appearance-none cursor-pointer"
             >
               <option value="">كل المستخدمين</option>
               {users.map(u => <option key={u} value={u}>{u}</option>)}
             </select>
-            <ChevronDown size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <ChevronDown size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           </div>
 
           {/* Filter by action */}
@@ -309,21 +309,21 @@ export function AuditLogsPage() {
             <select
               value={filterAction}
               onChange={e => { setFilterAction(e.target.value); setPage(1) }}
-              className="h-8 pr-3 pl-7 border border-gray-200 dark:border-gray-700 rounded-lg text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
+              className="h-8 pr-3 pl-7 border border-line rounded-lg text-xs bg-surface text-fg focus:outline-none focus:border-accent appearance-none cursor-pointer"
             >
               <option value="">كل الإجراءات</option>
               {actions.map(a => <option key={a} value={a}>{ACTION_MAP[a]?.label ?? a}</option>)}
             </select>
-            <ChevronDown size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <ChevronDown size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           </div>
 
           {(filterUser || filterAction || search) && (
-            <button onClick={resetFilters} className="h-8 px-3 text-xs rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-1">
+            <button onClick={resetFilters} className="h-8 px-3 text-xs rounded-lg text-muted hover:text-fg hover:bg-surface-2 transition-colors flex items-center gap-1">
               <X size={11} /> مسح الفلاتر
             </button>
           )}
 
-          <span className="text-xs text-gray-400 mr-auto">
+          <span className="text-xs text-muted mr-auto">
             {filtered.length} سجل
             {(filterUser || filterAction) && ` — مفلتر`}
           </span>
@@ -331,13 +331,13 @@ export function AuditLogsPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-line bg-surface-2">
                 {['التوقيت', 'المستخدم', 'الإجراء', 'النوع', 'الوصف', ''].map((h, i) => (
-                  <th key={i} className="px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 text-right whitespace-nowrap">
+                  <th key={i} className="px-4 py-3 text-xs font-semibold text-muted text-right whitespace-nowrap">
                     {h}
                   </th>
                 ))}
@@ -346,10 +346,10 @@ export function AuditLogsPage() {
             <tbody>
               {isLoading ? (
                 Array.from({ length: 8 }).map((_, i) => (
-                  <tr key={i} className="border-b border-gray-100 dark:border-gray-800">
+                  <tr key={i} className="border-b border-line">
                     {Array.from({ length: 6 }).map((_, j) => (
                       <td key={j} className="px-4 py-3">
-                        <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+                        <div className="h-4 bg-surface-2 rounded animate-pulse" />
                       </td>
                     ))}
                   </tr>
@@ -357,10 +357,10 @@ export function AuditLogsPage() {
               ) : paginated.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-16 text-center">
-                    <Shield size={32} className="mx-auto mb-2 opacity-20 text-gray-400" />
-                    <p className="text-gray-400 dark:text-gray-600 text-sm">لا توجد سجلات</p>
+                    <Shield size={32} className="mx-auto mb-2 opacity-20 text-muted" />
+                    <p className="text-muted text-sm">لا توجد سجلات</p>
                     {(filterUser || filterAction || search) && (
-                      <button onClick={resetFilters} className="mt-2 text-xs text-blue-500 hover:underline">مسح الفلاتر</button>
+                      <button onClick={resetFilters} className="mt-2 text-xs text-accent hover:underline">مسح الفلاتر</button>
                     )}
                   </td>
                 </tr>
@@ -371,22 +371,22 @@ export function AuditLogsPage() {
                 return (
                   <tr
                     key={log.id}
-                    className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors"
+                    className="border-b border-line hover:bg-surface-2 transition-colors"
                   >
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center gap-1.5 text-xs text-muted">
                         <Clock size={11} />
                         {formatDateTime(log.created_at)}
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
-                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                        <div className="w-7 h-7 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0">
+                          <span className="text-xs font-bold text-accent">
                             {log.user_name.charAt(0)}
                           </span>
                         </div>
-                        <span className="text-sm font-medium text-gray-900 dark:text-white whitespace-nowrap">{log.user_name}</span>
+                        <span className="text-sm font-medium text-fg whitespace-nowrap">{log.user_name}</span>
                       </div>
                     </td>
                     <td className="px-4 py-3">
@@ -394,12 +394,12 @@ export function AuditLogsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5">
-                        <FileText size={11} className="text-gray-400" />
-                        <span className="text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">{entity}</span>
+                        <FileText size={11} className="text-muted" />
+                        <span className="text-xs text-muted whitespace-nowrap">{entity}</span>
                       </div>
                     </td>
                     <td className="px-4 py-3 max-w-[200px]">
-                      <p className="text-sm text-gray-700 dark:text-gray-300 truncate">
+                      <p className="text-sm text-fg truncate">
                         {log.description ?? '—'}
                       </p>
                     </td>
@@ -407,7 +407,7 @@ export function AuditLogsPage() {
                       {hasDetails && (
                         <button
                           onClick={() => setSelectedLog(log)}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                          className="w-7 h-7 rounded-lg flex items-center justify-center text-muted hover:text-accent hover:bg-accent/10 transition-colors"
                           title="عرض التفاصيل"
                         >
                           <Eye size={14} />
@@ -422,19 +422,19 @@ export function AuditLogsPage() {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 dark:border-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            عرض <span className="font-semibold text-gray-900 dark:text-white">{((page-1)*PAGE_SIZE)+1}–{Math.min(page*PAGE_SIZE, filtered.length)}</span> من <span className="font-semibold text-gray-900 dark:text-white">{filtered.length}</span>
+        <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+          <p className="text-xs text-muted">
+            عرض <span className="font-semibold text-fg">{((page-1)*PAGE_SIZE)+1}–{Math.min(page*PAGE_SIZE, filtered.length)}</span> من <span className="font-semibold text-fg">{filtered.length}</span>
           </p>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronRight size={14} />
               </button>
-              <span className="text-xs text-gray-600 dark:text-gray-400 px-1">{page} / {totalPages}</span>
+              <span className="text-xs text-muted px-1">{page} / {totalPages}</span>
               <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronLeft size={14} />
               </button>
             </div>

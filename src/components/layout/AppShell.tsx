@@ -74,7 +74,7 @@ function TabBar({
   if (tabs.length === 0) return null
 
   return (
-    <div className="relative flex-shrink-0 border-b border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900/80">
+    <div className="relative flex-shrink-0 border-b border-line bg-surface-2">
       <div
         ref={scrollRef}
         className="flex overflow-x-auto scrollbar-none"
@@ -90,16 +90,16 @@ function TabBar({
               onClick={() => onSelect(tab.path)}
               className={cn(
                 'group relative flex items-center gap-2 px-4 py-2.5 text-xs font-medium whitespace-nowrap',
-                'border-l border-gray-200 dark:border-gray-800 first:border-l-0',
+                'border-l border-line first:border-l-0',
                 'transition-all duration-150 flex-shrink-0 min-w-0 max-w-[160px]',
                 isActive
-                  ? 'bg-white dark:bg-gray-950 text-blue-600 dark:text-blue-400'
-                  : 'text-gray-500 dark:text-gray-400 hover:bg-gray-200/60 dark:hover:bg-gray-800/60 hover:text-gray-800 dark:hover:text-gray-200',
+                  ? 'bg-bg text-accent'
+                  : 'text-muted hover:bg-surface-2/60 hover:text-fg',
               )}
             >
               {/* Active indicator line */}
               {isActive && (
-                <span className="absolute inset-x-0 top-0 h-0.5 bg-blue-600 dark:bg-blue-400 rounded-b" />
+                <span className="absolute inset-x-0 top-0 h-0.5 bg-accent rounded-b" />
               )}
 
               <Icon size={13} className="flex-shrink-0" />
@@ -113,7 +113,7 @@ function TabBar({
                   'flex-shrink-0 w-4 h-4 rounded flex items-center justify-center ml-1',
                   'opacity-0 group-hover:opacity-100 transition-opacity',
                   isActive && 'opacity-60',
-                  'hover:bg-gray-300 dark:hover:bg-gray-700 hover:opacity-100 hover:text-red-500',
+                  'hover:bg-muted hover:opacity-100 hover:text-danger',
                 )}
               >
                 <X size={10} />
@@ -196,12 +196,12 @@ export function AppShell() {
   const activeNavItem = currentNavItem(location.pathname)
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden" dir="rtl">
+    <div className="flex h-screen bg-bg overflow-hidden" dir="rtl">
 
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+          className="fixed inset-0 bg-scrim/50 z-20 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -209,21 +209,21 @@ export function AppShell() {
       {/* ── Sidebar ─────────────────────────────────────────────────────── */}
       <aside className={cn(
         'fixed top-0 right-0 h-full z-30 flex flex-col',
-        'bg-white dark:bg-gray-900',
-        'border-l border-gray-200 dark:border-gray-800',
+        'bg-surface',
+        'border-l border-line',
         'transition-transform duration-300 ease-in-out w-60',
         sidebarOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0',
       )}>
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 h-14 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-sm">
-            <Store size={16} className="text-white" />
+        <div className="flex items-center gap-3 px-4 h-14 border-b border-line flex-shrink-0">
+          <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center shadow-sm">
+            <Store size={16} className="text-on-accent" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-gray-900 dark:text-white truncate">الشافعي ستور</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 truncate">نظام إدارة المحل</p>
+            <p className="text-sm font-bold text-fg truncate">الشافعي ستور</p>
+            <p className="text-xs text-muted truncate">نظام إدارة المحل</p>
           </div>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-gray-400 hover:text-gray-600">
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-muted hover:text-muted">
             <X size={18} />
           </button>
         </div>
@@ -239,19 +239,19 @@ export function AppShell() {
               className={({ isActive }) => cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 mb-0.5',
                 isActive
-                  ? 'bg-blue-600 text-white font-medium shadow-sm'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white',
+                  ? 'bg-accent text-on-accent font-medium shadow-sm'
+                  : 'text-muted hover:bg-surface-2 hover:text-fg',
               )}
             >
               <Icon size={17} className="flex-shrink-0" />
               <span className="flex-1 truncate">{label}</span>
               {to === '/orders' && newOrders > 0 && (
-                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-danger text-on-accent text-[10px] font-bold flex items-center justify-center">
                   {newOrders > 99 ? '99+' : newOrders}
                 </span>
               )}
               {to === '/products' && alertCount > 0 && (
-                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-danger text-on-accent text-[10px] font-bold flex items-center justify-center">
                   {alertCount > 99 ? '99+' : alertCount}
                 </span>
               )}
@@ -260,18 +260,18 @@ export function AppShell() {
         </nav>
 
         {/* User */}
-        <div className="border-t border-gray-100 dark:border-gray-800 p-3 flex-shrink-0">
-          <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-gray-50 dark:bg-gray-800 mb-2">
-            <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300 text-xs font-bold flex-shrink-0">
+        <div className="border-t border-line p-3 flex-shrink-0">
+          <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-2 mb-2">
+            <div className="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center text-accent text-xs font-bold flex-shrink-0">
               {profile?.full_name?.charAt(0) ?? '?'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{profile?.full_name ?? '---'}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{profile?.role}</p>
+              <p className="text-sm font-medium text-fg truncate">{profile?.full_name ?? '---'}</p>
+              <p className="text-xs text-muted capitalize">{profile?.role}</p>
             </div>
             <button
               onClick={toggle}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-muted hover:bg-surface-2 transition-colors"
               title={isDark ? 'وضع النهار' : 'الوضع الليلي'}
             >
               {isDark ? <Sun size={14} /> : <Moon size={14} />}
@@ -279,7 +279,7 @@ export function AppShell() {
           </div>
           <button
             onClick={() => signOut()}
-            className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+            className="flex items-center gap-2 w-full px-3 py-2 text-sm text-muted hover:text-danger hover:bg-danger/10 rounded-lg transition-colors"
           >
             <LogOut size={15} />
             تسجيل الخروج
@@ -291,10 +291,10 @@ export function AppShell() {
       <div className="flex-1 flex flex-col min-w-0 lg:mr-60 overflow-hidden">
 
         {/* Top header */}
-        <header className="h-14 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center px-4 gap-3 flex-shrink-0">
+        <header className="h-14 bg-surface border-b border-line flex items-center px-4 gap-3 flex-shrink-0">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden text-gray-500 p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+            className="lg:hidden text-muted p-1 rounded-lg hover:bg-surface-2"
           >
             <Menu size={20} />
           </button>
@@ -305,8 +305,8 @@ export function AppShell() {
             className={({ isActive }) => cn(
               'hidden sm:flex items-center justify-center w-8 h-8 rounded-lg transition-colors',
               isActive
-                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                : 'text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300',
+                ? 'bg-accent/10 text-accent'
+                : 'text-muted hover:bg-surface-2 hover:text-fg',
             )}
             title="الرئيسية"
           >
@@ -314,7 +314,7 @@ export function AppShell() {
           </NavLink>
 
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-semibold text-gray-900 dark:text-white truncate">
+            <h1 className="text-sm font-semibold text-fg truncate">
               {activeNavItem?.label ?? 'الشافعي ستور'}
             </h1>
           </div>
@@ -326,15 +326,15 @@ export function AppShell() {
           <button
             onClick={() => void handleRefresh()}
             title="تحديث البيانات"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-muted hover:bg-surface-2 transition-colors"
           >
-            <RefreshCw size={16} className={refreshing ? 'animate-spin text-blue-500' : ''} />
+            <RefreshCw size={16} className={refreshing ? 'animate-spin text-accent' : ''} />
           </button>
 
           {/* Theme toggle desktop */}
           <button
             onClick={toggle}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-muted hover:bg-surface-2 transition-colors"
             title={isDark ? 'وضع النهار' : 'الوضع الليلي'}
           >
             {isDark ? <Sun size={16} /> : <Moon size={16} />}
@@ -343,7 +343,7 @@ export function AppShell() {
 
         {/* ── Tab Bar ───────────────────────────────────────────────────── */}
         {tabs.length > 0 && (
-          <div className="flex items-stretch border-b border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900/80 flex-shrink-0">
+          <div className="flex items-stretch border-b border-line bg-surface-2 flex-shrink-0">
             <div className="flex-1 overflow-hidden">
               <TabBar
                 tabs={tabs}
@@ -357,7 +357,7 @@ export function AppShell() {
               <button
                 onClick={handleCloseAll}
                 title="إغلاق كل التبويبات"
-                className="flex-shrink-0 px-3 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors border-r border-gray-200 dark:border-gray-800 text-xs"
+                className="flex-shrink-0 px-3 text-muted hover:text-danger hover:bg-danger/10 transition-colors border-r border-line text-xs"
               >
                 إغلاق الكل
               </button>
@@ -366,7 +366,7 @@ export function AppShell() {
         )}
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-gray-50 dark:bg-gray-950">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 bg-bg">
           <Outlet />
         </main>
       </div>

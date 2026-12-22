@@ -31,35 +31,35 @@ export function CustomersTabContent(props: Record<string, any>) {
             <KpiCard label="إجمالي المبيعات"     value={`${fmt(customers.reduce((s: number, r: any) => s + Number(r.total_spent),0))} ج`}     icon={DollarSign} color="green" />
             <KpiCard label="متوسط إنفاق العميل"  value={`${fmt(customers.length?customers.reduce((s: number, r: any) => s + Number(r.total_spent),0)/customers.length:0)} ج`} icon={TrendingUp} color="amber" />
           </div>
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">أفضل العملاء</h3>
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-line">
+              <h3 className="text-sm font-bold text-fg">أفضل العملاء</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['#','العميل','أجهزة','إجمالي الإنفاق','متوسط الجهاز','النسبة'].map(h=>(
-                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                  {custLoad ? <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                <tbody className="divide-y divide-line">
+                  {custLoad ? <tr><td colSpan={6} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                   : customers.map((r: any, i: number) =>{
                     const total = customers.reduce((s: number, x: any) =>s+x.total_spent,0)
                     return (
-                      <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
+                      <tr key={i} className="hover:bg-surface-2">
                         <td className="px-3 py-2.5">
-                          {i===0?<span className="text-amber-500 font-bold">🥇</span>
-                          :i===1?<span className="text-gray-400 font-bold">🥈</span>
-                          :i===2?<span className="text-amber-700 font-bold">🥉</span>
-                          :<span className="text-xs text-gray-400">{i+1}</span>}
+                          {i===0?<span className="text-accent-2-ink font-bold">🥇</span>
+                          :i===1?<span className="text-muted font-bold">🥈</span>
+                          :i===2?<span className="text-accent-2-ink font-bold">🥉</span>
+                          :<span className="text-xs text-muted">{i+1}</span>}
                         </td>
-                        <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.customer_name}</td>
-                        <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.device_count}</td>
-                        <td className="px-3 py-2.5 font-bold text-green-600 dark:text-green-400">{fmt(r.total_spent)} ج</td>
-                        <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{fmt(r.device_count>0?r.total_spent/r.device_count:0)} ج</td>
+                        <td className="px-3 py-2.5 font-semibold text-fg">{r.customer_name}</td>
+                        <td className="px-3 py-2.5 text-center font-bold text-accent">{r.device_count}</td>
+                        <td className="px-3 py-2.5 font-bold text-success">{fmt(r.total_spent)} ج</td>
+                        <td className="px-3 py-2.5 text-fg">{fmt(r.device_count>0?r.total_spent/r.device_count:0)} ج</td>
                         <td className="px-3 py-2.5 text-center">
                           <Badge variant="success">{total>0?((r.total_spent/total)*100).toFixed(1):0}%</Badge>
                         </td>

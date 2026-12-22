@@ -136,17 +136,17 @@ function AddDeviceInlineForm({
     finally { setSaving(false) }
   }
 
-  const inp = 'h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const inp = 'h-9 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
 
   return (
-    <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-3">
-      <p className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-widest">إضافة جهاز جديد</p>
+    <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 space-y-3">
+      <p className="text-xs font-bold text-accent uppercase tracking-widest">إضافة جهاز جديد</p>
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الماركة *</label>
+          <label className="text-xs font-semibold text-muted">الماركة *</label>
           <button type="button" onClick={() => { setShowNewBrand(v => !v); setShowNewModel(false) }}
-            className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5">
+            className="text-xs text-accent hover:underline flex items-center gap-0.5">
             <Plus size={11} /> ماركة جديدة
           </button>
         </div>
@@ -155,11 +155,11 @@ function AddDeviceInlineForm({
             <input value={newBrandName} onChange={e => setNewBrandName(e.target.value)} placeholder="اسم الماركة..." className={inp}
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleAddBrand() } }} />
             <button type="button" onClick={() => void handleAddBrand()} disabled={createBrand.isPending}
-              className="h-9 px-3 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 whitespace-nowrap flex-shrink-0">
+              className="h-9 px-3 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent disabled:opacity-50 whitespace-nowrap flex-shrink-0">
               {createBrand.isPending ? '...' : 'إضافة'}
             </button>
             <button type="button" onClick={() => setShowNewBrand(false)}
-              className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 flex-shrink-0">
+              className="h-9 w-9 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted flex-shrink-0">
               <X size={13} />
             </button>
           </div>
@@ -173,10 +173,10 @@ function AddDeviceInlineForm({
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الموديل *</label>
+          <label className="text-xs font-semibold text-muted">الموديل *</label>
           {form.brand_id && (
             <button type="button" onClick={() => { setShowNewModel(v => !v); setShowNewBrand(false) }}
-              className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5">
+              className="text-xs text-accent hover:underline flex items-center gap-0.5">
               <Plus size={11} /> موديل جديد
             </button>
           )}
@@ -186,11 +186,11 @@ function AddDeviceInlineForm({
             <input value={newModelName} onChange={e => setNewModelName(e.target.value)} placeholder="اسم الموديل..." className={inp}
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleAddModel() } }} />
             <button type="button" onClick={() => void handleAddModel()} disabled={createModel.isPending}
-              className="h-9 px-3 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 whitespace-nowrap flex-shrink-0">
+              className="h-9 px-3 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent disabled:opacity-50 whitespace-nowrap flex-shrink-0">
               {createModel.isPending ? '...' : 'إضافة'}
             </button>
             <button type="button" onClick={() => setShowNewModel(false)}
-              className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 flex-shrink-0">
+              className="h-9 w-9 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted flex-shrink-0">
               <X size={13} />
             </button>
           </div>
@@ -204,17 +204,17 @@ function AddDeviceInlineForm({
 
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">IMEI 1 *</label>
+          <label className="text-xs font-semibold text-muted">IMEI 1 *</label>
           <input value={form.imei1} onChange={e => set('imei1', e.target.value)} placeholder="355XXXXXXXXXXXX" className={inp} maxLength={20} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">IMEI 2</label>
+          <label className="text-xs font-semibold text-muted">IMEI 2</label>
           <input value={form.imei2} onChange={e => set('imei2', e.target.value)} placeholder="اختياري" className={inp} maxLength={20} />
         </div>
       </div>
 
       {previousSale && (
-        <p className="text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2 flex items-start gap-1.5">
+        <p className="text-xs text-accent-2-ink bg-accent-2/10 border border-accent-2/30 rounded-lg px-3 py-2 flex items-start gap-1.5">
           <Info size={13} className="flex-shrink-0 mt-0.5" />
           <span>
             الجهاز ده كان مباع من عندنا قبل كده
@@ -232,14 +232,14 @@ function AddDeviceInlineForm({
 
       <div className="grid grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">التخزين</label>
+          <label className="text-xs font-semibold text-muted">التخزين</label>
           <select value={form.storage} onChange={e => set('storage', e.target.value)} className={inp + ' cursor-pointer'}>
             <option value="">—</option>
             {STORAGES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">اللون</label>
+          <label className="text-xs font-semibold text-muted">اللون</label>
           <ColorInput
             value={form.color}
             onChange={v => set('color', v)}
@@ -250,7 +250,7 @@ function AddDeviceInlineForm({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الحالة</label>
+          <label className="text-xs font-semibold text-muted">الحالة</label>
           <select value={form.condition} onChange={e => set('condition', e.target.value)} className={inp + ' cursor-pointer'}>
             {CONDITIONS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
@@ -259,29 +259,29 @@ function AddDeviceInlineForm({
 
       <div className="grid grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر الشراء * (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر الشراء * (ج)</label>
           <input type="number" min="0" step="0.01" value={form.cost_price} onChange={e => set('cost_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر البيع (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر البيع (ج)</label>
           <input type="number" min="0" step="0.01" value={form.selling_price} onChange={e => set('selling_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الضمان (شهر)</label>
+          <label className="text-xs font-semibold text-muted">الضمان (شهر)</label>
           <input type="number" min="0" value={form.warranty_months} onChange={e => set('warranty_months', e.target.value)} className={inp} />
         </div>
       </div>
 
-      {error && <p className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1"><AlertCircle size={12} /> {error}</p>}
+      {error && <p className="text-xs text-danger flex items-center gap-1"><AlertCircle size={12} /> {error}</p>}
 
       <div className="flex gap-2 justify-end pt-1">
         <button type="button" onClick={onCancel}
-          className="h-8 px-3 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 transition-colors">
+          className="h-8 px-3 text-xs font-medium rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 transition-colors">
           إلغاء
         </button>
         <button type="button" onClick={() => void handleAdd()} disabled={saving}
-          className="h-8 px-4 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-1.5">
-          {saving && <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+          className="h-8 px-4 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-1.5">
+          {saving && <span className="w-3 h-3 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
           <Plus size={12} /> إضافة الجهاز
         </button>
       </div>
@@ -555,37 +555,37 @@ export function EditPurchaseModal({
     }
   }
 
-  const inputCls = 'h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
-  const labelCls = 'text-sm font-semibold text-gray-700 dark:text-gray-300'
+  const inputCls = 'h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
+  const labelCls = 'text-sm font-semibold text-fg'
 
   if (isLoading) return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl p-8">
-        <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center">
+      <div className="bg-surface rounded-2xl p-8">
+        <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto" />
       </div>
     </div>
   )
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4 overflow-y-auto"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl shadow-2xl my-4">
+      <div className="bg-surface rounded-2xl w-full max-w-2xl shadow-2xl my-4">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
           <div>
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">
+            <h2 className="text-base font-bold text-fg">
               تعديل فاتورة — {detail?.invoice.invoice_number}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">تعديل كامل للبيانات والبنود</p>
+            <p className="text-xs text-muted mt-0.5">تعديل كامل للبيانات والبنود</p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-1.5 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-1.5">
-              <Zap size={11} className="text-amber-600 dark:text-amber-400" />
-              <span className="text-xs text-amber-700 dark:text-amber-400 font-medium">وضع التعديل</span>
+            <div className="hidden sm:flex items-center gap-1.5 bg-accent-2/10 border border-accent-2/30 rounded-lg px-3 py-1.5">
+              <Zap size={11} className="text-accent-2-ink" />
+              <span className="text-xs text-accent-2-ink font-medium">وضع التعديل</span>
             </div>
             <button onClick={onClose}
-              className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+              className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
               <X size={16} />
             </button>
           </div>
@@ -597,25 +597,25 @@ export function EditPurchaseModal({
           {scanFeedback && (
             <div className={cn('rounded-lg px-4 py-2.5 flex items-center gap-2 text-sm font-medium',
               scanFeedback.ok
-                ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400'
-                : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400')}>
+                ? 'bg-success/10 border border-success/30 text-success'
+                : 'bg-danger/10 border border-danger/30 text-danger')}>
               {scanFeedback.msg}
             </div>
           )}
 
           {/* Header fields */}
           <div>
-            <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بيانات الفاتورة</p>
+            <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بيانات الفاتورة</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className={labelCls}>{suppliers.find(s => s.id === supplierId)?.is_individual ? 'الشخص (البائع)' : 'المورد'} <span className="text-red-500">*</span></label>
+                <label className={labelCls}>{suppliers.find(s => s.id === supplierId)?.is_individual ? 'الشخص (البائع)' : 'المورد'} <span className="text-danger">*</span></label>
                 <select value={supplierId} onChange={e => setSupplierId(e.target.value)} className={inputCls + ' cursor-pointer'}>
                   <option value="">اختر المورد</option>
                   {suppliers.filter(s => s.id === supplierId || (s.is_active && !s.is_individual)).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className={labelCls}>تاريخ الفاتورة <span className="text-red-500">*</span></label>
+                <label className={labelCls}>تاريخ الفاتورة <span className="text-danger">*</span></label>
                 <DateInput value={invoiceDate} onChange={setInvoiceDate} className={inputCls} />
               </div>
               {detail && detail.invoice.status === 'confirmed' ? (
@@ -624,8 +624,8 @@ export function EditPurchaseModal({
               ) : (
                 <div className="flex flex-col gap-1.5">
                   <label className={labelCls}>إجمالي المدفوع</label>
-                  <div className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 flex items-center">
-                    <span className="font-semibold text-gray-700 dark:text-gray-300">{fmt(actualPaid)} ج</span>
+                  <div className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-muted flex items-center">
+                    <span className="font-semibold text-fg">{fmt(actualPaid)} ج</span>
                   </div>
                 </div>
               )}
@@ -642,17 +642,17 @@ export function EditPurchaseModal({
 
           {/* Items tabs */}
           <div>
-            <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">بنود الفاتورة</p>
-            <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1 mb-4">
+            <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3">بنود الفاتورة</p>
+            <div className="flex gap-1 bg-surface-2 rounded-lg p-1 mb-4">
               {([['devices', 'أجهزة', Smartphone], ['products', 'منتجات', Tag]] as const).map(([v, l, Icon]) => (
                 <button key={v} type="button" onClick={() => setTab(v)}
                   className={cn('flex-1 flex items-center justify-center gap-2 h-8 text-sm font-medium rounded-md transition-all',
                     tab === v
-                      ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300')}>
+                      ? 'bg-surface text-fg shadow-sm'
+                      : 'text-muted hover:text-fg')}>
                   <Icon size={14} /> {l}
-                  {v === 'devices'  && deviceLines.length  > 0 && <span className="bg-blue-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">{deviceLines.length}</span>}
-                  {v === 'products' && productLines.length > 0 && <span className="bg-blue-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">{productLines.length}</span>}
+                  {v === 'devices'  && deviceLines.length  > 0 && <span className="bg-accent text-on-accent text-xs rounded-full w-4 h-4 flex items-center justify-center">{deviceLines.length}</span>}
+                  {v === 'products' && productLines.length > 0 && <span className="bg-accent text-on-accent text-xs rounded-full w-4 h-4 flex items-center justify-center">{productLines.length}</span>}
                 </button>
               ))}
             </div>
@@ -664,34 +664,34 @@ export function EditPurchaseModal({
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {deviceLines.map(line => (
                       <div key={line.device_id}
-                        className="flex items-center gap-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-2">
-                        <div className="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
-                          <Smartphone size={14} className="text-blue-600 dark:text-blue-400" />
+                        className="flex items-center gap-3 bg-accent/10 border border-accent/30 rounded-lg px-3 py-2">
+                        <div className="w-7 h-7 rounded-lg bg-accent/15 flex items-center justify-center flex-shrink-0">
+                          <Smartphone size={14} className="text-accent" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{line.label}</p>
+                          <p className="text-sm font-semibold text-fg truncate">{line.label}</p>
                           {line.isSold
-                            ? <p className="text-xs text-red-500 dark:text-red-400 font-semibold">✓ مباع</p>
-                            : line.isExisting && <p className="text-xs text-blue-500 dark:text-blue-400">موجود</p>}
+                            ? <p className="text-xs text-danger font-semibold">✓ مباع</p>
+                            : line.isExisting && <p className="text-xs text-accent">موجود</p>}
                         </div>
                         <div className="flex flex-col items-center gap-0.5">
-                          <span className="text-[10px] text-gray-400">شراء</span>
+                          <span className="text-[10px] text-muted">شراء</span>
                           <input type="number" min="0" step="0.01" value={line.cost_price}
                             onChange={e => updateDeviceCost(line.device_id, Number(e.target.value))}
-                            className="w-24 h-8 border border-blue-300 dark:border-blue-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 text-center" />
+                            className="w-24 h-8 border border-accent/30 rounded-lg px-2 text-sm bg-surface text-fg focus:outline-none focus:border-accent text-center" />
                         </div>
                         <div className="flex flex-col items-center gap-0.5">
-                          <span className="text-[10px] text-gray-400">بيع</span>
+                          <span className="text-[10px] text-muted">بيع</span>
                           <input type="number" min="0" step="0.01" value={line.selling_price ?? 0}
                             onChange={e => updateDeviceSelling(line.device_id, Number(e.target.value))}
-                            className="w-24 h-8 border border-green-300 dark:border-green-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-green-500 text-center" />
+                            className="w-24 h-8 border border-success/30 rounded-lg px-2 text-sm bg-surface text-fg focus:outline-none focus:border-success text-center" />
                         </div>
-                        <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">ج</span>
+                        <span className="text-xs text-muted whitespace-nowrap">ج</span>
                         <button type="button"
                           onClick={() => !line.isSold && removeDevice(line.device_id)}
                           disabled={line.isSold}
                           title={line.isSold ? 'الجهاز مباع — لا يمكن حذفه' : 'حذف'}
-                          className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20">
+                          className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed text-muted hover:text-danger hover:bg-danger/10">
                           <X size={13} />
                         </button>
                       </div>
@@ -709,7 +709,7 @@ export function EditPurchaseModal({
                   />
                 ) : (
                   <button type="button" onClick={() => setShowAddDevice(true)}
-                    className="w-full h-10 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 dark:border-blue-700 rounded-xl text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+                    className="w-full h-10 flex items-center justify-center gap-2 border-2 border-dashed border-accent/30 rounded-xl text-sm font-medium text-accent hover:bg-accent/10 transition-colors">
                     <Plus size={16} /> إضافة جهاز جديد للفاتورة
                   </button>
                 )}
@@ -721,18 +721,18 @@ export function EditPurchaseModal({
               <div className="space-y-3 min-h-[200px]">
                 <div className="flex gap-2">
                   <div className="relative flex-1">
-                    <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
                     <input value={productSearch} onChange={e => setProductSearch(e.target.value)}
                       placeholder="بحث بالاسم أو الباركود..."
-                      className="w-full h-9 pr-9 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+                      className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
                   </div>
                   <button type="button" onClick={() => setScanProduct(true)}
-                    className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors flex-shrink-0">
+                    className="h-9 w-9 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent transition-colors flex-shrink-0">
                     <ScanLine size={15} />
                   </button>
                 </div>
 
-                <div className="max-h-44 overflow-y-auto space-y-1.5 border border-gray-100 dark:border-gray-800 rounded-xl p-2">
+                <div className="max-h-44 overflow-y-auto space-y-1.5 border border-line rounded-xl p-2">
                   {products
                     .filter(p => p.is_active && !productLines.find(l => l.product_id === p.id))
                     .filter(p => !productSearch ||
@@ -742,53 +742,53 @@ export function EditPurchaseModal({
                     .map(p => (
                       <button key={p.id} type="button"
                         onClick={() => { addProduct(p.id); setProductSearch('') }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors text-right group">
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-accent/10 transition-colors text-right group">
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 truncate">{p.name}</p>
-                          <p className="text-xs text-gray-400 dark:text-gray-600">{p.category_name}</p>
+                          <p className="text-sm font-semibold text-fg group-hover:text-accent truncate">{p.name}</p>
+                          <p className="text-xs text-muted">{p.category_name}</p>
                         </div>
                         <div className="text-left flex-shrink-0 mr-2">
-                          <p className="text-sm font-bold text-blue-600 dark:text-blue-400">{fmt(p.cost_price)} ج</p>
-                          <Plus size={14} className="mx-auto text-gray-300 group-hover:text-blue-500 mt-0.5" />
+                          <p className="text-sm font-bold text-accent">{fmt(p.cost_price)} ج</p>
+                          <Plus size={14} className="mx-auto text-muted group-hover:text-accent mt-0.5" />
                         </div>
                       </button>
                     ))}
                 </div>
 
                 {productLines.length === 0 ? (
-                  <div className="py-4 text-center text-gray-400 dark:text-gray-600 text-sm">لم تتم إضافة منتجات بعد</div>
+                  <div className="py-4 text-center text-muted text-sm">لم تتم إضافة منتجات بعد</div>
                 ) : (
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {productLines.map(line => {
                       const product = products.find(p => p.id === line.product_id)
                       return (
-                        <div key={line.product_id} className="flex flex-wrap items-end gap-x-3 gap-y-2 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2">
+                        <div key={line.product_id} className="flex flex-wrap items-end gap-x-3 gap-y-2 bg-surface-2 border border-line rounded-lg px-3 py-2">
                           <div className="flex-1 min-w-[8rem] self-center">
-                            <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{product?.name}</p>
+                            <p className="text-sm font-semibold text-fg truncate">{product?.name}</p>
                           </div>
                           <label className="flex flex-col gap-0.5">
-                            <span className="text-[10px] text-gray-400 dark:text-gray-500">الكمية</span>
+                            <span className="text-[10px] text-muted">الكمية</span>
                             <input type="number" min="1" value={line.quantity}
                               onChange={e => updateProductLine(line.product_id, 'quantity', Number(e.target.value))}
-                              className="w-16 h-8 border border-gray-200 dark:border-gray-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-center focus:outline-none focus:border-blue-500" />
+                              className="w-16 h-8 border border-line rounded-lg px-2 text-sm bg-surface text-fg text-center focus:outline-none focus:border-accent" />
                           </label>
                           <label className="flex flex-col gap-0.5">
-                            <span className="text-[10px] text-gray-400 dark:text-gray-500">سعر الشراء</span>
+                            <span className="text-[10px] text-muted">سعر الشراء</span>
                             <input type="number" min="0" step="0.01" value={line.unit_price}
                               onChange={e => updateProductLine(line.product_id, 'unit_price', Number(e.target.value))}
-                              className="w-24 h-8 border border-gray-200 dark:border-gray-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-center focus:outline-none focus:border-blue-500" />
+                              className="w-24 h-8 border border-line rounded-lg px-2 text-sm bg-surface text-fg text-center focus:outline-none focus:border-accent" />
                           </label>
                           <label className="flex flex-col gap-0.5">
-                            <span className="text-[10px] text-green-600 dark:text-green-400">سعر البيع</span>
+                            <span className="text-[10px] text-success">سعر البيع</span>
                             <input type="number" min="0" step="0.01" value={line.line_selling_price}
                               onChange={e => updateProductLine(line.product_id, 'line_selling_price', Number(e.target.value))}
-                              className="w-24 h-8 border border-green-300 dark:border-green-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-center focus:outline-none focus:border-green-500" />
+                              className="w-24 h-8 border border-success/30 rounded-lg px-2 text-sm bg-surface text-fg text-center focus:outline-none focus:border-success" />
                           </label>
-                          <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap w-20 text-left self-center">
+                          <span className="text-xs text-muted whitespace-nowrap w-20 text-left self-center">
                             = {fmt(line.quantity * line.unit_price)} ج
                           </span>
                           <button type="button" onClick={() => removeProductLine(line.product_id)}
-                            className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex-shrink-0">
+                            className="w-7 h-7 rounded-lg flex items-center justify-center text-muted hover:text-danger hover:bg-danger/10 transition-colors flex-shrink-0">
                             <X size={13} />
                           </button>
                         </div>
@@ -802,8 +802,8 @@ export function EditPurchaseModal({
 
           {/* Totals */}
           {(deviceLines.length > 0 || productLines.length > 0) && (
-            <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl p-4 space-y-2">
-              <p className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">ملخص الفاتورة</p>
+            <div className="bg-accent-2/10 border border-accent-2/30 rounded-xl p-4 space-y-2">
+              <p className="text-xs font-bold text-accent-2-ink uppercase tracking-widest">ملخص الفاتورة</p>
               {[
                 ['أجهزة',        `${deviceLines.length} جهاز — ${fmt(deviceTotal)} ج`],
                 ['منتجات',       `${fmt(productTotal)} ج`],
@@ -813,32 +813,32 @@ export function EditPurchaseModal({
                 ['المتبقي',      `${fmt(remaining)} ج`],
               ].map(([l, v]) => (
                 <div key={l} className="flex items-center justify-between">
-                  <span className="text-xs text-amber-700 dark:text-amber-400">{l}</span>
+                  <span className="text-xs text-accent-2-ink">{l}</span>
                   <span className={cn('text-sm font-bold',
                     l === 'المتبقي' && remaining > 0
-                      ? 'text-red-600 dark:text-red-400'
-                      : 'text-amber-900 dark:text-amber-100')}>{v}</span>
+                      ? 'text-danger'
+                      : 'text-accent-2-ink')}>{v}</span>
                 </div>
               ))}
             </div>
           )}
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 text-sm text-red-700 dark:text-red-400 flex items-center gap-2">
+            <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 text-sm text-danger flex items-center gap-2">
               <AlertCircle size={14} /> {error}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 justify-end px-6 py-4 border-t border-gray-100 dark:border-gray-800">
+        <div className="flex gap-3 justify-end px-6 py-4 border-t border-line">
           <button type="button" onClick={onClose}
-            className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            className="h-9 px-4 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors">
             إلغاء
           </button>
           <button type="button" onClick={() => void handleSave()} disabled={saving}
-            className="h-9 px-5 text-sm font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition-colors disabled:opacity-50 flex items-center gap-2">
-            {saving && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            className="h-9 px-5 text-sm font-semibold rounded-lg bg-accent-2 hover:bg-accent-2/90 text-on-accent-2 transition-colors disabled:opacity-50 flex items-center gap-2">
+            {saving && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             <Save size={14} /> حفظ التعديلات
           </button>
         </div>

@@ -53,12 +53,12 @@ const STATUS_CONFIG: Record<string, {
   dot:      string
   icon:     typeof AlertCircle | null
 }> = {
-  in_stock:       { label: 'متاح للبيع',   bg: 'bg-emerald-50 dark:bg-emerald-900/20', text: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-500', icon: null },
-  sold:           { label: 'مباع',         bg: 'bg-gray-100   dark:bg-gray-800',       text: 'text-gray-600   dark:text-gray-400',    dot: 'bg-gray-400',    icon: Ban     },
-  defective:      { label: 'تالف',         bg: 'bg-red-50     dark:bg-red-900/20',     text: 'text-red-600    dark:text-red-400',     dot: 'bg-red-500',     icon: AlertCircle },
-  sent_to_repair: { label: 'في الصيانة',  bg: 'bg-amber-50   dark:bg-amber-900/20',   text: 'text-amber-700  dark:text-amber-400',   dot: 'bg-amber-500',   icon: Wrench  },
-  returned:       { label: 'مُعاد',        bg: 'bg-blue-50    dark:bg-blue-900/20',    text: 'text-blue-700   dark:text-blue-400',    dot: 'bg-blue-500',    icon: RotateCcw },
-  cancelled:      { label: 'ملغي',         bg: 'bg-gray-100   dark:bg-gray-800',       text: 'text-gray-600   dark:text-gray-400',    dot: 'bg-gray-400',    icon: Ban     },
+  in_stock:       { label: 'متاح للبيع',   bg: 'bg-success/10', text: 'text-success', dot: 'bg-success', icon: null },
+  sold:           { label: 'مباع',         bg: 'bg-surface-2',       text: 'text-muted',    dot: 'bg-muted',    icon: Ban     },
+  defective:      { label: 'تالف',         bg: 'bg-danger/10',     text: 'text-danger',     dot: 'bg-danger',     icon: AlertCircle },
+  sent_to_repair: { label: 'في الصيانة',  bg: 'bg-accent-2/10',   text: 'text-accent-2-ink',   dot: 'bg-accent-2',   icon: Wrench  },
+  returned:       { label: 'مُعاد',        bg: 'bg-accent/10',    text: 'text-accent',    dot: 'bg-accent',    icon: RotateCcw },
+  cancelled:      { label: 'ملغي',         bg: 'bg-surface-2',       text: 'text-muted',    dot: 'bg-muted',    icon: Ban     },
 }
 
 const CONDITION_AR: Record<string, string> = {
@@ -159,14 +159,14 @@ async function lookupProduct(code: string): Promise<ProductInfo | null> {
 // ── Small parts ───────────────────────────────────────────────────────────────
 
 function BatteryBar({ pct }: { pct: number }) {
-  const color = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-red-500'
+  const color = pct >= 80 ? 'bg-success' : pct >= 50 ? 'bg-accent-2' : 'bg-danger'
   return (
-    <div className="flex items-center gap-2 text-[13px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
+    <div className="flex items-center gap-2 text-[13px] text-muted whitespace-nowrap">
       البطارية
-      <span className="w-14 h-1.5 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
+      <span className="w-14 h-1.5 rounded-full bg-surface-2 overflow-hidden">
         <span className={`block h-full ${color}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
       </span>
-      <span className="font-bold tabular-nums text-gray-900 dark:text-white">{pct}%</span>
+      <span className="font-bold tabular-nums text-fg">{pct}%</span>
     </div>
   )
 }
@@ -183,18 +183,18 @@ function ImeiRow({ label, value }: { label: string; value: string }) {
 
   return (
     <div className="flex items-center justify-between gap-3 py-1.5 text-[13px]">
-      <span className="text-gray-500 dark:text-gray-400 whitespace-nowrap">{label}</span>
+      <span className="text-muted whitespace-nowrap">{label}</span>
       <button
         type="button"
         onClick={copy}
         title="نسخ"
         dir="ltr"
-        className="inline-flex items-center gap-2 font-mono tabular-nums text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        className="inline-flex items-center gap-2 font-mono tabular-nums text-fg hover:text-accent transition-colors"
       >
         {value}
         {copied
-          ? <Check size={14} className="text-emerald-500" />
-          : <Copy  size={14} className="text-gray-400 dark:text-gray-500" />}
+          ? <Check size={14} className="text-success" />
+          : <Copy  size={14} className="text-muted" />}
       </button>
     </div>
   )
@@ -203,14 +203,14 @@ function ImeiRow({ label, value }: { label: string; value: string }) {
 function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 py-1 text-[13px]">
-      <span className="text-gray-500 dark:text-gray-400 whitespace-nowrap">{label}</span>
-      <span className="font-semibold text-gray-900 dark:text-white tabular-nums truncate min-w-0">{children}</span>
+      <span className="text-muted whitespace-nowrap">{label}</span>
+      <span className="font-semibold text-fg tabular-nums truncate min-w-0">{children}</span>
     </div>
   )
 }
 
 function ProfitText({ value }: { value: number }) {
-  const cls = value >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+  const cls = value >= 0 ? 'text-success' : 'text-danger'
   return <span className={`${cls} font-semibold tabular-nums`}>{value > 0 ? '+' : ''}{fmt(value)}</span>
 }
 
@@ -291,12 +291,12 @@ export function ScanFlashCard({ code, onClose }: Props) {
         }}
       >
         {/* Card */}
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 border border-gray-100 dark:border-gray-800 overflow-hidden">
+        <div className="bg-surface rounded-2xl shadow-xl shadow-scrim/10 border border-line overflow-hidden">
 
           {/* Progress strip */}
-          <div className="h-[3px] bg-gray-100 dark:bg-gray-800">
+          <div className="h-[3px] bg-surface-2">
             <div
-              className="h-full bg-blue-500 transition-none"
+              className="h-full bg-accent transition-none"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -304,8 +304,8 @@ export function ScanFlashCard({ code, onClose }: Props) {
           {/* Loading */}
           {loading && (
             <div className="flex flex-col items-center justify-center gap-3 py-10">
-              <div className="w-7 h-7 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-xs text-gray-400 dark:text-gray-500 font-mono">{code.slice(0, 15)}…</p>
+              <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+              <p className="text-xs text-muted font-mono">{code.slice(0, 15)}…</p>
             </div>
           )}
 
@@ -313,19 +313,19 @@ export function ScanFlashCard({ code, onClose }: Props) {
           {!loading && !device && !product && (
             <div className="p-5">
               <div className="flex items-start justify-between mb-4">
-                <p className="text-xs text-gray-400 dark:text-gray-500 font-mono truncate flex-1 ml-2">{code}</p>
-                <button onClick={handleClose} className="w-6 h-6 rounded-full flex items-center justify-center text-gray-300 hover:text-gray-500 dark:text-gray-600 dark:hover:text-gray-400 transition-colors flex-shrink-0">
+                <p className="text-xs text-muted font-mono truncate flex-1 ml-2">{code}</p>
+                <button onClick={handleClose} className="w-6 h-6 rounded-full flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0">
                   <X size={14} />
                 </button>
               </div>
               <div className="flex flex-col items-center justify-center gap-2 py-4">
-                <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-                  <AlertCircle size={22} className="text-red-400" />
+                <div className="w-12 h-12 rounded-2xl bg-danger/10 flex items-center justify-center">
+                  <AlertCircle size={22} className="text-danger" />
                 </div>
-                <p className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                <p className="text-sm font-bold text-fg">
                   {failed ? 'حصلت مشكلة في تحميل البيانات' : 'مش موجود في النظام'}
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 font-mono">{code}</p>
+                <p className="text-xs text-muted font-mono">{code}</p>
               </div>
             </div>
           )}
@@ -334,41 +334,41 @@ export function ScanFlashCard({ code, onClose }: Props) {
           {!loading && product && (
             <div className="p-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-accent/10 text-accent">
                   <Package size={22} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-base font-bold text-gray-900 dark:text-white leading-tight truncate">{product.name}</p>
-                  <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">{product.category_name}</p>
+                  <p className="text-base font-bold text-fg leading-tight truncate">{product.name}</p>
+                  <p className="text-[13px] text-muted mt-0.5 truncate">{product.category_name}</p>
                 </div>
                 <button
                   onClick={handleClose}
                   aria-label="إغلاق"
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-gray-300 hover:text-gray-500 dark:text-gray-600 dark:hover:text-gray-400 transition-colors flex-shrink-0 self-start"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0 self-start"
                 >
                   <X size={15} />
                 </button>
               </div>
 
-              <div className="mt-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 px-3.5 py-3">
-                <p className="text-[13px] text-gray-500 dark:text-gray-400">سعر البيع</p>
-                <p className="text-[28px] font-black text-gray-900 dark:text-white tabular-nums leading-tight">
+              <div className="mt-3 rounded-xl bg-surface-2 px-3.5 py-3">
+                <p className="text-[13px] text-muted">سعر البيع</p>
+                <p className="text-[28px] font-black text-fg tabular-nums leading-tight">
                   {fmt(product.selling_price)}
-                  <span className="text-sm font-normal text-gray-500 dark:text-gray-400 mr-1">ج</span>
+                  <span className="text-sm font-normal text-muted mr-1">ج</span>
                 </p>
                 {canSeeCost && (
-                  <div className="flex items-center gap-4 mt-2 pt-2 border-t border-gray-200 dark:border-gray-700 text-[13px]">
-                    <span className="text-gray-500 dark:text-gray-400">
-                      التكلفة <span className="font-semibold text-gray-900 dark:text-white tabular-nums">{fmt(product.cost_price)}</span>
+                  <div className="flex items-center gap-4 mt-2 pt-2 border-t border-line text-[13px]">
+                    <span className="text-muted">
+                      التكلفة <span className="font-semibold text-fg tabular-nums">{fmt(product.cost_price)}</span>
                     </span>
-                    <span className="text-gray-500 dark:text-gray-400">
+                    <span className="text-muted">
                       الربح للوحدة <ProfitText value={product.selling_price - product.cost_price} />
                     </span>
                   </div>
                 )}
               </div>
 
-              <div className="mt-2 divide-y divide-gray-100 dark:divide-gray-800">
+              <div className="mt-2 divide-y divide-line">
                 <InfoRow label="المتوفر">{product.stock_qty} {product.unit}</InfoRow>
                 {product.sku && <ImeiRow label="SKU" value={product.sku} />}
                 {product.barcode && <ImeiRow label="الباركود" value={product.barcode} />}
@@ -377,7 +377,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
               {product.stock_qty > 0 && (
                 <button
                   onClick={() => { handleClose(); navigate('/pos', { state: { autoProductId: product.id } }) }}
-                  className="mt-3 w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                  className="mt-3 w-full h-11 rounded-xl bg-accent hover:bg-accent/90 active:scale-[0.98] text-on-accent text-sm font-bold flex items-center justify-center gap-2 transition-all"
                 >
                   <ShoppingCart size={16} />
                   بيع دلوقتي
@@ -394,17 +394,17 @@ export function ScanFlashCard({ code, onClose }: Props) {
               <div className="flex items-center gap-3">
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${
                   isSold
-                    ? 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'
-                    : 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                    ? 'bg-surface-2 text-muted'
+                    : 'bg-accent/10 text-accent'
                 }`}>
                   <Smartphone size={22} />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-base font-bold text-gray-900 dark:text-white leading-tight truncate">
+                  <p className="text-base font-bold text-fg leading-tight truncate">
                     {device.brand_name} {device.model_name}
                   </p>
-                  <p className="text-[13px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+                  <p className="text-[13px] text-muted mt-0.5 truncate">
                     {[device.storage, device.color, CONDITION_AR[device.condition] ?? device.condition]
                       .filter(Boolean)
                       .join(' · ')}
@@ -414,7 +414,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
                 <button
                   onClick={handleClose}
                   aria-label="إغلاق"
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-gray-300 hover:text-gray-500 dark:text-gray-600 dark:hover:text-gray-400 transition-colors flex-shrink-0 self-start"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-muted hover:text-muted transition-colors flex-shrink-0 self-start"
                 >
                   <X size={15} />
                 </button>
@@ -436,18 +436,18 @@ export function ScanFlashCard({ code, onClose }: Props) {
 
               {/* Price box — الجهاز لسه عندنا */}
               {!isSold && (
-                <div className="mt-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 px-3.5 py-3">
-                  <p className="text-[13px] text-gray-500 dark:text-gray-400">سعر البيع</p>
-                  <p className="text-[28px] font-black text-gray-900 dark:text-white tabular-nums leading-tight">
+                <div className="mt-3 rounded-xl bg-surface-2 px-3.5 py-3">
+                  <p className="text-[13px] text-muted">سعر البيع</p>
+                  <p className="text-[28px] font-black text-fg tabular-nums leading-tight">
                     {fmt(device.selling_price)}
-                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400 mr-1">ج</span>
+                    <span className="text-sm font-normal text-muted mr-1">ج</span>
                   </p>
                   {canSeeCost && (
-                    <div className="flex items-center gap-4 mt-2 pt-2 border-t border-gray-200 dark:border-gray-700 text-[13px]">
-                      <span className="text-gray-500 dark:text-gray-400">
-                        التكلفة <span className="font-semibold text-gray-900 dark:text-white tabular-nums">{fmt(device.cost_price)}</span>
+                    <div className="flex items-center gap-4 mt-2 pt-2 border-t border-line text-[13px]">
+                      <span className="text-muted">
+                        التكلفة <span className="font-semibold text-fg tabular-nums">{fmt(device.cost_price)}</span>
                       </span>
-                      <span className="text-gray-500 dark:text-gray-400">
+                      <span className="text-muted">
                         الربح المتوقع <ProfitText value={expectedProfit} />
                       </span>
                     </div>
@@ -457,7 +457,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
 
               {/* Sale details — الجهاز اتباع */}
               {isSold && (
-                <div className="mt-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 px-3.5 py-2.5">
+                <div className="mt-3 rounded-xl bg-surface-2 px-3.5 py-2.5">
                   {device.sold_price != null && <InfoRow label="اتباع بـ">{fmt(device.sold_price)} ج</InfoRow>}
                   {canSeeCost && (
                     <>
@@ -468,7 +468,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
                     </>
                   )}
                   {(device.customer_name || device.sold_at) && (
-                    <div className="mt-1.5 pt-1.5 border-t border-gray-200 dark:border-gray-700">
+                    <div className="mt-1.5 pt-1.5 border-t border-line">
                       {device.customer_name && <InfoRow label="العميل">{device.customer_name}</InfoRow>}
                       {device.sold_at && (
                         <InfoRow label="تاريخ البيع">{formatDate(device.sold_at)}</InfoRow>
@@ -479,7 +479,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
               )}
 
               {/* IMEI */}
-              <div className="mt-2 divide-y divide-gray-100 dark:divide-gray-800">
+              <div className="mt-2 divide-y divide-line">
                 <ImeiRow label="IMEI 1" value={device.imei1} />
                 {device.imei2 && <ImeiRow label="IMEI 2" value={device.imei2} />}
               </div>
@@ -488,7 +488,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
               {device.status === 'in_stock' && (
                 <button
                   onClick={() => { handleClose(); navigate('/pos', { state: { autoDeviceId: device.id } }) }}
-                  className="mt-3 w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                  className="mt-3 w-full h-11 rounded-xl bg-accent hover:bg-accent/90 active:scale-[0.98] text-on-accent text-sm font-bold flex items-center justify-center gap-2 transition-all"
                 >
                   <ShoppingCart size={16} />
                   بيع دلوقتي
@@ -498,7 +498,7 @@ export function ScanFlashCard({ code, onClose }: Props) {
               {isSold && device.sale_invoice_id && (
                 <button
                   onClick={() => { handleClose(); navigate('/pos', { state: { openSaleId: device.sale_invoice_id } }) }}
-                  className="mt-3 w-full h-11 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 active:scale-[0.98] text-gray-900 dark:text-white text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                  className="mt-3 w-full h-11 rounded-xl border border-line hover:bg-surface-2 active:scale-[0.98] text-fg text-sm font-bold flex items-center justify-center gap-2 transition-all"
                 >
                   <FileText size={16} />
                   فتح فاتورة البيع

@@ -35,7 +35,7 @@ export function DebtFormModal({ direction, debt, onClose }: DebtFormModalProps) 
     })
   }
 
-  const label = 'block space-y-1 text-sm font-semibold text-gray-700 dark:text-gray-300'
+  const label = 'block space-y-1 text-sm font-semibold text-fg'
 
   return (
     <ModalShell title={debt ? 'تعديل' : text.add} error={error} saving={save.isPending}

@@ -39,10 +39,10 @@ export function SessionCard({ session, defaultOpen }: Props) {
       <div className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button type="button" onClick={() => setOpen(o => !o)}
           className="flex items-center gap-3 text-start min-w-0">
-          <ChevronDown size={16} className={cn('text-gray-400 transition-transform flex-shrink-0', open && 'rotate-180')} />
+          <ChevronDown size={16} className={cn('text-muted transition-transform flex-shrink-0', open && 'rotate-180')} />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{session.employee_name}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-sm font-semibold text-fg truncate">{session.employee_name}</p>
+            <p className="text-xs text-muted mt-0.5">
               {session.count_date} · {summary.total} صنف · صح {summary.correct} · غلط {summary.wrong}
             </p>
           </div>
@@ -70,7 +70,7 @@ export function SessionCard({ session, defaultOpen }: Props) {
       </div>
 
       {open && (
-        <div className="px-4 pb-2 border-t border-gray-100 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
+        <div className="px-4 pb-2 border-t border-line divide-y divide-line">
           {session.items.map(item => <ItemResultRow key={item.id} item={item} />)}
         </div>
       )}

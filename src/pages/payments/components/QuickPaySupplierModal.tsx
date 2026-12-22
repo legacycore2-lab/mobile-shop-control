@@ -74,21 +74,21 @@ export function QuickPaySupplierModal({
     finally { setSaving(false) }
   }
 
-  const inp = 'h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all w-full'
+  const inp = 'h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg focus:outline-none focus:border-accent transition-all w-full'
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[70] flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-[70] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-sm shadow-2xl">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+      <div className="bg-surface rounded-2xl w-full max-w-sm shadow-2xl">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-2">
-            <Banknote size={16} className="text-green-600" />
+            <Banknote size={16} className="text-success" />
             <div>
-              <h2 className="text-sm font-bold text-gray-900 dark:text-white">سداد — {supplierName}</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">المديونية الكلية: {fmt(totalBalance)} ج</p>
+              <h2 className="text-sm font-bold text-fg">سداد — {supplierName}</h2>
+              <p className="text-xs text-muted">المديونية الكلية: {fmt(totalBalance)} ج</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600">
+          <button onClick={onClose} className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted">
             <span className="text-lg leading-none">×</span>
           </button>
         </div>
@@ -99,8 +99,8 @@ export function QuickPaySupplierModal({
               <button key={label} onClick={() => setAmount(String(val))}
                 className={cn('flex-1 py-2 rounded-lg border text-xs font-semibold transition-colors text-center',
                   Number(amount) === val
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400'
-                    : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100')}>
+                    ? 'border-accent bg-accent/10 text-accent'
+                    : 'border-line bg-surface-2 text-muted hover:bg-surface-2')}>
                 <div>{label}</div>
                 <div className="opacity-70">{fmt(val)} ج</div>
               </button>
@@ -108,15 +108,15 @@ export function QuickPaySupplierModal({
           </div>
           {/* Amount */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">المبلغ (ج) <span className="text-red-500">*</span></label>
+            <label className="text-sm font-semibold text-fg">المبلغ (ج) <span className="text-danger">*</span></label>
             <input type="number" min="0.01" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} autoFocus className={inp + ' text-lg font-bold'} />
           </div>
           {/* Status */}
           {amt > 0 && (
             <div className={cn('rounded-lg px-3 py-2 text-xs font-medium flex justify-between',
-              isOver ? 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-400' :
-              isPartial ? 'bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400' :
-              'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400')}>
+              isOver ? 'bg-accent/10 border border-accent/30 text-accent' :
+              isPartial ? 'bg-accent-2/10 border border-accent-2/30 text-accent-2-ink' :
+              'bg-success/10 border border-success/30 text-success')}>
               <span>{isOver ? `★ رصيد دائن: ${fmt(amt - totalBalance)} ج` : isPartial ? `سيتبقى: ${fmt(totalBalance - amt)} ج` : '✓ سداد كامل'}</span>
               <span className="font-bold">{fmt(amt)} ج</span>
             </div>
@@ -124,7 +124,7 @@ export function QuickPaySupplierModal({
           {/* Method + Date */}
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">طريقة الدفع</label>
+              <label className="text-sm font-semibold text-fg">طريقة الدفع</label>
               <select value={method} onChange={e => setMethod(e.target.value)} className={inp + ' cursor-pointer'}>
                 <option value="cash">نقدي</option>
                 <option value="bank_transfer">تحويل بنكي</option>
@@ -133,34 +133,34 @@ export function QuickPaySupplierModal({
               </select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">التاريخ</label>
+              <label className="text-sm font-semibold text-fg">التاريخ</label>
               <DateInput value={date} onChange={setDate} className={inp} />
             </div>
           </div>
           {/* Notes */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">ملاحظات</label>
+            <label className="text-sm font-semibold text-fg">ملاحظات</label>
             <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="اختياري..." className={inp} />
           </div>
           {/* Open invoices */}
           {invoices.length > 0 && (
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3 space-y-1.5">
-              <p className="text-xs font-bold text-gray-500 dark:text-gray-400">الفواتير المفتوحة ({invoices.length})</p>
+            <div className="bg-surface-2 rounded-lg p-3 space-y-1.5">
+              <p className="text-xs font-bold text-muted">الفواتير المفتوحة ({invoices.length})</p>
               {invoices.map(inv => (
                 <div key={inv.id} className="flex justify-between text-xs">
-                  <span className="text-gray-600 dark:text-gray-400 font-mono">{inv.invoice_number}</span>
-                  <span className="font-bold text-red-600 dark:text-red-400">{fmt(inv.remaining)} ج</span>
+                  <span className="text-muted font-mono">{inv.invoice_number}</span>
+                  <span className="font-bold text-danger">{fmt(inv.remaining)} ج</span>
                 </div>
               ))}
             </div>
           )}
-          {error && <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
+          {error && <p className="text-xs text-danger bg-danger/10 border border-danger/30 rounded-lg px-3 py-2">{error}</p>}
         </div>
         <div className="flex gap-3 px-5 pb-5">
-          <button onClick={onClose} className="flex-1 h-10 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 hover:bg-gray-50 transition-colors">إلغاء</button>
+          <button onClick={onClose} className="flex-1 h-10 text-sm font-medium rounded-lg border border-line text-muted hover:bg-surface-2 transition-colors">إلغاء</button>
           <button onClick={() => void handlePay()} disabled={saving || !amt}
-            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
-            {saving && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            {saving && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             <Banknote size={14} />
             {isOver ? 'سداد مع رصيد دائن' : isPartial ? `سداد ${fmt(amt)} ج` : 'سداد كامل'}
           </button>

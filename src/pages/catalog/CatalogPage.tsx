@@ -114,21 +114,21 @@ export function CatalogPage() {
   }
 
   if (done) return (
-    <div dir="rtl" className="min-h-screen bg-[#F5F7FB] dark:bg-gray-950 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-3xl p-8 max-w-sm w-full text-center space-y-4">
-        <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mx-auto">
-          <CheckCircle size={28} className="text-emerald-600 dark:text-emerald-400" />
+    <div dir="rtl" className="min-h-screen bg-bg flex items-center justify-center p-4">
+      <div className="bg-surface border border-line rounded-3xl p-8 max-w-sm w-full text-center space-y-4">
+        <div className="w-14 h-14 rounded-full bg-success/15 flex items-center justify-center mx-auto">
+          <CheckCircle size={28} className="text-success" />
         </div>
-        <h1 className="text-lg font-bold text-gray-900 dark:text-white">تم استلام طلبك</h1>
-        <p className="text-sm text-slate-500 dark:text-gray-400">رقم الطلب</p>
-        <p className="text-2xl font-bold text-blue-600 dark:text-blue-400" dir="ltr">{done.order_number}</p>
-        <p className="text-sm text-slate-500 dark:text-gray-400">هنتواصل معاك على رقمك لتأكيد الطلب</p>
+        <h1 className="text-lg font-bold text-fg">تم استلام طلبك</h1>
+        <p className="text-sm text-muted">رقم الطلب</p>
+        <p className="text-2xl font-bold text-accent" dir="ltr">{done.order_number}</p>
+        <p className="text-sm text-muted">هنتواصل معاك على رقمك لتأكيد الطلب</p>
         <button onClick={() => { setTrack({ number: done.order_number }); setDone(null) }}
-          className="w-full h-11 rounded-xl border border-slate-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm font-semibold">
+          className="w-full h-11 rounded-xl border border-line text-fg text-sm font-semibold">
           تتبّع الطلب
         </button>
         <button onClick={() => setDone(null)}
-          className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+          className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold">
           العودة للمعرض
         </button>
       </div>
@@ -136,7 +136,7 @@ export function CatalogPage() {
   )
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F5F7FB] dark:bg-gray-950">
+    <div dir="rtl" className="min-h-screen bg-bg">
       <CatalogHeader
         search={search}
         onSearch={setSearch}
@@ -156,8 +156,8 @@ export function CatalogPage() {
 
       <section id="catalog" className="max-w-6xl mx-auto px-4 sm:px-7 pt-9 space-y-5 scroll-mt-20">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2552] dark:text-white">البضاعة المتاحة</h2>
-          <div className="w-14 h-1 rounded-full bg-amber-500 mt-2" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-accent">البضاعة المتاحة</h2>
+          <div className="w-14 h-1 rounded-full bg-accent-2 mt-2" />
         </div>
 
         <div className="flex gap-3 overflow-x-auto pb-1">
@@ -166,8 +166,8 @@ export function CatalogPage() {
               className={cn(
                 'h-10 px-6 rounded-full text-sm font-medium whitespace-nowrap border transition-colors',
                 filter === f.id
-                  ? 'bg-[#0F2552] text-white border-[#0F2552] font-semibold'
-                  : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-slate-200 dark:border-gray-700',
+                  ? 'bg-accent text-on-accent border-accent font-semibold'
+                  : 'bg-surface text-fg border-line',
               )}>
               {f.label}
             </button>
@@ -176,14 +176,14 @@ export function CatalogPage() {
 
         {filter === 'device' && brands.length > 0 && (
           <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
-            <span className="text-sm text-slate-500 dark:text-gray-400 whitespace-nowrap">الماركة:</span>
+            <span className="text-sm text-muted whitespace-nowrap">الماركة:</span>
             {[{ brand: null, count: 0 }, ...brands].map(b => (
               <button key={b.brand ?? 'all'} onClick={() => setBrand(b.brand)} dir={b.brand ? 'ltr' : 'rtl'}
                 className={cn(
                   'h-10 px-4 rounded-full text-sm whitespace-nowrap border transition-colors flex items-center gap-2',
                   brand === b.brand
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white font-semibold'
-                    : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-slate-200 dark:border-gray-700',
+                    ? 'bg-accent text-on-accent border-accent font-semibold'
+                    : 'bg-surface text-fg border-line',
                 )}>
                 {b.brand && <BrandMark brand={b.brand} size="sm" />}
                 {b.brand ?? 'كل الماركات'}
@@ -207,22 +207,22 @@ export function CatalogPage() {
 
         {isLoading && (
           <div className="flex justify-center py-16">
-            <div className="w-7 h-7 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin" />
           </div>
         )}
 
         {isError && (
           <div className="text-center py-16 space-y-3">
-            <p className="text-sm text-slate-500 dark:text-gray-400">تعذّر تحميل البضاعة</p>
+            <p className="text-sm text-muted">تعذّر تحميل البضاعة</p>
             <button onClick={() => void refetch()}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-slate-300 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200">
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-line text-sm text-fg">
               <RefreshCw size={14} /> حاول تاني
             </button>
           </div>
         )}
 
         {!isLoading && !isError && visible.length === 0 && (
-          <p className="text-center text-sm text-slate-500 dark:text-gray-400 py-16">مفيش نتائج</p>
+          <p className="text-center text-sm text-muted py-16">مفيش نتائج</p>
         )}
 
         <div className={view === 'grid'
@@ -253,13 +253,13 @@ export function CatalogPage() {
       <ContactButtons store={store} />
 
       {compareEntries.length > 0 && (
-        <div className="fixed bottom-5 right-1/2 translate-x-1/2 z-40 bg-slate-900 text-white rounded-full shadow-lg pl-2 pr-5 h-12 flex items-center gap-3 text-sm">
+        <div className="fixed bottom-5 right-1/2 translate-x-1/2 z-40 bg-accent text-on-accent rounded-full shadow-lg pl-2 pr-5 h-12 flex items-center gap-3 text-sm">
           <span>{compareEntries.length} للمقارنة</span>
           <button onClick={() => setShowCompare(true)} disabled={compareEntries.length < 2}
-            className="h-8 px-4 rounded-full bg-blue-600 disabled:bg-slate-600 font-semibold">
+            className="h-8 px-4 rounded-full bg-accent disabled:bg-muted font-semibold">
             {compareEntries.length < 2 ? 'اختار موبايل تاني' : 'قارن'}
           </button>
-          <button onClick={() => setCompareKeys([])} className="h-8 px-3 text-slate-300">مسح</button>
+          <button onClick={() => setCompareKeys([])} className="h-8 px-3 text-muted">مسح</button>
         </div>
       )}
 

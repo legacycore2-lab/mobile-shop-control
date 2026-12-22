@@ -27,25 +27,25 @@ export function CancelReasonModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-scrim/50 z-[60] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onCancel() }}
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div className="bg-surface rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-              <XCircle size={16} className="text-red-500" />
+            <div className="w-8 h-8 rounded-xl bg-danger/10 flex items-center justify-center">
+              <XCircle size={16} className="text-danger" />
             </div>
             <div>
-              <p className="text-sm font-bold text-gray-900 dark:text-white">إلغاء الفاتورة</p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 font-mono">{invoiceNumber}</p>
+              <p className="text-sm font-bold text-fg">إلغاء الفاتورة</p>
+              <p className="text-xs text-muted font-mono">{invoiceNumber}</p>
             </div>
           </div>
           <button
             onClick={onCancel}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors"
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors"
           >
             <X size={15} />
           </button>
@@ -53,13 +53,13 @@ export function CancelReasonModal({
 
         {/* Body */}
         <div className="px-5 py-4 space-y-4">
-          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             سيتم إلغاء الفاتورة وعكس أثرها على المخزون — الأجهزة ستُشال والمنتجات سيُطرح منها الكمية المضافة.
           </p>
 
           {/* Preset reasons */}
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest">سبب الإلغاء</p>
+            <p className="text-xs font-semibold text-muted uppercase tracking-widest">سبب الإلغاء</p>
             <div className="flex flex-wrap gap-2">
               {PRESETS.map(p => (
                 <button
@@ -67,8 +67,8 @@ export function CancelReasonModal({
                   onClick={() => setReason(p)}
                   className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                     reason === p
-                      ? 'bg-red-600 border-red-600 text-white'
-                      : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-red-300 dark:hover:border-red-700'
+                      ? 'bg-danger border-danger text-on-accent'
+                      : 'border-line text-muted hover:border-danger/30'
                   }`}
                 >
                   {p}
@@ -83,7 +83,7 @@ export function CancelReasonModal({
             onChange={e => setReason(e.target.value)}
             placeholder="أو اكتب سبباً مخصصاً..."
             rows={3}
-            className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 resize-none focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 transition-colors"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-fg placeholder:text-muted resize-none focus:outline-none focus:ring-2 focus:ring-danger/30 focus:border-danger transition-colors"
           />
         </div>
 
@@ -92,16 +92,16 @@ export function CancelReasonModal({
           <button
             onClick={onCancel}
             disabled={loading}
-            className="flex-1 h-11 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+            className="flex-1 h-11 rounded-xl border border-line text-sm font-semibold text-fg hover:bg-surface-2 transition-colors disabled:opacity-50"
           >
             تراجع
           </button>
           <button
             onClick={() => onConfirm(reason.trim())}
             disabled={loading || !reason.trim()}
-            className="flex-1 h-11 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 h-11 rounded-xl bg-danger hover:bg-danger/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
           >
-            {loading && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            {loading && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             تأكيد الإلغاء
           </button>
         </div>

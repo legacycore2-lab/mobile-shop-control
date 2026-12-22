@@ -23,15 +23,15 @@ function RowActions({ debt, onPay, onEdit, onDelete }: RowActionsProps) {
   return (
     <div className="flex flex-wrap gap-2">
       {debt.remaining > 0 && (
-        <button onClick={() => onPay(debt)} className={cn(btn, 'bg-emerald-600 text-white hover:bg-emerald-700')}>
+        <button onClick={() => onPay(debt)} className={cn(btn, 'bg-accent text-on-accent hover:bg-accent/90')}>
           <Check size={13} /> {DIRECTION_TEXT[debt.direction].pay}
         </button>
       )}
-      <button onClick={() => onEdit(debt)} className={cn(btn, 'bg-blue-600 text-white hover:bg-blue-700')}>
+      <button onClick={() => onEdit(debt)} className={cn(btn, 'bg-accent text-on-accent hover:bg-accent/90')}>
         <Pencil size={13} /> تعديل
       </button>
       <button onClick={() => onDelete(debt)} aria-label="حذف"
-        className={cn(btn, 'bg-gray-100 text-gray-600 hover:text-red-600 dark:bg-gray-800 dark:text-gray-300')}>
+        className={cn(btn, 'bg-surface-2 text-muted hover:text-danger')}>
         <Trash2 size={13} />
       </button>
     </div>
@@ -46,7 +46,7 @@ function StatusPill({ debt }: { debt: Debt }) {
 function PartyLink({ debt }: { debt: Debt }) {
   return (
     <Link to={`/debts/${debt.id}`} title="كشف الحساب"
-      className="font-semibold text-blue-700 hover:underline dark:text-blue-400">
+      className="font-semibold text-accent hover:underline">
       {debt.party_name}
     </Link>
   )
@@ -55,9 +55,9 @@ function PartyLink({ debt }: { debt: Debt }) {
 function Amount({ debt }: { debt: Debt }) {
   return (
     <div>
-      <p className="font-bold text-gray-900 dark:text-white">{fmtCurrency(debt.remaining)}</p>
+      <p className="font-bold text-fg">{fmtCurrency(debt.remaining)}</p>
       {debt.paid > 0 && (
-        <p className="text-xs text-gray-400">من {fmtCurrency(debt.amount)}</p>
+        <p className="text-xs text-muted">من {fmtCurrency(debt.amount)}</p>
       )}
     </div>
   )
@@ -68,30 +68,30 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
   const cell = 'px-3 py-2.5 text-right'
 
   return (
-    <section className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-      <header className="flex flex-wrap items-center justify-between gap-2 bg-emerald-900 px-4 py-3">
-        <h2 className="text-base font-bold text-white">{text.title}</h2>
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="flex flex-wrap items-center justify-between gap-2 bg-success px-4 py-3">
+        <h2 className="text-base font-bold text-on-accent">{text.title}</h2>
         <button onClick={onAdd}
-          className="flex h-9 items-center gap-1 rounded-lg bg-emerald-500 px-3 text-sm font-semibold text-white hover:bg-emerald-600">
+          className="flex h-9 items-center gap-1 rounded-lg bg-on-accent/20 px-3 text-sm font-semibold text-on-accent hover:bg-on-accent/30">
           <Plus size={15} /> {text.add}
         </button>
       </header>
 
-      {debts.length === 0 && <p className="py-8 text-center text-sm text-gray-400">لا توجد بيانات</p>}
+      {debts.length === 0 && <p className="py-8 text-center text-sm text-muted">لا توجد بيانات</p>}
 
       {debts.length > 0 && (
         <>
           {/* Desktop / Tablet */}
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-xs text-gray-500 dark:bg-gray-800/50 dark:text-gray-400">
+              <thead className="bg-surface-2 text-xs text-muted">
                 <tr>
                   {['#', text.party, 'البيان', 'المبلغ', 'تاريخ الاستحقاق', 'الحالة', 'إجراءات'].map(h => (
                     <th key={h} className={cell}>{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 text-gray-700 dark:divide-gray-800 dark:text-gray-300">
+              <tbody className="divide-y divide-line text-fg">
                 {debts.map((d, i) => (
                   <tr key={d.id}>
                     <td className={cell}>{i + 1}</td>
@@ -108,16 +108,16 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
           </div>
 
           {/* Mobile */}
-          <ul className="divide-y divide-gray-100 dark:divide-gray-800 md:hidden">
+          <ul className="divide-y divide-line md:hidden">
             {debts.map(d => (
               <li key={d.id} className="space-y-2 p-3">
                 <div className="flex items-start justify-between gap-2">
                   <PartyLink debt={d} />
                   <StatusPill debt={d} />
                 </div>
-                {d.notes && <p className="text-sm text-gray-600 dark:text-gray-400">{d.notes}</p>}
+                {d.notes && <p className="text-sm text-muted">{d.notes}</p>}
                 <Amount debt={d} />
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted">
                   {d.due_date ?? 'بدون تاريخ'}
                 </p>
                 <RowActions debt={d} {...actions} />
@@ -128,8 +128,8 @@ export function DebtSection({ direction, debts, total, onAdd, ...actions }: Debt
       )}
 
       <footer className={cn('px-4 py-3 text-sm font-bold', direction === 'receivable'
-        ? 'bg-green-50 text-green-800 dark:bg-green-900/20 dark:text-green-300'
-        : 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300')}>
+        ? 'bg-success/10 text-success'
+        : 'bg-danger/10 text-danger')}>
         {text.total}: {fmtCurrency(total)}
       </footer>
     </section>

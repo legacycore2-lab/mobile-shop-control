@@ -27,13 +27,13 @@ export function SuppliersTabContent(props: Record<string, any>) {
     <>
 <div className="space-y-5">
           {/* Supplier selector */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 flex flex-wrap items-center gap-3">
+          <div className="bg-surface border border-line rounded-xl px-4 py-3 flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 flex-1">
-              <Truck size={14} className="text-gray-400 flex-shrink-0" />
+              <Truck size={14} className="text-muted flex-shrink-0" />
               <select
                 value={selectedSupplierId}
                 onChange={e => setSelectedSupplierId(e.target.value)}
-                className="flex-1 h-9 px-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all cursor-pointer">
+                className="flex-1 h-9 px-3 border border-line rounded-lg text-sm bg-surface-2 text-fg focus:outline-none focus:border-accent transition-all cursor-pointer">
                 <option value="all">كل الموردين</option>
                 {supplierLedger.map((s: any) => (
                   <option key={s.supplier_id} value={s.supplier_id}>{s.supplier_name}</option>
@@ -47,7 +47,7 @@ export function SuppliersTabContent(props: Record<string, any>) {
                   const supps  = selectedSupplierId === 'all' ? suppliers : suppliers.filter((s: {supplier_name:string}) => ledger.some((l: any) => l.supplier_name === s.supplier_name))
                   void printSuppliers(supps, ledger)
                 }}
-                className="h-9 px-4 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-2 whitespace-nowrap">
+                className="h-9 px-4 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center gap-2 whitespace-nowrap">
                 <Printer size={13} />
                 {selectedSupplierId === 'all' ? 'طباعة الكل' : `طباعة ${supplierLedger.find((s: any) =>s.supplier_id===selectedSupplierId)?.supplier_name ?? ''}`}
               </button>
@@ -60,32 +60,32 @@ export function SuppliersTabContent(props: Record<string, any>) {
             <KpiCard label="وحدات المنتجات"     value={suppliers.reduce((s: number, r: any) => s + Number(r.total_products),0)}           icon={Package}    color="purple" />
             <KpiCard label="إجمالي المشتريات"   value={`${fmt(suppliers.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}  icon={DollarSign} color="red"   />
           </div>
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">إجمالي المشتريات حسب المورد</h3>
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-line">
+              <h3 className="text-sm font-bold text-fg">إجمالي المشتريات حسب المورد</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['#','المورد','عدد الأجهزة','تكلفة الأجهزة','وحدات المنتجات','تكلفة المنتجات','الإجمالي','النسبة'].map(h=>(
-                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                  {supLoad ? <tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                <tbody className="divide-y divide-line">
+                  {supLoad ? <tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                   : suppliers.map((r: any, i: number) =>{
                     const total = suppliers.reduce((s: number, x: any) =>s+x.total_cost,0)
                     return (
-                      <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                        <td className="px-3 py-2.5 text-xs text-gray-400">{i+1}</td>
-                        <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.supplier_name}</td>
-                        <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.total_devices}</td>
-                        <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{fmt(r.devices_cost)} ج</td>
-                        <td className="px-3 py-2.5 text-center font-bold text-purple-600 dark:text-purple-400">{r.total_products}</td>
-                        <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{fmt(r.products_cost)} ج</td>
-                        <td className="px-3 py-2.5 font-semibold text-red-600 dark:text-red-400">{fmt(r.total_cost)} ج</td>
+                      <tr key={i} className="hover:bg-surface-2">
+                        <td className="px-3 py-2.5 text-xs text-muted">{i+1}</td>
+                        <td className="px-3 py-2.5 font-semibold text-fg">{r.supplier_name}</td>
+                        <td className="px-3 py-2.5 text-center font-bold text-accent">{r.total_devices}</td>
+                        <td className="px-3 py-2.5 text-fg">{fmt(r.devices_cost)} ج</td>
+                        <td className="px-3 py-2.5 text-center font-bold text-accent">{r.total_products}</td>
+                        <td className="px-3 py-2.5 text-fg">{fmt(r.products_cost)} ج</td>
+                        <td className="px-3 py-2.5 font-semibold text-danger">{fmt(r.total_cost)} ج</td>
                         <td className="px-3 py-2.5 text-center">
                           <Badge variant="info">{total>0?((r.total_cost/total)*100).toFixed(1):0}%</Badge>
                         </td>
@@ -97,8 +97,8 @@ export function SuppliersTabContent(props: Record<string, any>) {
             </div>
           </div>
           {/* Bar chart */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-            <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4">مقارنة الموردين</h3>
+          <div className="bg-surface border border-line rounded-xl p-4">
+            <h3 className="text-sm font-bold text-fg mb-4">مقارنة الموردين</h3>
             <BarChart data={suppliers as unknown as ({[key:string]:unknown})[]} valueKey="total_cost" labelKey="supplier_name" color="red" height={140}/>
           </div>
         </div>

@@ -15,11 +15,11 @@ export const DIRECTION_TEXT: Record<DebtDirection, {
 }
 
 export const STATUS_STYLE: Record<DebtStatus, { label: string; cls: string }> = {
-  overdue: { label: 'متأخر',       cls: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' },
-  soon:    { label: 'مستحق قريباً', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  pending: { label: 'لسه',          cls: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300' },
-  settled: { label: 'خالص',         cls: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' },
+  overdue: { label: 'متأخر',       cls: 'bg-danger/15 text-danger' },
+  soon:    { label: 'مستحق قريباً', cls: 'bg-accent-2/15 text-accent-2-ink' },
+  pending: { label: 'لسه',          cls: 'bg-surface-2 text-muted' },
+  settled: { label: 'خالص',         cls: 'bg-success/15 text-success' },
 }
 
 export const INPUT_CLS =
-  'h-10 w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-emerald-600'
+  'h-10 w-full rounded-lg border border-line bg-surface-2 px-3 text-sm text-fg focus:outline-none focus:border-success'

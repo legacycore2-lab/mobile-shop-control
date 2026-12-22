@@ -13,7 +13,7 @@ const SIZES: { value: SignSize; label: string }[] = [
 
 const CONDITION_SUGGESTIONS = ['جديد', 'مستعمل', 'كسر زيرو', 'مجدد']
 
-const FIELD = 'h-10 w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500'
+const FIELD = 'h-10 w-full border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent'
 
 // بيحسب نسبة تصغير المعاينة على قد عرض المكان المتاح
 function usePreviewScale(pageWidth: number) {
@@ -53,8 +53,8 @@ export function DeviceSignPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white">لافتة الجهاز</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+        <h1 className="text-xl font-bold text-fg">لافتة الجهاز</h1>
+        <p className="text-sm text-muted mt-0.5">
           اكتب بيانات الجهاز واطبع لافتة بلوجو المحل (ليبل أو A4) — للطباعة بس ومش بتتحفظ ولا بتتربط بجهاز في النظام
         </p>
       </div>
@@ -63,29 +63,29 @@ export function DeviceSignPage() {
         <Card>
           <div className="space-y-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">مقاس الطباعة</label>
+              <label className="text-sm font-semibold text-fg">مقاس الطباعة</label>
               <div className="flex gap-2">
                 {SIZES.map(sz => (
                   <button key={sz.value} type="button" onClick={() => setSize(sz.value)}
                     className={cn('flex-1 h-10 rounded-lg border text-sm font-medium transition-colors',
                       size === sz.value
-                        ? 'bg-blue-600 border-blue-600 text-white'
-                        : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300')}>
+                        ? 'bg-accent border-accent text-on-accent'
+                        : 'bg-surface border-line text-fg')}>
                     {sz.label}
                   </button>
                 ))}
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">اسم الجهاز</label>
+              <label className="text-sm font-semibold text-fg">اسم الجهاز</label>
               <input className={FIELD} value={name} onChange={e => setName(e.target.value)} placeholder="Samsung A07" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">النوع / السعة</label>
+              <label className="text-sm font-semibold text-fg">النوع / السعة</label>
               <input className={FIELD} value={spec} onChange={e => setSpec(e.target.value)} placeholder="4/128 GB" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">الحالة</label>
+              <label className="text-sm font-semibold text-fg">الحالة</label>
               <input className={FIELD} value={condition} onChange={e => setCondition(e.target.value)}
                 list="sign-conditions" placeholder="كسر زيرو" />
               <datalist id="sign-conditions">
@@ -93,8 +93,8 @@ export function DeviceSignPage() {
               </datalist>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                البطارية (%) <span className="text-gray-400 font-normal">اختياري</span>
+              <label className="text-sm font-semibold text-fg">
+                البطارية (%) <span className="text-muted font-normal">اختياري</span>
               </label>
               <input className={FIELD} type="number" min="0" max="100" value={battery}
                 onChange={e => {
@@ -104,8 +104,8 @@ export function DeviceSignPage() {
                 placeholder="85" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                السعر (جنيه) <span className="text-gray-400 font-normal">اختياري</span>
+              <label className="text-sm font-semibold text-fg">
+                السعر (جنيه) <span className="text-muted font-normal">اختياري</span>
               </label>
               <input className={FIELD} type="number" min="0" value={price}
                 onChange={e => setPrice(e.target.value.replace(/\D/g, ''))} placeholder="1500" />
@@ -117,13 +117,13 @@ export function DeviceSignPage() {
         </Card>
 
         <div className="lg:col-span-2">
-          <div ref={ref} className="relative w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white"
+          <div ref={ref} className="relative w-full overflow-hidden rounded-xl border border-line bg-paper"
             style={{ height: page.height * scale }}>
             <iframe title="معاينة اللافتة" srcDoc={previewHtml} tabIndex={-1}
               className="absolute top-0 right-0 border-0 origin-top-right pointer-events-none"
               style={{ width: page.width, height: page.height, transform: `scale(${scale})` }} />
           </div>
-          <p className="text-xs text-gray-400 mt-2 text-center">معاينة — بتتطبع بنفس المقاس المختار</p>
+          <p className="text-xs text-muted mt-2 text-center">معاينة — بتتطبع بنفس المقاس المختار</p>
         </div>
       </div>
     </div>

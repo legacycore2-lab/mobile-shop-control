@@ -14,10 +14,10 @@ export function ResultSection({ title, description, count, actions, children }: 
     <Card padding={false}>
       <div className="p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-            {title} <span className="text-gray-400 font-normal">({count})</span>
+          <h2 className="text-base font-semibold text-fg">
+            {title} <span className="text-muted font-normal">({count})</span>
           </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{description}</p>
+          <p className="text-sm text-muted mt-0.5">{description}</p>
         </div>
         {actions}
       </div>

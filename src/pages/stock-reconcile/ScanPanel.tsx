@@ -20,10 +20,10 @@ interface Props {
 }
 
 const TONE: Record<ScanFeedback['tone'], string> = {
-  success: 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800',
-  warning: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800',
-  danger:  'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800',
-  info:    'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800',
+  success: 'bg-success/10 text-success border-success/30',
+  warning: 'bg-accent-2/10 text-accent-2-ink border-accent-2/30',
+  danger:  'bg-danger/10 text-danger border-danger/30',
+  info:    'bg-accent/10 text-accent border-accent/30',
 }
 
 export function ScanPanel({ scannedCount, feedback, disabled, onAdd, onClear }: Props) {
@@ -79,7 +79,7 @@ export function ScanPanel({ scannedCount, feedback, disabled, onAdd, onClear }: 
 
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <ScanLine size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <ScanLine size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input
             ref={inputRef}
             type="text"
@@ -91,7 +91,7 @@ export function ScanPanel({ scannedCount, feedback, disabled, onAdd, onClear }: 
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); submit() } }}
             onPaste={handlePaste}
             placeholder="امسح أو اكتب IMEI واضغط Enter"
-            className="w-full h-11 pr-9 pl-3 text-base font-mono rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+            className="w-full h-11 pr-9 pl-3 text-base font-mono rounded-lg border border-line bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50"
           />
         </div>
         <Button variant="primary" size="lg" icon={<Plus size={16} />} disabled={disabled || !value.trim()} onClick={submit}>
@@ -100,8 +100,8 @@ export function ScanPanel({ scannedCount, feedback, disabled, onAdd, onClear }: 
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <span className="text-sm text-gray-600 dark:text-gray-300">
-          اتمسح: <span className="font-bold text-gray-900 dark:text-white">{scannedCount}</span> كود
+        <span className="text-sm text-muted">
+          اتمسح: <span className="font-bold text-fg">{scannedCount}</span> كود
         </span>
         {feedback && (
           <span className={cn('px-3 py-1 rounded-lg border text-sm font-medium', TONE[feedback.tone])}>{feedback.text}</span>

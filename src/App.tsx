@@ -53,7 +53,7 @@ const qc = new QueryClient({
 // ── Suspense fallback مشترك ───────────────────────────────────────────────────
 const PageLoader = (
   <div className="flex items-center justify-center h-64">
-    <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+    <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -93,12 +93,12 @@ function ProtectedRoute({
 
   if (!perm.isReady) return (
     <div className="flex items-center justify-center h-64">
-      <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
   if (!perm.canView(resource)) return (
-    <div className="flex flex-col items-center justify-center h-64 gap-3 text-gray-400 dark:text-gray-600">
+    <div className="flex flex-col items-center justify-center h-64 gap-3 text-muted">
       <ShieldOff size={40} className="opacity-40" />
       <p className="text-sm font-semibold">ليس لديك صلاحية الوصول لهذه الصفحة</p>
     </div>
@@ -125,15 +125,15 @@ function Guard() {
   }, [])
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
-      <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+    <div className="min-h-screen flex items-center justify-center bg-bg">
+      <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin" />
     </div>
   )
 
   if (!session && !profile) return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <LoginPage />

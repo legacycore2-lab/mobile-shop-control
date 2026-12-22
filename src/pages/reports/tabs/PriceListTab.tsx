@@ -20,12 +20,12 @@ const STATUS_OPTIONS = [
   { value: 'sent_to_repair', label: 'في الصيانة'   },
 ]
 
-const SEL = 'h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500'
+const SEL = 'h-9 border border-line rounded-lg px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent'
 
 function batteryColor(pct: number): string {
-  if (pct >= 80) return 'text-green-600 dark:text-green-400'
-  if (pct >= 50) return 'text-amber-600 dark:text-amber-400'
-  return 'text-red-600 dark:text-red-400'
+  if (pct >= 80) return 'text-success'
+  if (pct >= 50) return 'text-accent-2-ink'
+  return 'text-danger'
 }
 
 const EXPORT_HEADERS: ExportHeader[] = [
@@ -112,13 +112,13 @@ export function PriceListTabContent() {
 
         {/* بحث حر */}
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input
             type="text"
             placeholder="بحث بـ IMEI · لون · تخزين..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full h-9 pr-8 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500"
+            className="w-full h-9 pr-8 pl-3 border border-line rounded-lg text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent"
           />
         </div>
 
@@ -142,7 +142,7 @@ export function PriceListTabContent() {
         {/* تصدير */}
         <button
           onClick={() => exportPriceList(filtered)}
-          className="h-9 px-4 flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
+          className="h-9 px-4 flex items-center gap-2 rounded-lg bg-accent hover:bg-accent/90 text-on-accent text-sm font-medium transition-colors"
         >
           <Download size={14} />
           تصدير Excel
@@ -158,7 +158,7 @@ export function PriceListTabContent() {
             [brand, model, STATUS_OPTIONS.find(o => o.value === status)?.label].filter(Boolean).join(' · ') || 'كل الأجهزة',
           )}
           disabled={filtered.length === 0}
-          className="h-9 px-4 flex items-center gap-2 rounded-lg bg-[#0F2552] hover:bg-[#0B1B3F] disabled:opacity-50 text-white text-sm font-medium transition-colors"
+          className="h-9 px-4 flex items-center gap-2 rounded-lg bg-accent hover:bg-accent/90 disabled:opacity-50 text-on-accent text-sm font-medium transition-colors"
         >
           <FileText size={14} />
           PDF
@@ -169,16 +169,16 @@ export function PriceListTabContent() {
       {!isLoading && filtered.length > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {[
-            { label: 'عدد الأجهزة',      value: `${filtered.length} جهاز`,  color: 'text-blue-600 dark:text-blue-400'    },
-            { label: 'إجمالي التكلفة',   value: `${fmt(totalCost)} ج`,       color: 'text-purple-600 dark:text-purple-400' },
-            { label: 'إجمالي سعر البيع', value: `${fmt(totalSell)} ج`,       color: 'text-green-600 dark:text-green-400'   },
-            { label: 'إجمالي الفرق',     value: `${fmt(totalProfit)} ج`,     color: totalProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400' },
+            { label: 'عدد الأجهزة',      value: `${filtered.length} جهاز`,  color: 'text-accent'    },
+            { label: 'إجمالي التكلفة',   value: `${fmt(totalCost)} ج`,       color: 'text-accent' },
+            { label: 'إجمالي سعر البيع', value: `${fmt(totalSell)} ج`,       color: 'text-success'   },
+            { label: 'إجمالي الفرق',     value: `${fmt(totalProfit)} ج`,     color: totalProfit >= 0 ? 'text-success' : 'text-danger' },
           ].map(k => (
-            <div key={k.label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{k.label}</p>
+            <div key={k.label} className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-muted mb-1">{k.label}</p>
               <FitText maxRem={1.125} className={cn('font-bold', k.color)}>{k.value}</FitText>
               {k.label === 'إجمالي الفرق' && (
-                <p className="text-xs text-gray-400 mt-0.5">هامش متوسط {avgMargin.toFixed(1)}%</p>
+                <p className="text-xs text-muted mt-0.5">هامش متوسط {avgMargin.toFixed(1)}%</p>
               )}
             </div>
           ))}
@@ -186,41 +186,41 @@ export function PriceListTabContent() {
       )}
 
       {/* الجدول */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-          <h3 className="text-sm font-bold text-gray-900 dark:text-white">قائمة أسعار الأجهزة</h3>
-          <span className="text-xs text-gray-400">{filtered.length} جهاز</span>
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-line flex items-center justify-between">
+          <h3 className="text-sm font-bold text-fg">قائمة أسعار الأجهزة</h3>
+          <span className="text-xs text-muted">{filtered.length} جهاز</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+              <tr className="bg-surface-2 border-b border-line">
                 {['#','الماركة','الموديل','IMEI 1','IMEI 2','تخزين','لون','بطارية','حالة','سعر الشراء','سعر البيع','الفرق','هامش %'].map(h => (
-                  <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody className="divide-y divide-line">
               {isLoading ? (
-                <tr><td colSpan={13} className="px-4 py-10 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                <tr><td colSpan={13} className="px-4 py-10 text-center text-sm text-muted">جاري التحميل...</td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan={13} className="px-4 py-10 text-center text-sm text-gray-400">لا توجد أجهزة</td></tr>
+                <tr><td colSpan={13} className="px-4 py-10 text-center text-sm text-muted">لا توجد أجهزة</td></tr>
               ) : filtered.map((r, i) => {
                 const st = DEVICE_STATUS_MAP[r.status as keyof typeof DEVICE_STATUS_MAP]
                 return (
-                  <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                    <td className="px-3 py-2.5 text-xs text-gray-400">{i + 1}</td>
-                    <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white whitespace-nowrap">{r.brand_name}</td>
-                    <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300 whitespace-nowrap">{r.model_name}</td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">{r.imei1}</td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-gray-500 dark:text-gray-500 whitespace-nowrap">{r.imei2 || '—'}</td>
-                    <td className="px-3 py-2.5 text-center text-gray-600 dark:text-gray-400 whitespace-nowrap">{r.storage || '—'}</td>
-                    <td className="px-3 py-2.5 text-gray-600 dark:text-gray-400 whitespace-nowrap">{r.color || '—'}</td>
+                  <tr key={r.id} className="hover:bg-surface-2 transition-colors">
+                    <td className="px-3 py-2.5 text-xs text-muted">{i + 1}</td>
+                    <td className="px-3 py-2.5 font-semibold text-fg whitespace-nowrap">{r.brand_name}</td>
+                    <td className="px-3 py-2.5 text-fg whitespace-nowrap">{r.model_name}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-muted whitespace-nowrap">{r.imei1}</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-muted whitespace-nowrap">{r.imei2 || '—'}</td>
+                    <td className="px-3 py-2.5 text-center text-muted whitespace-nowrap">{r.storage || '—'}</td>
+                    <td className="px-3 py-2.5 text-muted whitespace-nowrap">{r.color || '—'}</td>
                     <td className="px-3 py-2.5 text-center whitespace-nowrap">
                       {r.battery_health != null
                         ? <span className={cn('font-bold', batteryColor(r.battery_health))}>{r.battery_health}%</span>
-                        : <span className="text-gray-400">—</span>}
+                        : <span className="text-muted">—</span>}
                     </td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       {st
@@ -228,9 +228,9 @@ export function PriceListTabContent() {
                         : <Badge variant="neutral">{r.status}</Badge>
                       }
                     </td>
-                    <td className="px-3 py-2.5 font-semibold text-red-600 dark:text-red-400 whitespace-nowrap">{fmt(r.cost_price)} ج</td>
-                    <td className="px-3 py-2.5 font-semibold text-green-600 dark:text-green-400 whitespace-nowrap">{fmt(r.selling_price)} ج</td>
-                    <td className={cn('px-3 py-2.5 font-bold whitespace-nowrap', r.profit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400')}>
+                    <td className="px-3 py-2.5 font-semibold text-danger whitespace-nowrap">{fmt(r.cost_price)} ج</td>
+                    <td className="px-3 py-2.5 font-semibold text-success whitespace-nowrap">{fmt(r.selling_price)} ج</td>
+                    <td className={cn('px-3 py-2.5 font-bold whitespace-nowrap', r.profit >= 0 ? 'text-success' : 'text-danger')}>
                       {r.profit >= 0 ? '+' : ''}{fmt(r.profit)} ج
                     </td>
                     <td className="px-3 py-2.5 text-center whitespace-nowrap">
@@ -244,11 +244,11 @@ export function PriceListTabContent() {
             </tbody>
             {!isLoading && filtered.length > 0 && (
               <tfoot>
-                <tr className="bg-gray-50 dark:bg-gray-800/50 border-t-2 border-gray-200 dark:border-gray-700 font-bold text-sm">
-                  <td colSpan={9} className="px-3 py-3 text-gray-600 dark:text-gray-400">الإجمالي ({filtered.length} جهاز)</td>
-                  <td className="px-3 py-3 text-red-600 dark:text-red-400">{fmt(totalCost)} ج</td>
-                  <td className="px-3 py-3 text-green-600 dark:text-green-400">{fmt(totalSell)} ج</td>
-                  <td className={cn('px-3 py-3', totalProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400')}>
+                <tr className="bg-surface-2 border-t-2 border-line font-bold text-sm">
+                  <td colSpan={9} className="px-3 py-3 text-muted">الإجمالي ({filtered.length} جهاز)</td>
+                  <td className="px-3 py-3 text-danger">{fmt(totalCost)} ج</td>
+                  <td className="px-3 py-3 text-success">{fmt(totalSell)} ج</td>
+                  <td className={cn('px-3 py-3', totalProfit >= 0 ? 'text-success' : 'text-danger')}>
                     {totalProfit >= 0 ? '+' : ''}{fmt(totalProfit)} ج
                   </td>
                   <td className="px-3 py-3 text-center">

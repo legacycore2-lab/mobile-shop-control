@@ -47,9 +47,9 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
     <>
       <div className="flex items-center justify-between px-5 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="text-[17px] font-bold text-gray-900 dark:text-white">الإشعارات</span>
+          <span className="text-[17px] font-bold text-fg">الإشعارات</span>
           {unreadCount > 0 && (
-            <span className="text-[11.5px] font-semibold text-blue-700 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-300 rounded-full px-2.5 py-0.5">
+            <span className="text-[11.5px] font-semibold text-accent bg-accent/10 rounded-full px-2.5 py-0.5">
               {unreadCount} جديد
             </span>
           )}
@@ -60,7 +60,7 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'كتم نغمة الإشعارات' : 'تشغيل نغمة الإشعارات'}
             title={soundEnabled ? 'كتم النغمة' : 'تشغيل النغمة'}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:bg-surface-2 transition-colors"
           >
             {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
@@ -70,7 +70,7 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
           disabled={unreadCount === 0}
           aria-label="تحديد الكل كمقروء"
           title="تحديد الكل كمقروء"
-          className="w-9 h-9 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
+          className="w-9 h-9 rounded-xl flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
         >
           <CheckCheck size={18} />
         </button>
@@ -78,7 +78,7 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
       </div>
 
       {showTabs && (
-        <div className="flex items-center gap-1.5 px-5 pb-3 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center gap-1.5 px-5 pb-3 border-b border-line">
           {(Object.keys(TAB_LABELS) as NotificationTab[]).map(key => (
             <button
               key={key}
@@ -87,8 +87,8 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
               className={cn(
                 'rounded-full px-3.5 py-1.5 text-[12.5px] transition-colors',
                 tab === key
-                  ? 'bg-gray-900 text-white font-semibold dark:bg-white dark:text-gray-900'
-                  : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium',
+                  ? 'bg-accent text-on-accent font-semibold'
+                  : 'text-muted hover:bg-surface-2 font-medium',
               )}
             >
               {TAB_LABELS[key]} <span className="tabular-nums opacity-70">{counts[key]}</span>
@@ -98,15 +98,15 @@ export function NotificationsPanel({ items, unreadCount, showTabs, onSelect, onM
       )}
 
       {sections.length === 0 ? (
-        <div className="px-5 py-10 text-center text-sm text-gray-400">لا توجد إشعارات</div>
+        <div className="px-5 py-10 text-center text-sm text-muted">لا توجد إشعارات</div>
       ) : (
         <div className="max-h-[60vh] overflow-y-auto">
           {sections.map(({ section, rows }, index) => (
-            <div key={section} className={cn(index > 0 && 'border-t border-gray-100 dark:border-gray-800')}>
-              <div className="px-5 pt-3.5 pb-1.5 text-[11.5px] font-semibold text-gray-400">
+            <div key={section} className={cn(index > 0 && 'border-t border-line')}>
+              <div className="px-5 pt-3.5 pb-1.5 text-[11.5px] font-semibold text-muted">
                 {NOTIFICATION_SECTION_LABELS[section]}
               </div>
-              <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+              <ul className="divide-y divide-line">
                 {rows.map(item => (
                   <li key={item.id}>
                     <NotificationItem item={item} onSelect={onSelect} />

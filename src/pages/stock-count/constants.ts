@@ -12,4 +12,4 @@ export const ITEM_UNIT: Record<StockCountItemType, string> = {
 }
 
 export const FIELD_CLASS =
-  'h-9 w-full px-3 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
+  'h-9 w-full px-3 text-sm rounded-lg border border-line bg-surface text-fg focus:outline-none focus:ring-2 focus:ring-accent'

@@ -16,13 +16,13 @@ export function AnswerRow({ item, draft, onChange }: Props) {
   const error = draft.isCorrect === false && draft.countedQty !== '' ? getDraftError(item, draft) : null
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+    <div className="bg-surface rounded-xl border border-line p-4 space-y-3">
       <div>
-        <p className="text-xs text-gray-500 dark:text-gray-400">{ITEM_TYPE_LABEL[item.item_type]}</p>
-        <p className="text-base font-semibold text-gray-900 dark:text-white mt-0.5">{item.item_name}</p>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+        <p className="text-xs text-muted">{ITEM_TYPE_LABEL[item.item_type]}</p>
+        <p className="text-base font-semibold text-fg mt-0.5">{item.item_name}</p>
+        <p className="text-sm text-muted mt-1">
           العدد في النظام:{' '}
-          <span className="font-bold text-gray-900 dark:text-white">{item.system_qty}</span> {ITEM_UNIT[item.item_type]}
+          <span className="font-bold text-fg">{item.system_qty}</span> {ITEM_UNIT[item.item_type]}
         </p>
       </div>
 
@@ -32,8 +32,8 @@ export function AnswerRow({ item, draft, onChange }: Props) {
           className={cn(
             'h-12 rounded-lg border text-sm font-semibold flex items-center justify-center gap-2 transition-colors',
             draft.isCorrect === true
-              ? 'bg-green-600 border-green-600 text-white'
-              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200',
+              ? 'bg-success border-success text-on-accent'
+              : 'bg-surface border-line text-fg',
           )}>
           <Check size={18} /> صح
         </button>
@@ -42,8 +42,8 @@ export function AnswerRow({ item, draft, onChange }: Props) {
           className={cn(
             'h-12 rounded-lg border text-sm font-semibold flex items-center justify-center gap-2 transition-colors',
             draft.isCorrect === false
-              ? 'bg-red-600 border-red-600 text-white'
-              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200',
+              ? 'bg-danger border-danger text-on-accent'
+              : 'bg-surface border-line text-fg',
           )}>
           <X size={18} /> غلط
         </button>
@@ -51,12 +51,12 @@ export function AnswerRow({ item, draft, onChange }: Props) {
 
       {draft.isCorrect === false && (
         <label className="block">
-          <span className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">العدد الصحيح</span>
+          <span className="block text-xs font-medium text-muted mb-1">العدد الصحيح</span>
           <input type="text" inputMode="numeric" autoComplete="off" value={draft.countedQty}
             onChange={e => onChange({ isCorrect: false, countedQty: e.target.value })}
             placeholder="اكتب العدد الفعلي"
-            className={cn(FIELD_CLASS, 'h-11 text-base', error && 'border-red-500 focus:ring-red-500')} />
-          {error && <span className="block text-xs text-red-600 dark:text-red-400 mt-1">{error}</span>}
+            className={cn(FIELD_CLASS, 'h-11 text-base', error && 'border-danger focus:ring-danger')} />
+          {error && <span className="block text-xs text-danger mt-1">{error}</span>}
         </label>
       )}
     </div>

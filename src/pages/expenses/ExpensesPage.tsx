@@ -63,8 +63,8 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
   const [saving,  setSaving]  = useState(false)
   const [error,   setError]   = useState('')
 
-  const inp = 'h-10 w-full border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all'
-  const lbl = 'text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 block'
+  const inp = 'h-10 w-full border border-line rounded-xl px-3 text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all'
+  const lbl = 'text-xs font-semibold text-muted mb-1 block'
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm(f => ({ ...f, [k]: e.target.value }))
 
@@ -94,19 +94,19 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[90vh]">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
+      <div className="bg-surface rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[90vh]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line flex-shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-              <Receipt size={15} className="text-red-600 dark:text-red-400" />
+            <div className="w-8 h-8 rounded-lg bg-danger/10 flex items-center justify-center">
+              <Receipt size={15} className="text-danger" />
             </div>
-            <p className="text-sm font-bold text-gray-900 dark:text-white">
+            <p className="text-sm font-bold text-fg">
               {expense ? 'تعديل مصروف' : 'إضافة مصروف'}
             </p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+          <button onClick={onClose} className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={15} />
           </button>
         </div>
@@ -134,7 +134,7 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className={lbl + ' mb-0'}>الفئة</label>
-              <button onClick={() => setShowCat(s => !s)} className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+              <button onClick={() => setShowCat(s => !s)} className="text-xs text-accent hover:underline flex items-center gap-1">
                 <Plus size={11} /> فئة جديدة
               </button>
             </div>
@@ -142,7 +142,7 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
               <div className="flex gap-2 mb-2">
                 <input value={newCat} onChange={e => setNewCat(e.target.value)} placeholder="اسم الفئة"
                   className={cn(inp, 'flex-1')} onKeyDown={e => e.key === 'Enter' && void handleAddCategory()} />
-                <button onClick={() => void handleAddCategory()} className="h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+                <button onClick={() => void handleAddCategory()} className="h-10 px-3 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-xs font-semibold transition-colors">
                   إضافة
                 </button>
               </div>
@@ -166,15 +166,15 @@ function ExpenseModal({ expense, onClose }: { expense?: ExpenseView; onClose: ()
               className={cn(inp, 'h-auto py-2 resize-none')} />
           </div>
           {error && (
-            <div className="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2.5 text-sm text-red-700 dark:text-red-400">
+            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-xl px-3 py-2.5 text-sm text-danger">
               <AlertCircle size={14} /> {error}
             </div>
           )}
         </div>
-        <div className="px-5 pb-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
+        <div className="px-5 pb-5 pt-3 border-t border-line flex-shrink-0">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="w-full h-11 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
-            {saving && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            {saving && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             <CheckCircle size={15} />
             {expense ? 'حفظ التعديلات' : 'إضافة المصروف'}
           </button>
@@ -233,21 +233,21 @@ export function ExpensesPage() {
     { label: 'إجمالي المعروض',     value: `${fmt(filteredTotal)} ج`,            color: 'blue'   as const, icon: Wallet,     sub: `${filtered.length} من ${expenses.length}` },
   ]
   const colorMap = {
-    red:    { bg: 'bg-red-50    dark:bg-red-900/20',    ic: 'text-red-500',    bd: 'border-red-100    dark:border-red-900'    },
-    amber:  { bg: 'bg-amber-50  dark:bg-amber-900/20',  ic: 'text-amber-500',  bd: 'border-amber-100  dark:border-amber-900'  },
-    purple: { bg: 'bg-purple-50 dark:bg-purple-900/20', ic: 'text-purple-500', bd: 'border-purple-100 dark:border-purple-900' },
-    blue:   { bg: 'bg-blue-50   dark:bg-blue-900/20',   ic: 'text-blue-500',   bd: 'border-blue-100   dark:border-blue-900'   },
+    red:    { bg: 'bg-danger/10',    ic: 'text-danger',    bd: 'border-danger/30'    },
+    amber:  { bg: 'bg-accent-2/10',  ic: 'text-accent-2-ink',  bd: 'border-accent-2/30'  },
+    purple: { bg: 'bg-accent/10', ic: 'text-accent', bd: 'border-accent/30' },
+    blue:   { bg: 'bg-accent/10',   ic: 'text-accent',   bd: 'border-accent/30'   },
   }
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">إدارة المصروفات</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">تتبع وتسجيل مصروفات المحل</p>
+          <h1 className="text-xl font-bold text-fg">إدارة المصروفات</h1>
+          <p className="text-sm text-muted mt-0.5">تتبع وتسجيل مصروفات المحل</p>
         </div>
         <button onClick={() => setShowModal(true)}
-          className="h-10 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-red-600/20">
+          className="h-10 px-4 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-accent/20">
           <Plus size={16} /> إضافة مصروف
         </button>
       </div>
@@ -256,7 +256,7 @@ export function ExpensesPage() {
         {kpi.map(({ label, value, color, icon, sub }) => {
           const c = colorMap[color]
           return (
-            <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+            <div key={label} className="bg-surface border border-line rounded-xl p-4">
               <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={cn('border', c.bg, c.bd)} iconClass={c.ic} />
             </div>
           )
@@ -264,19 +264,19 @@ export function ExpensesPage() {
       </div>
 
       {(stats?.byCategory.length ?? 0) > 0 && (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">توزيع المصروفات بالفئة</p>
+        <div className="bg-surface border border-line rounded-xl p-5">
+          <p className="text-xs font-bold text-muted uppercase tracking-widest mb-4">توزيع المصروفات بالفئة</p>
           <div className="space-y-3">
             {stats!.byCategory.slice(0, 6).map(c => {
               const pct = stats!.total > 0 ? (c.total / stats!.total) * 100 : 0
               return (
                 <div key={c.category_name}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-semibold text-gray-700 dark:text-gray-300">{c.category_name}</span>
-                    <span className="text-gray-500 dark:text-gray-400">{fmt(c.total)} ج ({pct.toFixed(0)}%)</span>
+                    <span className="font-semibold text-fg">{c.category_name}</span>
+                    <span className="text-muted">{fmt(c.total)} ج ({pct.toFixed(0)}%)</span>
                   </div>
-                  <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-red-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                  <div className="h-2 bg-surface-2 rounded-full overflow-hidden">
+                    <div className="h-full bg-danger rounded-full transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               )
@@ -287,94 +287,94 @@ export function ExpensesPage() {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="بحث في الوصف أو الفئة..."
-            className="h-9 w-full border border-gray-200 dark:border-gray-700 rounded-xl pr-9 pl-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 transition-all" />
+            className="h-9 w-full border border-line rounded-xl pr-9 pl-3 text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent transition-all" />
         </div>
         <div className="relative">
-          <ChevronDown size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <ChevronDown size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <select value={filterCat} onChange={e => setFilterCat(e.target.value)}
-            className="h-9 border border-gray-200 dark:border-gray-700 rounded-xl pr-3 pl-7 text-sm bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500 cursor-pointer appearance-none">
+            className="h-9 border border-line rounded-xl pr-3 pl-7 text-sm bg-surface text-fg focus:outline-none focus:border-accent cursor-pointer appearance-none">
             <option value="">كل الفئات</option>
             {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div className="relative">
-          <ChevronDown size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <ChevronDown size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <select value={filterMonth} onChange={e => setFilterMonth(e.target.value)}
-            className="h-9 border border-gray-200 dark:border-gray-700 rounded-xl pr-3 pl-7 text-sm bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500 cursor-pointer appearance-none">
+            className="h-9 border border-line rounded-xl pr-3 pl-7 text-sm bg-surface text-fg focus:outline-none focus:border-accent cursor-pointer appearance-none">
             <option value="">كل الأشهر</option>
             {months.map(m => <option key={m} value={m}>{m}</option>)}
           </select>
         </div>
         {(search || filterCat || filterMonth) && (
           <button onClick={() => { setSearch(''); setFilterCat(''); setFilterMonth('') }}
-            className="h-9 px-3 rounded-xl border border-gray-200 dark:border-gray-700 text-xs text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-1 transition-colors">
+            className="h-9 px-3 rounded-xl border border-line text-xs text-muted hover:bg-surface-2 flex items-center gap-1 transition-colors">
             <X size={12} /> مسح
           </button>
         )}
       </div>
 
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+              <tr className="bg-surface-2 border-b border-line">
                 {['التاريخ', 'الفئة', 'الوصف', 'المرجع', 'طريقة الدفع', 'المبلغ', ''].map(h => (
-                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                  <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody className="divide-y divide-line">
               {isLoading ? Array.from({ length: 6 }).map((_, i) => (
                 <tr key={i}>{Array.from({ length: 7 }).map((_, j) => (
-                  <td key={j} className="px-4 py-3"><div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" /></td>
+                  <td key={j} className="px-4 py-3"><div className="h-4 bg-surface-2 rounded animate-pulse" /></td>
                 ))}</tr>
               )) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-12 text-center">
-                    <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600">
+                    <div className="flex flex-col items-center gap-2 text-muted">
                       <Receipt size={32} className="opacity-30" />
                       <p className="text-sm font-medium">لا توجد مصروفات</p>
-                      <button onClick={() => setShowModal(true)} className="mt-2 text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                      <button onClick={() => setShowModal(true)} className="mt-2 text-xs text-accent hover:underline">
                         إضافة أول مصروف
                       </button>
                     </div>
                   </td>
                 </tr>
               ) : filtered.map(exp => (
-                <tr key={exp.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                <tr key={exp.id} className="hover:bg-surface-2 transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-muted">
                       {formatDate(exp.expense_date)}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-xs font-semibold">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-danger/10 text-danger text-xs font-semibold">
                       {exp.category_name}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300 max-w-48 truncate">{exp.description ?? '—'}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-gray-400">{exp.reference_number ?? '—'}</td>
+                  <td className="px-4 py-3 text-fg max-w-48 truncate">{exp.description ?? '—'}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-muted">{exp.reference_number ?? '—'}</td>
                   <td className="px-4 py-3">
                     <Badge variant={METHOD_COLORS[exp.payment_method] ?? 'neutral'}>
                       {METHOD_LABELS[exp.payment_method] ?? exp.payment_method}
                     </Badge>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="font-bold text-red-600 dark:text-red-400 whitespace-nowrap">{fmt(exp.amount)} ج</span>
+                    <span className="font-bold text-danger whitespace-nowrap">{fmt(exp.amount)} ج</span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       <button onClick={() => setEditing(exp)}
-                        className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-300 transition-colors">
+                        className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-colors">
                         <Pencil size={13} />
                       </button>
                       <button onClick={() => setConfirmDel(exp)} disabled={deleting === exp.id}
-                        className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-red-600 hover:border-red-300 transition-colors disabled:opacity-50">
+                        className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-danger hover:border-danger/30 transition-colors disabled:opacity-50">
                         {deleting === exp.id
-                          ? <span className="w-3 h-3 border border-red-400/30 border-t-red-500 rounded-full animate-spin" />
+                          ? <span className="w-3 h-3 border border-danger border-t-danger rounded-full animate-spin" />
                           : <Trash2 size={13} />}
                       </button>
                     </div>
@@ -384,11 +384,11 @@ export function ExpensesPage() {
             </tbody>
             {filtered.length > 0 && (
               <tfoot>
-                <tr className="bg-red-50 dark:bg-red-900/10 border-t-2 border-red-200 dark:border-red-800">
-                  <td colSpan={5} className="px-4 py-3 text-xs font-bold text-red-700 dark:text-red-400">
+                <tr className="bg-danger/10 border-t-2 border-danger/30">
+                  <td colSpan={5} className="px-4 py-3 text-xs font-bold text-danger">
                     إجمالي المعروض ({filtered.length} مصروف)
                   </td>
-                  <td className="px-4 py-3 text-sm font-bold text-red-600 dark:text-red-400 whitespace-nowrap">{fmt(filteredTotal)} ج</td>
+                  <td className="px-4 py-3 text-sm font-bold text-danger whitespace-nowrap">{fmt(filteredTotal)} ج</td>
                   <td />
                 </tr>
               </tfoot>

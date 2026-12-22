@@ -245,28 +245,28 @@ export function AddDeviceInlineForm({
     }
   }
 
-  const inp = 'h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const inp = 'h-9 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
 
   return (
-    <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-3">
-      <p className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-widest">إضافة جهاز جديد</p>
+    <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 space-y-3">
+      <p className="text-xs font-bold text-accent uppercase tracking-widest">إضافة جهاز جديد</p>
 
       {notSaid.length > 0 && (
-        <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">ما اتقالش: {notSaid.join('، ')}</p>
+        <p className="text-xs font-semibold text-accent-2-ink">ما اتقالش: {notSaid.join('، ')}</p>
       )}
 
       {newModel && !form.model_id && !declined && (
-        <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 rounded-lg p-3 space-y-2">
-          <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+        <div className="border border-accent-2/30 bg-accent-2/10 rounded-lg p-3 space-y-2">
+          <p className="text-sm font-semibold text-accent-2-ink">
             الموديل «<bdi>{newModel.model}</bdi>» ماركة «<bdi>{newModel.brand}</bdi>» مش موجود. تضيفه؟
           </p>
           <div className="flex gap-2">
             <button type="button" onClick={() => void confirmNewModel()} disabled={addingModel}
-              className="h-8 px-4 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-50">
+              className="h-8 px-4 text-xs font-semibold rounded-lg bg-accent-2 hover:bg-accent-2/90 text-on-accent-2 disabled:opacity-50">
               {addingModel ? '...' : 'تأكيد الإضافة'}
             </button>
             <button type="button" onClick={() => setDeclined(true)} disabled={addingModel}
-              className="h-8 px-4 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+              className="h-8 px-4 text-xs font-medium rounded-lg border border-line bg-surface text-muted">
               لا
             </button>
           </div>
@@ -276,9 +276,9 @@ export function AddDeviceInlineForm({
       {/* Brand */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الماركة *</label>
+          <label className="text-xs font-semibold text-muted">الماركة *</label>
           <button type="button" onClick={() => { setShowNewBrand(v => !v); setShowNewModel(false) }}
-            className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5">
+            className="text-xs text-accent hover:underline flex items-center gap-0.5">
             <Plus size={11} /> ماركة جديدة
           </button>
         </div>
@@ -288,11 +288,11 @@ export function AddDeviceInlineForm({
               placeholder="اسم الماركة..." className={inp}
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleAddBrand() } }} />
             <button type="button" onClick={() => void handleAddBrand()} disabled={createBrand.isPending}
-              className="h-9 px-3 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap flex-shrink-0">
+              className="h-9 px-3 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 whitespace-nowrap flex-shrink-0">
               {createBrand.isPending ? '...' : 'إضافة'}
             </button>
             <button type="button" onClick={() => setShowNewBrand(false)}
-              className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 flex-shrink-0">
+              className="h-9 w-9 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted flex-shrink-0">
               <X size={13} />
             </button>
           </div>
@@ -307,10 +307,10 @@ export function AddDeviceInlineForm({
       {/* Model */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الموديل *</label>
+          <label className="text-xs font-semibold text-muted">الموديل *</label>
           {form.brand_id && (
             <button type="button" onClick={() => { setShowNewModel(v => !v); setShowNewBrand(false) }}
-              className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5">
+              className="text-xs text-accent hover:underline flex items-center gap-0.5">
               <Plus size={11} /> موديل جديد
             </button>
           )}
@@ -321,11 +321,11 @@ export function AddDeviceInlineForm({
               placeholder="اسم الموديل..." className={inp}
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleAddModel() } }} />
             <button type="button" onClick={() => void handleAddModel()} disabled={createModel.isPending}
-              className="h-9 px-3 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap flex-shrink-0">
+              className="h-9 px-3 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 whitespace-nowrap flex-shrink-0">
               {createModel.isPending ? '...' : 'إضافة'}
             </button>
             <button type="button" onClick={() => setShowNewModel(false)}
-              className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 flex-shrink-0">
+              className="h-9 w-9 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted flex-shrink-0">
               <X size={13} />
             </button>
           </div>
@@ -339,8 +339,8 @@ export function AddDeviceInlineForm({
 
       {/* IMEI — حقل سكان واحد + زر كاميرا */}
       <div className="flex flex-col gap-1">
-        <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">
-          IMEI * <span className="text-gray-400 dark:text-gray-500 font-normal">(سكان الأول ثم الثاني)</span>
+        <label className="text-xs font-semibold text-muted">
+          IMEI * <span className="text-muted font-normal">(سكان الأول ثم الثاني)</span>
         </label>
         {/* IMEI 1 */}
         <div className="flex gap-2">
@@ -365,7 +365,7 @@ export function AddDeviceInlineForm({
             type="button"
             onClick={() => openCamera(1)}
             title="سكان بالكاميرا"
-            className="h-9 w-9 flex-shrink-0 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:border-blue-400 transition-colors"
+            className="h-9 w-9 flex-shrink-0 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:text-accent hover:border-accent transition-colors"
           >
             <Camera size={15} />
           </button>
@@ -388,14 +388,14 @@ export function AddDeviceInlineForm({
               type="button"
               onClick={() => openCamera(2)}
               title="سكان بالكاميرا"
-              className="h-9 w-9 flex-shrink-0 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:border-blue-400 transition-colors"
+              className="h-9 w-9 flex-shrink-0 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:text-accent hover:border-accent transition-colors"
             >
               <Camera size={15} />
             </button>
           </div>
         )}
         {previousSale && (
-          <p className="text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2 flex items-start gap-1.5">
+          <p className="text-xs text-accent-2-ink bg-accent-2/10 border border-accent-2/30 rounded-lg px-3 py-2 flex items-start gap-1.5">
             <Info size={13} className="flex-shrink-0 mt-0.5" />
             <span>
               الجهاز ده كان مباع من عندنا قبل كده
@@ -440,14 +440,14 @@ export function AddDeviceInlineForm({
       {/* Storage + Color + Condition */}
       <div className="grid grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">التخزين</label>
+          <label className="text-xs font-semibold text-muted">التخزين</label>
           <select value={form.storage} onChange={e => set('storage', e.target.value)} className={inp + ' cursor-pointer'}>
             <option value="">—</option>
             {STORAGES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">اللون</label>
+          <label className="text-xs font-semibold text-muted">اللون</label>
           <ColorInput
             value={form.color}
             onChange={v => set('color', v)}
@@ -458,7 +458,7 @@ export function AddDeviceInlineForm({
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الحالة</label>
+          <label className="text-xs font-semibold text-muted">الحالة</label>
           <select value={form.condition} onChange={e => set('condition', e.target.value)} className={inp + ' cursor-pointer'}>
             {CONDITIONS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
@@ -467,8 +467,8 @@ export function AddDeviceInlineForm({
 
       {/* Battery Health */}
       <div className="flex flex-col gap-1">
-        <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">
-          البطارية (%) <span className="text-gray-400 font-normal">اختياري</span>
+        <label className="text-xs font-semibold text-muted">
+          البطارية (%) <span className="text-muted font-normal">اختياري</span>
         </label>
         <div className="flex items-center gap-3">
           <input
@@ -485,18 +485,18 @@ export function AddDeviceInlineForm({
           />
           {form.battery_health && (
             <div className="flex items-center gap-2 flex-1">
-              <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+              <div className="flex-1 h-2 bg-surface-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    Number(form.battery_health) >= 80 ? 'bg-green-500' :
-                    Number(form.battery_health) >= 50 ? 'bg-amber-500' : 'bg-red-500'
+                    Number(form.battery_health) >= 80 ? 'bg-success' :
+                    Number(form.battery_health) >= 50 ? 'bg-accent-2' : 'bg-danger'
                   }`}
                   style={{ width: `${form.battery_health}%` }}
                 />
               </div>
               <span className={`text-xs font-bold ${
-                Number(form.battery_health) >= 80 ? 'text-green-600 dark:text-green-400' :
-                Number(form.battery_health) >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'
+                Number(form.battery_health) >= 80 ? 'text-success' :
+                Number(form.battery_health) >= 50 ? 'text-accent-2-ink' : 'text-danger'
               }`}>
                 {form.battery_health}%
               </span>
@@ -508,36 +508,36 @@ export function AddDeviceInlineForm({
       {/* Cost + Selling + Warranty */}
       <div className="grid grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر الشراء * (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر الشراء * (ج)</label>
           <input type="number" min="0" step="0.01" value={form.cost_price}
             onChange={e => set('cost_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر البيع (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر البيع (ج)</label>
           <input type="number" min="0" step="0.01" value={form.selling_price}
             onChange={e => set('selling_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الضمان (شهر)</label>
+          <label className="text-xs font-semibold text-muted">الضمان (شهر)</label>
           <input type="number" min="0" value={form.warranty_months}
             onChange={e => set('warranty_months', e.target.value)} className={inp} />
         </div>
       </div>
 
       {error && (
-        <p className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1">
+        <p className="text-xs text-danger flex items-center gap-1">
           <AlertCircle size={12} /> {error}
         </p>
       )}
 
       <div className="flex gap-2 justify-end pt-1">
         <button type="button" onClick={onCancel}
-          className="h-8 px-3 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+          className="h-8 px-3 text-xs font-medium rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 transition-colors">
           إلغاء
         </button>
         <button type="button" onClick={() => void handleAdd()} disabled={saving}
-          className="h-8 px-4 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-1.5">
-          {saving && <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+          className="h-8 px-4 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-1.5">
+          {saving && <span className="w-3 h-3 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
           <Plus size={12} /> إضافة الجهاز
         </button>
       </div>

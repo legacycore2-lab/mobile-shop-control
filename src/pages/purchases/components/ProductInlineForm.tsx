@@ -103,24 +103,24 @@ export function AddProductInlineForm({
     }
   }
 
-  const inp = 'h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/10 transition-all w-full'
+  const inp = 'h-9 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-success focus:ring-2 focus:ring-success/10 transition-all w-full'
 
   return (
-    <div className="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 rounded-xl p-4 space-y-3">
-      <p className="text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-widest">إضافة منتج جديد</p>
+    <div className="bg-success/10 border border-success/30 rounded-xl p-4 space-y-3">
+      <p className="text-xs font-bold text-success uppercase tracking-widest">إضافة منتج جديد</p>
 
       {/* Name + Category */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">اسم المنتج *</label>
+          <label className="text-xs font-semibold text-muted">اسم المنتج *</label>
           <input value={form.name} onChange={e => set('name', e.target.value)}
             placeholder="كفر سيليكون..." className={inp} />
         </div>
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">التصنيف *</label>
+            <label className="text-xs font-semibold text-muted">التصنيف *</label>
             <button type="button" onClick={() => setShowNewCat(v => !v)}
-              className="text-xs text-green-600 dark:text-green-400 hover:underline flex items-center gap-0.5">
+              className="text-xs text-success hover:underline flex items-center gap-0.5">
               <Plus size={11} /> تصنيف جديد
             </button>
           </div>
@@ -130,11 +130,11 @@ export function AddProductInlineForm({
                 placeholder="اسم التصنيف..." className={inp}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void handleAddCategory() } }} />
               <button type="button" onClick={() => void handleAddCategory()} disabled={createCategory.isPending}
-                className="h-9 px-2.5 text-xs font-semibold rounded-lg bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 whitespace-nowrap flex-shrink-0">
+                className="h-9 px-2.5 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent disabled:opacity-50 whitespace-nowrap flex-shrink-0">
                 {createCategory.isPending ? '...' : 'إضافة'}
               </button>
               <button type="button" onClick={() => setShowNewCat(false)}
-                className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 flex-shrink-0">
+                className="h-9 w-9 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted flex-shrink-0">
                 <X size={13} />
               </button>
             </div>
@@ -150,12 +150,12 @@ export function AddProductInlineForm({
       {/* SKU + Barcode */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">SKU</label>
+          <label className="text-xs font-semibold text-muted">SKU</label>
           <input value={form.sku} onChange={e => set('sku', e.target.value)}
             placeholder="اختياري" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">باركود</label>
+          <label className="text-xs font-semibold text-muted">باركود</label>
           <input value={form.barcode} onChange={e => set('barcode', e.target.value)}
             placeholder="اختياري" className={inp} />
         </div>
@@ -164,17 +164,17 @@ export function AddProductInlineForm({
       {/* Cost + Selling + Unit */}
       <div className="grid grid-cols-3 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر الشراء * (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر الشراء * (ج)</label>
           <input type="number" min="0" step="0.01" value={form.cost_price}
             onChange={e => set('cost_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">سعر البيع (ج)</label>
+          <label className="text-xs font-semibold text-muted">سعر البيع (ج)</label>
           <input type="number" min="0" step="0.01" value={form.selling_price}
             onChange={e => set('selling_price', e.target.value)} placeholder="0.00" className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الوحدة</label>
+          <label className="text-xs font-semibold text-muted">الوحدة</label>
           <select value={form.unit} onChange={e => set('unit', e.target.value)} className={inp + ' cursor-pointer'}>
             {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
           </select>
@@ -184,31 +184,31 @@ export function AddProductInlineForm({
       {/* Qty + Reorder */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">الكمية المشتراة</label>
+          <label className="text-xs font-semibold text-muted">الكمية المشتراة</label>
           <input type="number" min="1" value={form.stock_qty}
             onChange={e => set('stock_qty', e.target.value)} className={inp} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">حد إعادة الطلب</label>
+          <label className="text-xs font-semibold text-muted">حد إعادة الطلب</label>
           <input type="number" min="0" value={form.reorder_level}
             onChange={e => set('reorder_level', e.target.value)} className={inp} />
         </div>
       </div>
 
       {error && (
-        <p className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1">
+        <p className="text-xs text-danger flex items-center gap-1">
           <AlertCircle size={12} /> {error}
         </p>
       )}
 
       <div className="flex gap-2 justify-end pt-1">
         <button type="button" onClick={onCancel}
-          className="h-8 px-3 text-xs font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+          className="h-8 px-3 text-xs font-medium rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 transition-colors">
           إلغاء
         </button>
         <button type="button" onClick={() => void handleAdd()} disabled={saving}
-          className="h-8 px-4 text-xs font-semibold rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors disabled:opacity-50 flex items-center gap-1.5">
-          {saving && <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+          className="h-8 px-4 text-xs font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-1.5">
+          {saving && <span className="w-3 h-3 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
           <Plus size={12} /> إضافة المنتج
         </button>
       </div>

@@ -51,23 +51,23 @@ export function VoiceDebts() {
   return (
     <div className="space-y-2">
       <button type="button" onClick={toggle}
-        className={cn('flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-white',
-          calling ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-700 hover:bg-emerald-800')}>
+        className={cn('flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-on-accent',
+          calling ? 'bg-danger hover:bg-danger/90' : 'bg-accent hover:bg-accent/90')}>
         {calling ? <PhoneOff size={16} /> : <Mic size={16} />}
         {call.state === 'mic' ? 'بيفتح المايك...' : call.state === 'connecting' ? 'بيتصل...' : calling ? 'إنهاء المكالمة' : 'إضافة بالصوت'}
       </button>
       {call.state === 'mic' && (
-        <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
+        <p role="status" className="text-sm text-accent-2-ink">
           لو المتصفح طلب إذن المايك، دوس «سماح» عشان نبدأ.
         </p>
       )}
       {call.state === 'on' && (
-        <p role="status" className="text-sm text-emerald-700 dark:text-emerald-300">
+        <p role="status" className="text-sm text-success">
           سامعك.{call.heard && ` «${call.heard}»`}
         </p>
       )}
-      {calling && call.reply && <p className="text-sm text-gray-700 dark:text-gray-300">{call.reply}</p>}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {calling && call.reply && <p className="text-sm text-fg">{call.reply}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       {drafts.map(d => (
         <VoiceDebtCard key={d.key} draft={d} disabled={calling || save.isPending}
           onChange={next => setDrafts(old => old.map(x => x.key === d.key ? { ...x, ...next } : x))}

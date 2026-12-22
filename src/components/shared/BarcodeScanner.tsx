@@ -176,10 +176,10 @@ function CameraScanner({ divId, onScan, onError }: {
   }, [divId, onScan, onError])
 
   return (
-    <div className="relative rounded-xl overflow-hidden bg-black min-h-48">
+    <div className="relative rounded-xl overflow-hidden bg-scrim min-h-48">
       <div id={divId} className="w-full" />
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-        <div className="border-2 border-blue-400 rounded-xl w-56 h-36 opacity-70" />
+        <div className="border-2 border-accent rounded-xl w-56 h-36 opacity-70" />
       </div>
     </div>
   )
@@ -220,32 +220,32 @@ export function BarcodeScanner({
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 bg-scrim/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="bg-white dark:bg-gray-900 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-surface w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-2">
-            <ScanLine size={18} className="text-blue-600 dark:text-blue-400" />
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">{title}</h2>
+            <ScanLine size={18} className="text-accent" />
+            <h2 className="text-base font-bold text-fg">{title}</h2>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={16} />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-100 dark:border-gray-800">
+        <div className="flex border-b border-line">
           {([['camera', Camera, 'كاميرا'], ['usb', Usb, 'جهاز USB']] as const).map(([key, Icon, label]) => (
             <button key={key} onClick={() => { setMode(key); setError('') }}
               className={cn(
                 'flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors',
                 mode === key
-                  ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700',
+                  ? 'text-accent border-b-2 border-accent'
+                  : 'text-muted hover:text-fg',
               )}>
               <Icon size={15} /> {label}
             </button>
@@ -259,26 +259,26 @@ export function BarcodeScanner({
           )}
 
           {mode === 'usb' && (
-            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 text-center space-y-3">
-              <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center mx-auto">
-                <Usb size={24} className="text-blue-600 dark:text-blue-400" />
+            <div className="bg-accent/10 border border-accent/30 rounded-xl p-6 text-center space-y-3">
+              <div className="w-14 h-14 bg-accent/15 rounded-full flex items-center justify-center mx-auto">
+                <Usb size={24} className="text-accent" />
               </div>
-              <p className="text-sm font-bold text-blue-800 dark:text-blue-200">جهاز القارئ جاهز</p>
-              <p className="text-xs text-blue-600 dark:text-blue-400">اضغط زناد الجهاز على أي باركود</p>
+              <p className="text-sm font-bold text-accent">جهاز القارئ جاهز</p>
+              <p className="text-xs text-accent">اضغط زناد الجهاز على أي باركود</p>
             </div>
           )}
 
           {lastScan && (
-            <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-4 py-2.5 flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0" />
-              <p className="text-sm text-green-700 dark:text-green-400 font-mono truncate">{lastScan}</p>
+            <div className="bg-success/10 border border-success/30 rounded-lg px-4 py-2.5 flex items-center gap-2">
+              <div className="w-2 h-2 bg-success rounded-full animate-pulse flex-shrink-0" />
+              <p className="text-sm text-success font-mono truncate">{lastScan}</p>
             </div>
           )}
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 flex items-center gap-2">
-              <AlertCircle size={14} className="text-red-600 flex-shrink-0" />
-              <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
+            <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 flex items-center gap-2">
+              <AlertCircle size={14} className="text-danger flex-shrink-0" />
+              <p className="text-sm text-danger">{error}</p>
             </div>
           )}
 
@@ -288,10 +288,10 @@ export function BarcodeScanner({
               onChange={e => setManual(e.target.value)}
               placeholder={placeholder ?? 'أو أدخل الكود يدوياً...'}
               dir="ltr"
-              className="flex-1 h-9 px-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all font-mono"
+              className="flex-1 h-9 px-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all font-mono"
             />
             <button type="submit" disabled={!manual.trim()}
-              className="h-9 px-4 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-40">
+              className="h-9 px-4 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-40">
               إدخال
             </button>
           </form>

@@ -35,8 +35,8 @@ export function DailyClosePage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">إقفال اليوم</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{formatDateWithDay(date)}</p>
+          <h1 className="text-xl font-bold text-fg">إقفال اليوم</h1>
+          <p className="text-sm text-muted mt-0.5">{formatDateWithDay(date)}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -46,7 +46,7 @@ export function DailyClosePage() {
             value={date}
             max={todayKey()}
             required onChange={setDate}
-            className="h-8 px-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+            className="h-8 px-2 text-sm rounded-lg border border-line bg-surface text-fg"
           />
           <Button size="sm" variant="secondary" icon={<ChevronLeft size={14} />}
             disabled={isToday} onClick={() => setDate(d => shiftDateKey(d, 1))} aria-label="اليوم التالي" />
@@ -71,7 +71,7 @@ export function DailyClosePage() {
       {isLoading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           {[0, 1, 2, 3].map(i => (
-            <div key={i} className="h-[74px] rounded-xl bg-gray-100 dark:bg-gray-800 animate-pulse" />
+            <div key={i} className="h-[74px] rounded-xl bg-surface-2 animate-pulse" />
           ))}
         </div>
       )}
@@ -79,8 +79,8 @@ export function DailyClosePage() {
       {isError && (
         <Card>
           <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <AlertCircle size={28} className="text-red-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">تعذّر تحميل بيانات الإقفال</p>
+            <AlertCircle size={28} className="text-danger" />
+            <p className="text-sm text-muted">تعذّر تحميل بيانات الإقفال</p>
             <Button size="sm" variant="secondary" onClick={() => void refetch()}>إعادة المحاولة</Button>
           </div>
         </Card>

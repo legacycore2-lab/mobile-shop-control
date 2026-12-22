@@ -7,13 +7,13 @@ export function CompareModal({ entries, onClose }: { entries: CatalogEntry[]; on
   const labels = entries[0]?.specs.map(s => s.label) ?? []
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center sm:p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-end sm:items-center justify-center sm:p-4"
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div dir="rtl" className="bg-white dark:bg-gray-900 w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-auto">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-gray-800">
-          <h2 className="font-bold text-gray-900 dark:text-white">مقارنة الموبايلات</h2>
+      <div dir="rtl" className="bg-surface w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-auto">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
+          <h2 className="font-bold text-fg">مقارنة الموبايلات</h2>
           <button onClick={onClose} aria-label="إغلاق"
-            className="w-8 h-8 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center text-gray-500">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted">
             <X size={14} />
           </button>
         </div>
@@ -27,23 +27,23 @@ export function CompareModal({ entries, onClose }: { entries: CatalogEntry[]; on
                   <div className="h-24 flex items-center justify-center mb-2">
                     {e.image && <img src={e.image} alt="" className="max-h-full max-w-full object-contain" />}
                   </div>
-                  <p className="font-semibold text-gray-900 dark:text-white">{e.title}</p>
+                  <p className="font-semibold text-fg">{e.title}</p>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            <tr className="border-t border-slate-100 dark:border-gray-800">
-              <td className="px-4 py-3 text-slate-500 dark:text-gray-400">السعر</td>
+            <tr className="border-t border-line">
+              <td className="px-4 py-3 text-muted">السعر</td>
               {entries.map(e => (
-                <td key={e.key} className="px-4 py-3 text-center font-bold text-gray-900 dark:text-white">{fmt(e.price)} ج</td>
+                <td key={e.key} className="px-4 py-3 text-center font-bold text-fg">{fmt(e.price)} ج</td>
               ))}
             </tr>
             {labels.map((label, i) => (
-              <tr key={label} className="border-t border-slate-100 dark:border-gray-800">
-                <td className="px-4 py-3 text-slate-500 dark:text-gray-400">{label}</td>
+              <tr key={label} className="border-t border-line">
+                <td className="px-4 py-3 text-muted">{label}</td>
                 {entries.map(e => (
-                  <td key={e.key} className="px-4 py-3 text-center text-gray-900 dark:text-white">{e.specs[i]?.value ?? '—'}</td>
+                  <td key={e.key} className="px-4 py-3 text-center text-fg">{e.specs[i]?.value ?? '—'}</td>
                 ))}
               </tr>
             ))}

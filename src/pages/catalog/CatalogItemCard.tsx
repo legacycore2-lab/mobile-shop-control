@@ -29,16 +29,16 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
 
   return (
     <div className={cn(
-      'bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-3 shadow-[0_2px_10px_rgba(15,37,82,.04)] hover:shadow-[0_8px_24px_rgba(15,37,82,.10)] transition-shadow',
+      'bg-surface border border-line rounded-2xl p-3 sm:p-4 flex flex-col gap-3 shadow-[0_2px_10px_var(--border)] hover:shadow-[0_8px_24px_var(--border)] transition-shadow',
       soldOut && 'opacity-70',
     )}>
       <div className="flex items-start justify-between min-h-7">
         <div className="flex flex-col items-start gap-1">
           {soldOut
-            ? <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">نفد</span>
+            ? <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-danger/15 text-danger">نفد</span>
             : entry.condition && <ConditionBadge condition={entry.condition} />}
           {entry.oldPrice !== null && !soldOut && (
-            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-red-500 text-white">
+            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-danger text-on-accent">
               عرض −{catalogService.discountPercent(entry.price, entry.oldPrice)}%
             </span>
           )}
@@ -47,8 +47,8 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
           onClick={favorite.onToggle}
           aria-label="المفضلة"
           aria-pressed={favorite.active}
-          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-gray-800">
-          <Heart size={17} className={favorite.active ? 'fill-red-500 text-red-500' : 'text-slate-400'} />
+          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-2">
+          <Heart size={17} className={favorite.active ? 'fill-danger text-danger' : 'text-muted'} />
         </button>
       </div>
 
@@ -56,14 +56,14 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
         {entry.image
           ? <img src={entry.image} alt={entry.title} loading="lazy"
               className={cn('max-h-full max-w-full object-contain transition-opacity duration-200', entry.image2 && 'group-hover:opacity-0')} />
-          : <Icon size={56} strokeWidth={1.2} className="text-slate-300 dark:text-gray-600" />}
+          : <Icon size={56} strokeWidth={1.2} className="text-muted" />}
         {entry.image && entry.image2 && (
           <>
             <img src={entry.image2} alt="" loading="lazy" aria-hidden="true"
               className="absolute inset-0 m-auto max-h-full max-w-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
             <span aria-hidden="true" className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F2552] group-hover:bg-slate-300" />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-[#0F2552]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:bg-muted" />
+              <span className="w-1.5 h-1.5 rounded-full bg-muted group-hover:bg-accent" />
             </span>
           </>
         )}
@@ -74,8 +74,8 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
             className={cn(
               'absolute bottom-0 right-0 h-7 px-2.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 border transition-colors disabled:opacity-40 disabled:cursor-not-allowed',
               compare.active
-                ? 'bg-[#0F2552] text-white border-[#0F2552]'
-                : 'bg-white dark:bg-gray-900 text-slate-600 dark:text-gray-300 border-slate-200 dark:border-gray-700',
+                ? 'bg-accent text-on-accent border-accent'
+                : 'bg-surface text-muted border-line',
             )}>
             <GitCompareArrows size={13} /> {compare.active ? 'في المقارنة' : 'قارن'}
           </button>
@@ -83,12 +83,12 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
       </div>
 
       <div onClick={onOpen} className="cursor-pointer text-center space-y-1">
-        <p dir="auto" className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">{entry.title}</p>
+        <p dir="auto" className="text-sm sm:text-base font-bold text-fg leading-snug">{entry.title}</p>
         {specLine
-          ? <p dir="ltr" className="text-[11px] sm:text-xs text-slate-500 dark:text-gray-400 truncate">{specLine}</p>
-          : <p className="text-xs text-slate-500 dark:text-gray-400">{entry.subtitle}</p>}
+          ? <p dir="ltr" className="text-[11px] sm:text-xs text-muted truncate">{specLine}</p>
+          : <p className="text-xs text-muted">{entry.subtitle}</p>}
         {entry.note && (
-          <p dir="auto" className="text-[11px] sm:text-xs text-amber-700 dark:text-amber-400 line-clamp-2 break-words">
+          <p dir="auto" className="text-[11px] sm:text-xs text-accent-2-ink line-clamp-2 break-words">
             {entry.note}
           </p>
         )}
@@ -96,16 +96,16 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
 
       <div className="text-center mt-auto">
         {entry.oldPrice !== null && (
-          <p className="text-xs text-slate-400 line-through">{fmtPriceAr(entry.oldPrice)}</p>
+          <p className="text-xs text-muted line-through">{fmtPriceAr(entry.oldPrice)}</p>
         )}
-        <p className="text-lg sm:text-xl font-extrabold text-[#0F2552] dark:text-white">{fmtPriceAr(entry.price)}</p>
+        <p className="text-lg sm:text-xl font-extrabold text-accent">{fmtPriceAr(entry.price)}</p>
         {installmentFrom !== null && (
-          <p className="text-[11px] sm:text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
+          <p className="text-[11px] sm:text-xs font-semibold text-success mt-0.5">
             قسّط من {fmtPriceAr(installmentFrom)} / شهر
           </p>
         )}
         {entry.kind === 'device' && entry.maxQty > 1 && (
-          <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">متاح {entry.maxQty} قطع</p>
+          <p className="text-xs text-muted mt-0.5">متاح {entry.maxQty} قطع</p>
         )}
       </div>
 
@@ -115,10 +115,10 @@ export function CatalogItemCard({ entry, inCartQty, installmentFrom, onAdd, onOp
         className={cn(
           'h-11 w-full rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors disabled:cursor-not-allowed',
           soldOut
-            ? 'bg-slate-200 dark:bg-gray-800 text-slate-400'
+            ? 'bg-surface-2 text-muted'
             : inCartQty > 0
-              ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 disabled:opacity-80'
-              : 'bg-[#0F2552] hover:bg-[#0B1B3F] text-white',
+              ? 'bg-success/10 text-success border border-success/30 disabled:opacity-80'
+              : 'bg-accent hover:bg-accent/90 text-on-accent',
         )}
       >
         {soldOut

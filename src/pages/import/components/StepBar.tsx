@@ -19,16 +19,16 @@ export function StepBar({ step }: { step: ImportStep }) {
           <div className={cn(
             'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all',
             i <= idx
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500',
+              ? 'bg-accent text-on-accent'
+              : 'bg-surface-2 text-muted',
           )}>
-            <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
+            <span className="w-4 h-4 rounded-full bg-on-accent/20 flex items-center justify-center text-[10px]">
               {i < idx ? '✓' : i + 1}
             </span>
             {s.label}
           </div>
           {i < STEPS.length - 1 && (
-            <div className={cn('w-6 h-0.5 mx-0.5', i < idx ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700')} />
+            <div className={cn('w-6 h-0.5 mx-0.5', i < idx ? 'bg-accent' : 'bg-surface-2')} />
           )}
         </div>
       ))}

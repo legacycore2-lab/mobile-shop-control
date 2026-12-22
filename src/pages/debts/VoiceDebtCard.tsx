@@ -18,8 +18,8 @@ export function VoiceDebtCard({ draft, disabled, onChange, onSave, onRemove }: V
   const ready = Boolean(direction && form.party_name.trim() && Number(form.amount) > 0)
 
   return (
-    <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-900/10">
-      <p className="text-xs font-bold text-amber-700 dark:text-amber-400">راجع قبل الحفظ</p>
+    <div className="space-y-2 rounded-xl border border-accent-2/30 bg-accent-2/10 p-3">
+      <p className="text-xs font-bold text-accent-2-ink">راجع قبل الحفظ</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
         <select aria-label="النوع" className={INPUT_CLS} value={direction}
           onChange={e => onChange({ direction: e.target.value as DebtDirection | '' })}>
@@ -35,11 +35,11 @@ export function VoiceDebtCard({ draft, disabled, onChange, onSave, onRemove }: V
       </div>
       <div className="flex gap-2">
         <button type="button" onClick={onSave} disabled={disabled || !ready}
-          className="h-9 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white disabled:opacity-50">
+          className="h-9 rounded-lg bg-success px-4 text-sm font-semibold text-on-accent disabled:opacity-50">
           حفظ
         </button>
         <button type="button" onClick={onRemove} disabled={disabled}
-          className="h-9 rounded-lg border border-gray-300 px-4 text-sm text-gray-600 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300">
+          className="h-9 rounded-lg border border-line px-4 text-sm text-muted disabled:opacity-50">
           إلغاء
         </button>
       </div>

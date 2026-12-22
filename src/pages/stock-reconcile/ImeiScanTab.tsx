@@ -90,10 +90,10 @@ export function ImeiScanTab({ devices, isLoading, isError, error, scope }: Props
   }
 
   const kpis = [
-    { label: 'مسجلة في المخزون',     value: inStockCount,              color: 'text-blue-600 dark:text-blue-400' },
-    { label: 'اتمسحت (موجودة)',      value: result.matched.length,     color: 'text-green-600 dark:text-green-400' },
-    { label: 'ناقصة (مش اتمسحت)',    value: result.missing.length,     color: 'text-red-600 dark:text-red-400' },
-    { label: 'حالة تانية / مش معروفة', value: result.otherStatus.length + result.unknown.length, color: 'text-amber-600 dark:text-amber-400' },
+    { label: 'مسجلة في المخزون',     value: inStockCount,              color: 'text-accent' },
+    { label: 'اتمسحت (موجودة)',      value: result.matched.length,     color: 'text-success' },
+    { label: 'ناقصة (مش اتمسحت)',    value: result.missing.length,     color: 'text-danger' },
+    { label: 'حالة تانية / مش معروفة', value: result.otherStatus.length + result.unknown.length, color: 'text-accent-2-ink' },
   ]
 
   return (
@@ -101,13 +101,13 @@ export function ImeiScanTab({ devices, isLoading, isError, error, scope }: Props
       <ScanPanel scannedCount={codes.length} feedback={feedback} disabled={isLoading || isError}
         onAdd={handleAdd} onClear={() => setConfirmClear(true)} />
 
-      {isError && <p className="text-sm text-red-600 dark:text-red-400">{friendlyDbError(error)}</p>}
+      {isError && <p className="text-sm text-danger">{friendlyDbError(error)}</p>}
 
       {!isLoading && !isError && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {kpis.map(k => (
-            <div key={k.label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{k.label}</p>
+            <div key={k.label} className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-muted mb-1">{k.label}</p>
               <p className={cn('text-2xl font-bold', k.color)}>{k.value}</p>
             </div>
           ))}
@@ -128,7 +128,7 @@ export function ImeiScanTab({ devices, isLoading, isError, error, scope }: Props
             }
           >
             {result.missing.length === 0
-              ? <p className="px-4 pb-4 text-sm text-green-600 dark:text-green-400">كل أجهزة المخزون اتمسحت — مفيش ناقص</p>
+              ? <p className="px-4 pb-4 text-sm text-success">كل أجهزة المخزون اتمسحت — مفيش ناقص</p>
               : <DeviceTable devices={result.missing} showCost={vis.cost} onSell={onSell} />}
           </ResultSection>
 
@@ -150,7 +150,7 @@ export function ImeiScanTab({ devices, isLoading, isError, error, scope }: Props
             >
               <div className="px-4 pb-4 flex flex-wrap gap-2">
                 {result.unknown.map(c => (
-                  <span key={c} className="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-mono text-xs">{c}</span>
+                  <span key={c} className="px-2.5 py-1 rounded-lg bg-danger/10 text-danger font-mono text-xs">{c}</span>
                 ))}
               </div>
             </ResultSection>

@@ -77,11 +77,11 @@ export function PurchasesPage() {
 
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">المشتريات</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">فواتير الشراء من الموردين</p>
+          <h1 className="text-xl font-bold text-fg">المشتريات</h1>
+          <p className="text-sm text-muted mt-0.5">فواتير الشراء من الموردين</p>
         </div>
         <button onClick={() => setShowCreate(true)}
-          className="h-9 px-4 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-2">
+          className="h-9 px-4 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center gap-2">
           <Plus size={14} /> فاتورة جديدة
         </button>
       </div>
@@ -90,33 +90,33 @@ export function PurchasesPage() {
         {STATS.filter(s => vis.cost || (s.label !== 'إجمالي المشتريات' && s.label !== 'المتبقي (مديونية)')).map(s => <StatCard key={s.label} {...s} />)}
       </div>
 
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap">
+      <div className="bg-surface border border-line rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           <input value={search} onChange={e => { setSearch(e.target.value); setPage(1) }}
             placeholder="بحث برقم الفاتورة أو المورد أو المستلم..."
-            className="w-full h-9 pr-9 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+            className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
         </div>
         <div className="flex gap-1.5 flex-wrap">
           {FILTER_TABS.map(({ value, label }) => (
             <button key={value} onClick={() => { setFilter(value); setPage(1) }}
               className={cn('h-8 px-3 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap',
                 filter === value
-                  ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400'
-                  : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700')}>
+                  ? 'bg-accent/10 border-accent/30 text-accent'
+                  : 'bg-surface-2 border-line text-muted hover:bg-surface-2')}>
               {label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-line bg-surface-2">
                 {['رقم الفاتورة', 'المورد (البائع)', 'المستلم (المشتري)', 'التاريخ', 'الأصناف', 'الأجهزة', 'المنتجات', 'الإجمالي', 'المدفوع', 'المتبقي', 'الحالة', ''].map((h, i) => (
-                  <th key={i} className={cn('px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide whitespace-nowrap text-right', i >= 3 && i !== 4 && 'text-center')}>
+                  <th key={i} className={cn('px-4 py-3 text-xs font-semibold text-muted uppercase tracking-wide whitespace-nowrap text-right', i >= 3 && i !== 4 && 'text-center')}>
                     {h}
                   </th>
                 ))}
@@ -125,18 +125,18 @@ export function PurchasesPage() {
             <tbody>
               {isLoading ? (
                 Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i} className="border-b border-gray-100 dark:border-gray-800">
+                  <tr key={i} className="border-b border-line">
                     {Array.from({ length: 12 }).map((_, j) => (
-                      <td key={j} className="px-4 py-3"><div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" /></td>
+                      <td key={j} className="px-4 py-3"><div className="h-4 bg-surface-2 rounded animate-pulse" /></td>
                     ))}
                   </tr>
                 ))
               ) : paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="px-4 py-16 text-center text-gray-400 dark:text-gray-600">
+                  <td colSpan={12} className="px-4 py-16 text-center text-muted">
                     <Package size={32} className="mx-auto mb-2 opacity-30" />
                     <p className="text-sm">لا توجد فواتير</p>
-                    <button onClick={() => setShowCreate(true)} className="mt-3 text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                    <button onClick={() => setShowCreate(true)} className="mt-3 text-xs text-accent hover:underline">
                       إنشاء فاتورة جديدة
                     </button>
                   </td>
@@ -145,58 +145,58 @@ export function PurchasesPage() {
                 const st = STATUS_MAP[inv.status]
                 return (
                   <tr key={inv.id} className={cn(
-                  'border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors',
-                  inv.status === 'cancelled' && '[&>td:not(:last-child)_*]:text-red-600! [&>td:not(:last-child)]:text-red-600 dark:[&>td:not(:last-child)_*]:text-red-400! dark:[&>td:not(:last-child)]:text-red-400',
+                  'border-b border-line hover:bg-surface-2 transition-colors',
+                  inv.status === 'cancelled' && '[&>td:not(:last-child)_*]:text-danger! [&>td:not(:last-child)]:text-danger',
                 )}>
                     {/* رقم الفاتورة */}
                     <td className="px-4 py-3">
-                      <p className="font-mono text-sm font-bold text-gray-900 dark:text-white">{inv.invoice_number}</p>
+                      <p className="font-mono text-sm font-bold text-fg">{inv.invoice_number}</p>
                     </td>
                     {/* المورد (البائع) */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5">
-                        <Truck size={12} className="text-gray-400 dark:text-gray-600 flex-shrink-0" />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">{inv.supplier_name}</span>
+                        <Truck size={12} className="text-muted flex-shrink-0" />
+                        <span className="text-sm text-fg">{inv.supplier_name}</span>
                       </div>
                     </td>
                     {/* المستلم (المشتري من المورد) */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5">
-                        <UserCheck size={12} className="text-blue-500 dark:text-blue-400 flex-shrink-0" />
-                        <span className="text-sm font-medium text-blue-700 dark:text-blue-400">{inv.created_by_name}</span>
+                        <UserCheck size={12} className="text-accent flex-shrink-0" />
+                        <span className="text-sm font-medium text-accent">{inv.created_by_name}</span>
                       </div>
                     </td>
                     {/* التاريخ */}
-                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap text-center">
+                    <td className="px-4 py-3 text-sm text-muted whitespace-nowrap text-center">
                       {formatDate(inv.invoice_date)}
                     </td>
                     {/* الأصناف */}
-                    <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300 min-w-[160px] max-w-[260px]">
+                    <td className="px-4 py-3 text-sm text-fg min-w-[160px] max-w-[260px]">
                       {inv.item_names.length === 0
-                        ? <span className="text-gray-300 dark:text-gray-600">—</span>
+                        ? <span className="text-muted">—</span>
                         : inv.item_names.map((name, i) => <p key={i} className="truncate" title={name}>{name}</p>)}
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
                         <Smartphone size={11} /> {inv.devices_count}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
                         <Tag size={11} /> {inv.products_count}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-center text-sm font-bold text-gray-900 dark:text-white whitespace-nowrap">
+                    <td className="px-4 py-3 text-center text-sm font-bold text-fg whitespace-nowrap">
                       <Sensitive kind="cost">{fmt(inv.total_amount)} ج</Sensitive>
                     </td>
-                    <td className="px-4 py-3 text-center text-sm font-semibold text-green-600 dark:text-green-400 whitespace-nowrap">
+                    <td className="px-4 py-3 text-center text-sm font-semibold text-success whitespace-nowrap">
                       <Sensitive kind="cost">{fmt(inv.paid_amount)} ج</Sensitive>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span className={cn('text-sm font-bold whitespace-nowrap',
-                        inv.remaining > 0 ? 'text-red-600 dark:text-red-400' :
-                        inv.remaining < 0 ? 'text-blue-600 dark:text-blue-400' :
-                        'text-gray-400 dark:text-gray-600')}>
+                        inv.remaining > 0 ? 'text-danger' :
+                        inv.remaining < 0 ? 'text-accent' :
+                        'text-muted')}>
                         <Sensitive kind="cost">{inv.remaining < 0 ? `رصيد دائن ${fmt(Math.abs(inv.remaining))} ج` : `${fmt(inv.remaining)} ج`}</Sensitive>
                       </span>
                     </td>
@@ -206,18 +206,18 @@ export function PurchasesPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1 justify-center">
                         <button title="عرض التفاصيل" onClick={() => setDetailId(inv.id)}
-                          className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                          className="w-7 h-7 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
                           <Eye size={13} />
                         </button>
                         {inv.status === 'confirmed' && (
                           <button title="تعديل الفاتورة" onClick={() => setEditId(inv.id)}
-                            className="w-7 h-7 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
+                            className="w-7 h-7 rounded-lg border border-accent-2/30 bg-accent-2/10 flex items-center justify-center text-accent-2-ink hover:bg-accent-2/15 transition-colors">
                             <Pencil size={13} />
                           </button>
                         )}
                         {inv.status === 'confirmed' && inv.remaining > 0 && (
                           <button title="تسجيل دفعة" onClick={() => setPayInvoice(inv)}
-                            className="h-7 px-2 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 text-xs font-semibold text-green-700 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900/40 transition-colors flex items-center gap-1 whitespace-nowrap">
+                            className="h-7 px-2 rounded-lg border border-success/30 bg-success/10 text-xs font-semibold text-success hover:bg-success/15 transition-colors flex items-center gap-1 whitespace-nowrap">
                             <Banknote size={12} />
                             <Sensitive kind="cost" fallback="دفع">{fmt(inv.remaining)} ج</Sensitive>
                           </button>
@@ -226,7 +226,7 @@ export function PurchasesPage() {
                           <button title="حذف"
                             onClick={() => setConfirmDelete({ id: inv.id, number: inv.invoice_number })}
                             disabled={deleteMutation.isPending}
-                            className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-800 transition-colors disabled:opacity-50">
+                            className="w-7 h-7 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:bg-danger/10 hover:text-danger hover:border-danger/30 transition-colors disabled:opacity-50">
                             <Trash2 size={13} />
                           </button>
                         )}
@@ -238,20 +238,20 @@ export function PurchasesPage() {
             </tbody>
           </table>
         </div>
-        <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 dark:border-gray-800">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            عرض <span className="font-semibold text-gray-900 dark:text-white">{filtered.length}</span> من{' '}
-            <span className="font-semibold text-gray-900 dark:text-white">{invoices.length}</span> فاتورة
+        <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+          <p className="text-sm text-muted">
+            عرض <span className="font-semibold text-fg">{filtered.length}</span> من{' '}
+            <span className="font-semibold text-fg">{invoices.length}</span> فاتورة
           </p>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronRight size={14} />
               </button>
-              <span className="text-sm text-gray-700 dark:text-gray-300 px-2">{page} / {totalPages}</span>
+              <span className="text-sm text-fg px-2">{page} / {totalPages}</span>
               <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronLeft size={14} />
               </button>
             </div>

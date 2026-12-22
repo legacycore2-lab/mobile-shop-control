@@ -21,15 +21,15 @@ function CountField({ label, value, onChange, all, onAllChange, allLabel }: Coun
   return (
     <div>
       <label className="block">
-        <span className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{label}</span>
+        <span className="block text-xs font-medium text-muted mb-1">{label}</span>
         <input type="number" inputMode="numeric" min={0} max={50} value={all ? '' : value}
           placeholder={all ? 'الكل' : undefined} disabled={all}
           onChange={e => onChange(e.target.value)}
           className={`${FIELD_CLASS} disabled:opacity-50 disabled:cursor-not-allowed`} />
       </label>
-      <label className="mt-2 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+      <label className="mt-2 flex items-center gap-2 text-sm text-fg cursor-pointer">
         <input type="checkbox" checked={all} onChange={e => onAllChange(e.target.checked)}
-          className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500" />
+          className="w-4 h-4 rounded border-line text-accent focus:ring-accent" />
         {allLabel}
       </label>
     </div>
@@ -68,13 +68,13 @@ export function CreateStockCountCard() {
       />
 
       {!isLoading && employees.length === 0 ? (
-        <p className="text-sm text-amber-600 dark:text-amber-400">
+        <p className="text-sm text-accent-2-ink">
           مفيش موظفين مسجلين — أضف موظف من صفحة الحضور والانصراف الأول.
         </p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <label className="block lg:col-span-2">
-            <span className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">المسئول عن الجرد</span>
+            <span className="block text-xs font-medium text-muted mb-1">المسئول عن الجرد</span>
             <select value={employeeId} onChange={e => setEmployeeId(e.target.value)} className={FIELD_CLASS}>
               <option value="">اختار المسئول…</option>
               {employees.map(e => (
@@ -98,7 +98,7 @@ export function CreateStockCountCard() {
         </div>
       )}
 
-      {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
     </Card>
   )
 }

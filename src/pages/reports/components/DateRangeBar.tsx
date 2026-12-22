@@ -33,28 +33,28 @@ export function DateRangeBar({ from, to, onChange }: Props) {
   })?.id
 
   return (
-    <div className="flex items-center gap-2 flex-wrap bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-3 py-2.5">
-      <span className="text-xs font-bold text-gray-700 dark:text-gray-300">الفترة:</span>
+    <div className="flex items-center gap-2 flex-wrap bg-surface border border-line rounded-xl px-3 py-2.5">
+      <span className="text-xs font-bold text-fg">الفترة:</span>
       {PRESETS.map(p => (
         <button key={p.id} onClick={() => onChange(...p.range())}
           className={cn(
             'h-7 px-3 rounded-lg text-xs transition-colors',
             activeId === p.id
-              ? 'bg-[#0F2552] text-white font-semibold'
-              : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700',
+              ? 'bg-accent text-on-accent font-semibold'
+              : 'bg-surface-2 text-muted hover:bg-surface-2',
           )}>
           {p.label}
         </button>
       ))}
       <span className="flex-1" />
-      <div className="flex items-center gap-1.5 border border-gray-200 dark:border-gray-700 rounded-lg px-2">
+      <div className="flex items-center gap-1.5 border border-line rounded-lg px-2">
         <DateInput aria-label="من تاريخ" value={from} onChange={v => onChange(v, to)}
-          className="h-7 text-xs bg-transparent text-gray-900 dark:text-white focus:outline-none w-28" />
-        <span className="text-gray-300 text-xs">—</span>
+          className="h-7 text-xs bg-transparent text-fg focus:outline-none w-28" />
+        <span className="text-muted text-xs">—</span>
         <DateInput aria-label="إلى تاريخ" value={to} onChange={v => onChange(from, v)}
-          className="h-7 text-xs bg-transparent text-gray-900 dark:text-white focus:outline-none w-28" />
+          className="h-7 text-xs bg-transparent text-fg focus:outline-none w-28" />
         {(from || to) && (
-          <button onClick={() => onChange('', '')} aria-label="مسح الفترة" className="text-gray-400 hover:text-red-500">
+          <button onClick={() => onChange('', '')} aria-label="مسح الفترة" className="text-muted hover:text-danger">
             <X size={12} />
           </button>
         )}

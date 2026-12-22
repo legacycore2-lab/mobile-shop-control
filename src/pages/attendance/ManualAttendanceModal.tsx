@@ -13,11 +13,11 @@ interface Props {
 }
 
 const STATUS_OPTIONS: { value: AttendanceStatus; label: string; style: string }[] = [
-  { value: 'present',  label: 'حضور',   style: 'border-green-300  bg-green-50  text-green-700  dark:bg-green-900/20  dark:text-green-400  dark:border-green-700'  },
-  { value: 'late',     label: 'متأخر',  style: 'border-amber-300  bg-amber-50  text-amber-700  dark:bg-amber-900/20  dark:text-amber-400  dark:border-amber-700'  },
-  { value: 'absent',   label: 'غياب',   style: 'border-red-300    bg-red-50    text-red-700    dark:bg-red-900/20    dark:text-red-400    dark:border-red-700'    },
-  { value: 'half_day', label: 'نص يوم', style: 'border-blue-300   bg-blue-50   text-blue-700   dark:bg-blue-900/20   dark:text-blue-400   dark:border-blue-700'   },
-  { value: 'holiday',  label: 'إجازة',  style: 'border-purple-300 bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-400 dark:border-purple-700' },
+  { value: 'present',  label: 'حضور',   style: 'border-success/30  bg-success/10  text-success'  },
+  { value: 'late',     label: 'متأخر',  style: 'border-accent-2/30  bg-accent-2/10  text-accent-2-ink'  },
+  { value: 'absent',   label: 'غياب',   style: 'border-danger/30    bg-danger/10    text-danger'    },
+  { value: 'half_day', label: 'نص يوم', style: 'border-accent/30   bg-accent/10   text-accent'   },
+  { value: 'holiday',  label: 'إجازة',  style: 'border-accent/30 bg-accent/10 text-accent' },
 ]
 
 export function ManualAttendanceModal({ employee, date, existing, onClose }: Props) {
@@ -34,8 +34,8 @@ export function ManualAttendanceModal({ employee, date, existing, onClose }: Pro
 
   const save = useSaveManualAttendance()
 
-  const inp = 'h-10 w-full border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all'
-  const lbl = 'text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 block'
+  const inp = 'h-10 w-full border border-line rounded-xl px-3 text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all'
+  const lbl = 'text-xs font-semibold text-muted mb-1 block'
 
   const toDatetime = (time: string) => time ? `${date}T${time}:00` : null
   const showTimes  = status !== 'absent' && status !== 'holiday'
@@ -59,24 +59,24 @@ export function ManualAttendanceModal({ employee, date, existing, onClose }: Pro
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-sm shadow-2xl flex flex-col">
+      <div className="bg-surface rounded-2xl w-full max-w-sm shadow-2xl flex flex-col">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
-              <ClipboardList size={15} className="text-blue-600 dark:text-blue-400" />
+            <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
+              <ClipboardList size={15} className="text-accent" />
             </div>
             <div>
-              <p className="text-sm font-bold text-gray-900 dark:text-white">تسجيل يدوي</p>
-              <p className="text-xs text-gray-400">{employee.name} — {date}</p>
+              <p className="text-sm font-bold text-fg">تسجيل يدوي</p>
+              <p className="text-xs text-muted">{employee.name} — {date}</p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={15} />
           </button>
         </div>
@@ -96,7 +96,7 @@ export function ManualAttendanceModal({ employee, date, existing, onClose }: Pro
                     'py-2 px-1 rounded-xl border text-xs font-semibold transition-all',
                     status === opt.value
                       ? opt.style + ' border-2 shadow-sm'
-                      : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'
+                      : 'border-line text-muted hover:bg-surface-2'
                   )}
                 >
                   {opt.label}
@@ -127,17 +127,17 @@ export function ManualAttendanceModal({ employee, date, existing, onClose }: Pro
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2.5 text-sm text-red-700 dark:text-red-400">
+            <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-xl px-3 py-2.5 text-sm text-danger">
               <AlertCircle size={14} /> {error}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-5 pb-5 pt-0 border-t border-gray-100 dark:border-gray-800">
+        <div className="px-5 pb-5 pt-0 border-t border-line">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-4">
-            {saving && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+            className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2 mt-4">
+            {saving && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
             <CheckCircle size={15} />
             حفظ
           </button>

@@ -34,7 +34,7 @@ export function SimplePayModal({
   const [saving,  setSaving]  = useState(false)
   const [error,   setError]   = useState('')
 
-  const inp = 'h-11 border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all w-full'
+  const inp = 'h-11 border border-line rounded-xl px-3 text-sm bg-surface-2 text-fg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all w-full'
 
   async function handlePay() {
     const amt = Number(amount)
@@ -68,20 +68,20 @@ export function SimplePayModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-[60] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-xs shadow-2xl" dir="rtl">
+      <div className="bg-surface rounded-2xl w-full max-w-xs shadow-2xl" dir="rtl">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div>
-            <p className="text-sm font-bold text-gray-900 dark:text-white">تسجيل دفعة</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
-              {invoiceNumber} — المتبقي: <span className="font-bold text-red-500">{fmt(Math.abs(remaining))} ج</span>
+            <p className="text-sm font-bold text-fg">تسجيل دفعة</p>
+            <p className="text-xs text-muted mt-0.5">
+              {invoiceNumber} — المتبقي: <span className="font-bold text-danger">{fmt(Math.abs(remaining))} ج</span>
             </p>
           </div>
           <button onClick={onClose}
-            className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 text-lg leading-none">
+            className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted text-lg leading-none">
             ×
           </button>
         </div>
@@ -108,15 +108,15 @@ export function SimplePayModal({
           {/* Date */}
           <DateInput value={date} onChange={setDate} className={inp} />
 
-          {error && <p className="text-xs text-red-500 text-center">{error}</p>}
+          {error && <p className="text-xs text-danger text-center">{error}</p>}
         </div>
 
         {/* Footer */}
         <div className="px-5 pb-5">
           <button onClick={() => void handlePay()} disabled={saving}
-            className="w-full h-11 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
             {saving
-              ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ? <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
               : <DollarSign size={15} />}
             تسجيل الدفعة
           </button>

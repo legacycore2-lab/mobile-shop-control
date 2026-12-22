@@ -56,7 +56,7 @@ export function AttendanceSettingsModal({ onClose }: Props) {
       }).addTo(map)
 
       const marker = L.marker([lat, lng], { draggable: true }).addTo(map)
-      const circle = L.circle([lat, lng], { radius, color: '#2563eb', fillColor: '#2563eb', fillOpacity: 0.15, weight: 2 }).addTo(map)
+      const circle = L.circle([lat, lng], { radius, color: 'var(--accent)', fillColor: 'var(--accent)', fillOpacity: 0.15, weight: 2 }).addTo(map)
 
       marker.on('dragend', () => {
         const pos = marker.getLatLng()
@@ -120,29 +120,29 @@ export function AttendanceSettingsModal({ onClose }: Props) {
     finally { setSaving(false) }
   }
 
-  const inp = 'h-10 w-full border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all'
-  const lbl = 'text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 block'
+  const inp = 'h-10 w-full border border-line rounded-xl px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all'
+  const lbl = 'text-xs font-semibold text-muted mb-1 block'
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-surface rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh]">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line flex-shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
-              <MapPin size={15} className="text-blue-600 dark:text-blue-400" />
+            <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
+              <MapPin size={15} className="text-accent" />
             </div>
             <div>
-              <p className="text-sm font-bold text-gray-900 dark:text-white">موقع المحل</p>
-              <p className="text-xs text-gray-400">اضغط على الخريطة لتحديد الموقع أو اسحب الدبوس</p>
+              <p className="text-sm font-bold text-fg">موقع المحل</p>
+              <p className="text-xs text-muted">اضغط على الخريطة لتحديد الموقع أو اسحب الدبوس</p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={15} />
           </button>
         </div>
@@ -154,19 +154,19 @@ export function AttendanceSettingsModal({ onClose }: Props) {
           <div className="relative">
             <div ref={mapRef} className="w-full h-72" />
             {!mapReady && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                <Loader size={24} className="text-gray-400 animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center bg-surface-2">
+                <Loader size={24} className="text-muted animate-spin" />
               </div>
             )}
             {/* Locate me button overlaid on map */}
             <button
               onClick={locateMe}
               disabled={locating}
-              className="absolute top-3 left-3 z-[1000] h-9 px-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-md text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2 hover:bg-gray-50 transition-colors disabled:opacity-60"
+              className="absolute top-3 left-3 z-[1000] h-9 px-3 rounded-xl bg-surface border border-line shadow-md text-xs font-semibold text-fg flex items-center gap-2 hover:bg-surface-2 transition-colors disabled:opacity-60"
             >
               {locating
                 ? <Loader size={13} className="animate-spin" />
-                : <Navigation size={13} className="text-blue-600" />
+                : <Navigation size={13} className="text-accent" />
               }
               موقعي الحالي
             </button>
@@ -201,27 +201,27 @@ export function AttendanceSettingsModal({ onClose }: Props) {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className={lbl + ' mb-0'}>نطاق السماح</label>
-                <span className="text-sm font-bold text-blue-600 dark:text-blue-400">{radius} متر</span>
+                <span className="text-sm font-bold text-accent">{radius} متر</span>
               </div>
               <input
                 type="range" min="50" max="1000" step="10"
                 value={radius}
                 onChange={e => setRadius(Number(e.target.value))}
-                className="w-full accent-blue-600"
+                className="w-full accent-accent"
               />
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
+              <div className="flex justify-between text-xs text-muted mt-1">
                 <span>50م</span>
                 <span>1000م</span>
               </div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-muted mt-1">
                 الموظف لازم يكون على بعد أقل من {radius}م من المحل عشان يسجل حضوره
               </p>
             </div>
 
             {/* Info box */}
-            <div className="flex items-start gap-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-xl px-4 py-3">
-              <MapPin size={15} className="text-blue-500 flex-shrink-0 mt-0.5" />
-              <div className="text-xs text-blue-700 dark:text-blue-300 space-y-0.5">
+            <div className="flex items-start gap-3 bg-accent/10 border border-accent/30 rounded-xl px-4 py-3">
+              <MapPin size={15} className="text-accent flex-shrink-0 mt-0.5" />
+              <div className="text-xs text-accent space-y-0.5">
                 <p className="font-semibold">كيف تحدد الموقع؟</p>
                 <p>• اضغط على أي نقطة على الخريطة</p>
                 <p>• أو اسحب الدبوس الأزرق</p>
@@ -230,7 +230,7 @@ export function AttendanceSettingsModal({ onClose }: Props) {
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl px-3 py-2.5 text-sm text-red-700 dark:text-red-400">
+              <div className="flex items-center gap-2 bg-danger/10 border border-danger/30 rounded-xl px-3 py-2.5 text-sm text-danger">
                 <AlertCircle size={14} /> {error}
               </div>
             )}
@@ -238,11 +238,11 @@ export function AttendanceSettingsModal({ onClose }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 pb-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
+        <div className="px-5 pb-5 pt-3 border-t border-line flex-shrink-0">
           <button onClick={handleSave} disabled={saving}
-            className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            className="w-full h-11 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
             {saving
-              ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ? <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
               : <CheckCircle size={15} />
             }
             حفظ موقع المحل

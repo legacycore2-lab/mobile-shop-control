@@ -39,8 +39,8 @@ export function StockReconcilePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white">مطابقة المخزون</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+        <h1 className="text-xl font-bold text-fg">مطابقة المخزون</h1>
+        <p className="text-sm text-muted mt-0.5">
           اعرف أي موبايلات النظام شايفها في المخزون وهي مش موجودة فعلاً (اتباعت من غير تسجيل)
         </p>
       </div>
@@ -51,11 +51,11 @@ export function StockReconcilePage() {
             className={cn(
               'rounded-xl border px-4 py-2.5 text-start transition-colors',
               mode === m.id
-                ? 'bg-blue-600 border-blue-600 text-white'
-                : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300',
+                ? 'bg-accent border-accent text-on-accent'
+                : 'bg-surface border-line text-fg',
             )}>
             <span className="block text-sm font-semibold">{m.label}</span>
-            <span className={cn('block text-xs mt-0.5', mode === m.id ? 'text-blue-100' : 'text-gray-500 dark:text-gray-400')}>{m.hint}</span>
+            <span className={cn('block text-xs mt-0.5', mode === m.id ? 'text-on-accent/80' : 'text-muted')}>{m.hint}</span>
           </button>
         ))}
       </div>

@@ -32,45 +32,45 @@ function SupplierLedgerTable({ search }: { search: string }) {
   }, [ledger, search])
 
   if (isLoading) return (
-    <div className="py-12 text-center text-gray-400 dark:text-gray-600 text-sm">جاري التحميل...</div>
+    <div className="py-12 text-center text-muted text-sm">جاري التحميل...</div>
   )
 
   if (filtered.length === 0) return (
-    <div className="py-12 text-center text-gray-400 dark:text-gray-600 text-sm">لا توجد موردين</div>
+    <div className="py-12 text-center text-muted text-sm">لا توجد موردين</div>
   )
 
   const table = (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+    <div className="overflow-x-auto rounded-xl border border-line">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+          <tr className="bg-surface-2 border-b border-line">
             {['المورد', 'رصيد افتتاحي', 'إجمالي الفواتير', 'إجمالي المدفوع', 'الرصيد المتبقي', ''].map(h => (
-              <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
+              <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+        <tbody className="divide-y divide-line">
           {filtered.map(s => (
             <tr key={s.supplier_id}
-              className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer transition-colors"
+              className="bg-surface hover:bg-surface-2 cursor-pointer transition-colors"
               onClick={() => navigate(`/ledger/supplier/${s.supplier_id}`)}>
               <td className="px-4 py-3">
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">{s.supplier_name}</p>
-                  {s.supplier_phone && <p className="text-xs text-gray-400 dark:text-gray-600">{s.supplier_phone}</p>}
+                  <p className="font-semibold text-fg">{s.supplier_name}</p>
+                  {s.supplier_phone && <p className="text-xs text-muted">{s.supplier_phone}</p>}
                 </div>
               </td>
-              <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{fmt(s.opening_balance)} ج</td>
-              <td className="px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400">{fmt(s.total_invoiced)} ج</td>
-              <td className="px-4 py-3 text-sm font-medium text-green-600 dark:text-green-400">{fmt(s.total_paid)} ج</td>
+              <td className="px-4 py-3 text-sm text-muted">{fmt(s.opening_balance)} ج</td>
+              <td className="px-4 py-3 text-sm font-medium text-danger">{fmt(s.total_invoiced)} ج</td>
+              <td className="px-4 py-3 text-sm font-medium text-success">{fmt(s.total_paid)} ج</td>
               <td className="px-4 py-3">
                 <span className={cn(
                   'inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-bold',
                   s.balance > 0
-                    ? 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
+                    ? 'bg-danger/10 text-danger'
                     : s.balance < 0
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400'
-                    : 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+                    ? 'bg-accent/10 text-accent'
+                    : 'bg-success/10 text-success'
                 )}>
                   {fmt(Math.abs(s.balance))} ج
                   {s.balance > 0 ? ' (مديونية)' : s.balance < 0 ? ' (رصيد دائن)' : ' (مسدد)'}
@@ -81,12 +81,12 @@ function SupplierLedgerTable({ search }: { search: string }) {
                   {s.balance > 0 && (
                     <button
                       onClick={() => setQuickPay({ id: s.supplier_id, name: s.supplier_name, balance: s.balance })}
-                      className="flex items-center gap-1 h-7 px-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition-colors"
+                      className="flex items-center gap-1 h-7 px-2.5 rounded-lg bg-accent hover:bg-accent/90 text-on-accent text-xs font-semibold transition-colors"
                     >
                       <Banknote size={12} /> دفع
                     </button>
                   )}
-                  <ExternalLink size={14} className="text-gray-400" />
+                  <ExternalLink size={14} className="text-muted" />
                 </div>
               </td>
             </tr>
@@ -123,51 +123,51 @@ function CustomerLedgerTable({ search }: { search: string }) {
   }, [ledger, search])
 
   if (isLoading) return (
-    <div className="py-12 text-center text-gray-400 dark:text-gray-600 text-sm">جاري التحميل...</div>
+    <div className="py-12 text-center text-muted text-sm">جاري التحميل...</div>
   )
 
   if (filtered.length === 0) return (
-    <div className="py-12 text-center text-gray-400 dark:text-gray-600 text-sm">لا توجد عملاء</div>
+    <div className="py-12 text-center text-muted text-sm">لا توجد عملاء</div>
   )
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+    <div className="overflow-x-auto rounded-xl border border-line">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+          <tr className="bg-surface-2 border-b border-line">
             {['العميل', 'رصيد افتتاحي', 'إجمالي المبيعات', 'إجمالي المدفوع', 'الرصيد المتبقي', ''].map(h => (
-              <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
+              <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+        <tbody className="divide-y divide-line">
           {filtered.map(c => (
             <tr key={c.customer_id}
-              className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer transition-colors"
+              className="bg-surface hover:bg-surface-2 cursor-pointer transition-colors"
               onClick={() => navigate(`/ledger/customer/${c.customer_id}`)}>
               <td className="px-4 py-3">
                 <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">{c.customer_name}</p>
-                  {c.customer_phone && <p className="text-xs text-gray-400 dark:text-gray-600">{c.customer_phone}</p>}
+                  <p className="font-semibold text-fg">{c.customer_name}</p>
+                  {c.customer_phone && <p className="text-xs text-muted">{c.customer_phone}</p>}
                 </div>
               </td>
-              <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{fmt(c.opening_balance)} ج</td>
-              <td className="px-4 py-3 text-sm font-medium text-blue-600 dark:text-blue-400">{fmt(c.total_invoiced)} ج</td>
-              <td className="px-4 py-3 text-sm font-medium text-green-600 dark:text-green-400">{fmt(c.total_paid)} ج</td>
+              <td className="px-4 py-3 text-sm text-muted">{fmt(c.opening_balance)} ج</td>
+              <td className="px-4 py-3 text-sm font-medium text-accent">{fmt(c.total_invoiced)} ج</td>
+              <td className="px-4 py-3 text-sm font-medium text-success">{fmt(c.total_paid)} ج</td>
               <td className="px-4 py-3">
                 <span className={cn(
                   'inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-bold',
                   c.balance > 0
-                    ? 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400'
+                    ? 'bg-accent-2/10 text-accent-2-ink'
                     : c.balance < 0
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400'
-                    : 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+                    ? 'bg-accent/10 text-accent'
+                    : 'bg-success/10 text-success'
                 )}>
                   {fmt(Math.abs(c.balance))} ج
                   {c.balance > 0 ? ' (مديونية)' : c.balance < 0 ? ' (رصيد دائن)' : ' (مسدد)'}
                 </span>
               </td>
-              <td className="px-4 py-3 text-gray-400">
+              <td className="px-4 py-3 text-muted">
                 <ExternalLink size={14} />
               </td>
             </tr>
@@ -197,8 +197,8 @@ function LedgerPageContent() {
 
       {/* Header */}
       <div>
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white">الحسابات والمديونيات</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">كشف حساب الموردين والعملاء</p>
+        <h1 className="text-xl font-bold text-fg">الحسابات والمديونيات</h1>
+        <p className="text-sm text-muted mt-0.5">كشف حساب الموردين والعملاء</p>
       </div>
 
       {/* KPI Cards */}
@@ -210,13 +210,13 @@ function LedgerPageContent() {
           { label: 'إجمالي العملاء',   value: customerLedger.length, sub: 'عميل مسجل',  icon: Users,  color: 'purple', isCount: true },
         ].map(({ label, value, sub, icon, color, isCount }) => {
           const C: Record<string, string> = {
-            red:    'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border-red-100 dark:border-red-900',
-            amber:  'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900',
-            blue:   'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900',
-            purple: 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900',
+            red:    'bg-danger/10 text-danger border-danger/30',
+            amber:  'bg-accent-2/10 text-accent-2-ink border-accent-2/30',
+            blue:   'bg-accent/10 text-accent border-accent/30',
+            purple: 'bg-accent/10 text-accent border-accent/30',
           }
           return (
-            <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+            <div key={label} className="bg-surface border border-line rounded-xl p-4">
               <KpiBody label={label} value={isCount ? value : `${fmt(value)} ج`} sub={sub} icon={icon} iconBox={cn('border', C[color])} />
             </div>
           )
@@ -225,7 +225,7 @@ function LedgerPageContent() {
 
       {/* Tabs + Search */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+        <div className="flex gap-1 bg-surface-2 rounded-lg p-1">
           {([
             ['suppliers', 'الموردين',  Truck ],
             ['customers', 'العملاء',   Users ],
@@ -234,8 +234,8 @@ function LedgerPageContent() {
               className={cn(
                 'flex items-center gap-2 h-8 px-4 text-sm font-medium rounded-md transition-all',
                 tab === v
-                  ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                  ? 'bg-surface text-fg shadow-sm'
+                  : 'text-muted hover:text-fg'
               )}>
               <Icon size={14} /> {l}
             </button>
@@ -243,10 +243,10 @@ function LedgerPageContent() {
         </div>
 
         <div className="relative flex-1 min-w-0 sm:max-w-xs">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder={tab === 'suppliers' ? 'بحث في الموردين...' : 'بحث في العملاء...'}
-            className="w-full h-9 pr-9 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+            className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
         </div>
       </div>
 
@@ -257,7 +257,7 @@ function LedgerPageContent() {
       }
 
       {/* Legend */}
-      <div className="flex flex-wrap gap-4 text-xs text-gray-400 dark:text-gray-600 pt-2 border-t border-gray-100 dark:border-gray-800">
+      <div className="flex flex-wrap gap-4 text-xs text-muted pt-2 border-t border-line">
         <span>اضغط على أي صف لعرض سجل المدفوعات</span>
         <span className="flex items-center gap-1"><CreditCard size={12} /> المدفوعات المسجلة قابلة للحذف</span>
         <span className="flex items-center gap-1"><DollarSign size={12} /> لإضافة دفعة — افتح تفاصيل الفاتورة من المشتريات أو نقطة البيع</span>

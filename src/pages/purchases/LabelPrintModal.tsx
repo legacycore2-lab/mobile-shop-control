@@ -100,46 +100,46 @@ export function LabelPrintModal({ data, onClose }: { data: LabelData; onClose: (
   const title = getLabelTitle(data)
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/60 z-[70] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div className="bg-surface rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
 
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800 bg-blue-50 dark:bg-blue-900/20">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line bg-accent/10">
           <div className="flex items-center gap-2">
-            <Tag size={16} className="text-blue-600 dark:text-blue-400" />
+            <Tag size={16} className="text-accent" />
             <div>
-              <h2 className="text-sm font-bold text-gray-900 dark:text-white">طباعة ليبل</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{title}</p>
+              <h2 className="text-sm font-bold text-fg">طباعة ليبل</h2>
+              <p className="text-xs text-muted mt-0.5">{title}</p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={15} />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-4 space-y-2">
+          <div className="bg-surface-2 rounded-xl p-4 space-y-2">
             <div className="flex items-center gap-2 mb-3">
               {data.type === 'device'
-                ? <Smartphone size={14} className="text-blue-600 dark:text-blue-400" />
-                : <Package size={14} className="text-purple-600 dark:text-purple-400" />}
-              <span className="text-sm font-bold text-gray-900 dark:text-white">{title}</span>
+                ? <Smartphone size={14} className="text-accent" />
+                : <Package size={14} className="text-accent" />}
+              <span className="text-sm font-bold text-fg">{title}</span>
             </div>
             <div className="flex gap-2 mt-2">
-              <div className="flex-1 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg px-3 py-2 text-center">
-                <div className="text-xs text-gray-500 dark:text-gray-400">سعر الشراء</div>
-                <div className="text-base font-bold text-orange-700 dark:text-orange-400"><Sensitive kind="cost">{fmt(data.cost_price)} ج</Sensitive></div>
+              <div className="flex-1 bg-accent-2/10 border border-accent-2/30 rounded-lg px-3 py-2 text-center">
+                <div className="text-xs text-muted">سعر الشراء</div>
+                <div className="text-base font-bold text-accent-2-ink"><Sensitive kind="cost">{fmt(data.cost_price)} ج</Sensitive></div>
               </div>
-              <div className="flex-1 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-3 py-2 text-center">
-                <div className="text-xs text-gray-500 dark:text-gray-400">سعر البيع</div>
-                <div className="text-base font-bold text-green-700 dark:text-green-400">{fmt(data.selling_price)} ج</div>
+              <div className="flex-1 bg-success/10 border border-success/30 rounded-lg px-3 py-2 text-center">
+                <div className="text-xs text-muted">سعر البيع</div>
+                <div className="text-base font-bold text-success">{fmt(data.selling_price)} ج</div>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
-            <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-1">
+          <div className="bg-surface border border-line rounded-xl p-4">
+            <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3 flex items-center gap-1">
               معاينة الباركود
             </p>
             <div className="flex items-center justify-center">
@@ -148,24 +148,24 @@ export function LabelPrintModal({ data, onClose }: { data: LabelData; onClose: (
           </div>
 
           <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">عدد النسخ</label>
+            <label className="text-sm font-semibold text-fg">عدد النسخ</label>
             <div className="flex items-center gap-2">
               <button onClick={() => setCopies(c => Math.max(1, c - 1))}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-bold text-lg flex items-center justify-center hover:bg-gray-50 transition-colors">−</button>
-              <span className="w-8 text-center text-sm font-bold text-gray-900 dark:text-white">{copies}</span>
+                className="w-8 h-8 rounded-lg border border-line bg-surface text-fg font-bold text-lg flex items-center justify-center hover:bg-surface-2 transition-colors">−</button>
+              <span className="w-8 text-center text-sm font-bold text-fg">{copies}</span>
               <button onClick={() => setCopies(c => Math.min(10, c + 1))}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-bold text-lg flex items-center justify-center hover:bg-gray-50 transition-colors">+</button>
+                className="w-8 h-8 rounded-lg border border-line bg-surface text-fg font-bold text-lg flex items-center justify-center hover:bg-surface-2 transition-colors">+</button>
             </div>
           </div>
         </div>
 
         <div className="flex gap-3 px-5 pb-5">
           <button onClick={onClose}
-            className="flex-1 h-10 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            className="flex-1 h-10 text-sm font-medium rounded-lg border border-line text-muted hover:bg-surface-2 transition-colors">
             إغلاق
           </button>
           <button onClick={() => void printLabels([{ data, copies }])}
-            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center gap-2">
+            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center justify-center gap-2">
             <Printer size={14} /> طباعة {copies > 1 ? `(${copies} نسخ)` : ''}
           </button>
         </div>
@@ -184,7 +184,7 @@ function CopiesStepper({ value, disabled, onChange }: {
   onChange: (v: number) => void
 }) {
   const [draft, setDraft] = useState<string | null>(null)
-  const btn = 'w-6 h-6 rounded border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center text-xs font-bold hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-30 transition-colors'
+  const btn = 'w-6 h-6 rounded border border-line text-muted flex items-center justify-center text-xs font-bold hover:bg-surface-2 disabled:opacity-30 transition-colors'
 
   function handleChange(raw: string) {
     const digits = raw.replace(/\D/g, '').slice(0, 3)
@@ -203,7 +203,7 @@ function CopiesStepper({ value, disabled, onChange }: {
         onChange={e => handleChange(e.target.value)}
         onFocus={e => e.target.select()}
         onBlur={() => setDraft(null)}
-        className="w-10 h-6 text-center text-xs font-bold text-gray-900 dark:text-white bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded focus:outline-none focus:border-blue-500 disabled:opacity-30"
+        className="w-10 h-6 text-center text-xs font-bold text-fg bg-surface border border-line rounded focus:outline-none focus:border-accent disabled:opacity-30"
       />
       <button onClick={() => onChange(Math.min(MAX_COPIES, value + 1))} disabled={disabled} className={btn}>+</button>
     </div>
@@ -314,39 +314,39 @@ export function BulkLabelPrintModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-[70] flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/70 z-[70] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[90vh]">
+      <div className="bg-surface rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[90vh]">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800 bg-green-50 dark:bg-green-900/20 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line bg-success/10 flex-shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center">
-              <Printer size={15} className="text-white" />
+            <div className="w-8 h-8 rounded-lg bg-success flex items-center justify-center">
+              <Printer size={15} className="text-on-accent" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-gray-900 dark:text-white">طباعة ليبلات الفاتورة</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              <h2 className="text-sm font-bold text-fg">طباعة ليبلات الفاتورة</h2>
+              <p className="text-xs text-muted mt-0.5">
                 {invoiceNumber} · {devices.length} جهاز · {products.length} منتج
               </p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors">
             <X size={15} />
           </button>
         </div>
 
         {/* Select All bar */}
-        <div className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between flex-shrink-0">
+        <div className="px-5 py-3 border-b border-line flex items-center justify-between flex-shrink-0">
           <button onClick={toggleAll}
-            className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            className="flex items-center gap-2 text-sm font-semibold text-fg hover:text-accent transition-colors">
             {allChecked
-              ? <CheckSquare size={16} className="text-blue-600 dark:text-blue-400" />
-              : <Square size={16} className="text-gray-400" />}
+              ? <CheckSquare size={16} className="text-accent" />
+              : <Square size={16} className="text-muted" />}
             تحديد الكل
           </button>
-          <span className="text-xs text-gray-400 dark:text-gray-500">
+          <span className="text-xs text-muted">
             {checkedCount} من {items.length} محدد
           </span>
         </div>
@@ -359,7 +359,7 @@ export function BulkLabelPrintModal({
             <div>
               <button
                 onClick={() => setShowDevices(v => !v)}
-                className="flex items-center gap-2 w-full mb-2 text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest"
+                className="flex items-center gap-2 w-full mb-2 text-xs font-bold text-accent uppercase tracking-widest"
               >
                 <Smartphone size={12} />
                 الأجهزة ({deviceItems.length})
@@ -372,24 +372,24 @@ export function BulkLabelPrintModal({
                   <div key={item.id}
                     className={`flex items-center gap-3 p-3 rounded-xl border mb-2 transition-colors ${
                       item.checked
-                        ? 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-900/10'
-                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 opacity-50'
+                        ? 'border-accent/30 bg-accent/10'
+                        : 'border-line bg-surface opacity-50'
                     }`}>
                     <button onClick={() => toggleItem(item.id)} className="flex-shrink-0">
                       {item.checked
-                        ? <CheckSquare size={18} className="text-blue-600 dark:text-blue-400" />
-                        : <Square size={18} className="text-gray-300 dark:text-gray-600" />}
+                        ? <CheckSquare size={18} className="text-accent" />
+                        : <Square size={18} className="text-muted" />}
                     </button>
 
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-gray-900 dark:text-white truncate">
+                      <p className="text-sm font-bold text-fg truncate">
                         {d.brand} {d.model}
                       </p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500 font-mono mt-0.5">{d.imei1}</p>
+                      <p className="text-xs text-muted font-mono mt-0.5">{d.imei1}</p>
                       <div className="flex items-center gap-3 mt-1 text-xs">
-                        <span className="text-orange-600 dark:text-orange-400"><Sensitive kind="cost">{fmt(d.cost_price)} ج</Sensitive></span>
-                        <span className="text-green-600 dark:text-green-400">{fmt(d.selling_price)} ج</span>
-                        {d.storage && <span className="text-gray-400">{d.storage}</span>}
+                        <span className="text-accent-2-ink"><Sensitive kind="cost">{fmt(d.cost_price)} ج</Sensitive></span>
+                        <span className="text-success">{fmt(d.selling_price)} ج</span>
+                        {d.storage && <span className="text-muted">{d.storage}</span>}
                       </div>
                     </div>
 
@@ -406,7 +406,7 @@ export function BulkLabelPrintModal({
             <div>
               <button
                 onClick={() => setShowProducts(v => !v)}
-                className="flex items-center gap-2 w-full mb-2 text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest"
+                className="flex items-center gap-2 w-full mb-2 text-xs font-bold text-accent uppercase tracking-widest"
               >
                 <Package size={12} />
                 المنتجات ({productItems.length})
@@ -419,45 +419,45 @@ export function BulkLabelPrintModal({
                   <div key={item.id}
                     className={`flex items-center gap-3 p-3 rounded-xl border mb-2 transition-colors ${
                       item.checked
-                        ? 'border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-900/10'
-                        : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 opacity-50'
+                        ? 'border-accent/30 bg-accent/10'
+                        : 'border-line bg-surface opacity-50'
                     }`}>
                     <button onClick={() => toggleItem(item.id)} className="flex-shrink-0">
                       {item.checked
-                        ? <CheckSquare size={18} className="text-purple-600 dark:text-purple-400" />
-                        : <Square size={18} className="text-gray-300 dark:text-gray-600" />}
+                        ? <CheckSquare size={18} className="text-accent" />
+                        : <Square size={18} className="text-muted" />}
                     </button>
 
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{p.name}</p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{p.category} · {p.quantity} {p.unit}</p>
+                      <p className="text-sm font-bold text-fg truncate">{p.name}</p>
+                      <p className="text-xs text-muted mt-0.5">{p.category} · {p.quantity} {p.unit}</p>
                       <div className="flex items-center gap-3 mt-1 text-xs">
-                        <span className="text-orange-600 dark:text-orange-400"><Sensitive kind="cost">{fmt(p.cost_price)} ج</Sensitive></span>
-                        <span className="text-green-600 dark:text-green-400">{fmt(p.selling_price)} ج</span>
-                        {p.sku && <span className="text-gray-400 font-mono">{p.sku}</span>}
+                        <span className="text-accent-2-ink"><Sensitive kind="cost">{fmt(p.cost_price)} ج</Sensitive></span>
+                        <span className="text-success">{fmt(p.selling_price)} ج</span>
+                        {p.sku && <span className="text-muted font-mono">{p.sku}</span>}
                       </div>
                     </div>
 
                     {/* Copies */}
                     <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
-                      <div className="flex rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden text-xs font-semibold">
+                      <div className="flex rounded-lg border border-line overflow-hidden text-xs font-semibold">
                         <button
                           onClick={() => setCopies(item.id, 1)}
                           disabled={!item.checked}
                           className={`px-2 py-1 transition-colors disabled:opacity-30 ${
                             item.copies === 1
-                              ? 'bg-purple-600 text-white'
-                              : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
+                              ? 'bg-accent text-on-accent'
+                              : 'bg-surface text-muted hover:bg-surface-2'
                           }`}>
                           ليبل واحد
                         </button>
                         <button
                           onClick={() => setCopies(item.id, p.quantity ?? 1)}
                           disabled={!item.checked}
-                          className={`px-2 py-1 border-r border-gray-200 dark:border-gray-700 transition-colors disabled:opacity-30 ${
+                          className={`px-2 py-1 border-r border-line transition-colors disabled:opacity-30 ${
                             item.copies === (p.quantity ?? 1) && item.copies !== 1
-                              ? 'bg-purple-600 text-white'
-                              : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
+                              ? 'bg-accent text-on-accent'
+                              : 'bg-surface text-muted hover:bg-surface-2'
                           }`}>
                           بعدد الوحدات ({p.quantity})
                         </button>
@@ -477,17 +477,17 @@ export function BulkLabelPrintModal({
         </div>
 
         {/* Footer */}
-        <div className="flex-shrink-0 border-t border-gray-100 dark:border-gray-800 p-4 flex gap-3">
+        <div className="flex-shrink-0 border-t border-line p-4 flex gap-3">
           <button onClick={onClose}
-            className="flex-1 h-10 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            className="flex-1 h-10 text-sm font-medium rounded-lg border border-line text-muted hover:bg-surface-2 transition-colors">
             تخطي
           </button>
           <button
             onClick={() => void handlePrint()}
             disabled={checkedCount === 0 || printing}
-            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
             {printing
-              ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ? <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
               : <Printer size={14} />}
             طباعة {totalLabels} ليبل
           </button>

@@ -13,12 +13,12 @@ interface Props {
 function Row({ label, value, strong, tone }: { label: string; value: string; strong?: boolean; tone?: 'good' | 'bad' }) {
   return (
     <div className="flex items-center justify-between py-2 text-sm">
-      <span className={cn('text-gray-500 dark:text-gray-400', strong && 'font-semibold text-gray-900 dark:text-white')}>{label}</span>
+      <span className={cn('text-muted', strong && 'font-semibold text-fg')}>{label}</span>
       <span className={cn(
-        'font-medium text-gray-900 dark:text-white',
+        'font-medium text-fg',
         strong && 'font-bold text-base',
-        tone === 'good' && 'text-green-600 dark:text-green-400',
-        tone === 'bad'  && 'text-red-600 dark:text-red-400',
+        tone === 'good' && 'text-success',
+        tone === 'bad'  && 'text-danger',
       )}>{value}</span>
     </div>
   )
@@ -28,7 +28,7 @@ export function ProfitCard({ sales, expenses, netProfit }: Props) {
   return (
     <Card>
       <CardHeader title="المبيعات والأرباح" subtitle={`${sales.invoiceCount} فاتورة بيع`} />
-      <div className="divide-y divide-gray-100 dark:divide-gray-800">
+      <div className="divide-y divide-line">
         <Row label="إجمالي المبيعات (بعد الخصم)" value={fmtCurrency(sales.revenue)} />
         <Row label="الخصومات"                    value={fmtCurrency(sales.discount)} />
         <Row label="تكلفة البضاعة المباعة"       value={fmtCurrency(sales.costOfGoods)} />

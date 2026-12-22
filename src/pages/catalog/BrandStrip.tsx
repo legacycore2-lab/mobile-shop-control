@@ -20,11 +20,11 @@ export function BrandStrip({ brands, onPickBrand }: Props) {
               key={b.brand}
               onClick={() => onPickBrand(b.brand)}
               aria-label={`${b.brand}، ${b.count} متاح`}
-              className="flex-none w-32 md:w-auto md:min-w-0 h-14 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-amber-400 hover:shadow-sm flex items-center justify-center px-4 transition-colors"
+              className="flex-none w-32 md:w-auto md:min-w-0 h-14 rounded-xl border border-line bg-surface hover:border-accent-2 hover:shadow-sm flex items-center justify-center px-4 transition-colors"
             >
               {logo
                 ? <img src={logo} alt={b.brand} className="max-h-9 max-w-full object-contain" />
-                : <span className="font-bold text-[#0F2552] dark:text-white text-sm" dir="ltr">{b.brand}</span>}
+                : <span className="font-bold text-accent text-sm" dir="ltr">{b.brand}</span>}
             </button>
           )
         })}

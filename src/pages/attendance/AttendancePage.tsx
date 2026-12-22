@@ -126,7 +126,7 @@ export function AttendancePage() {
   }
 
   // ── shared styles ────────────────────────────────────────────
-  const inp = 'h-9 w-full border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all'
+  const inp = 'h-9 w-full border border-line rounded-xl px-3 text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all'
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
@@ -134,20 +134,20 @@ export function AttendancePage() {
       {/* ── Page Header ───────────────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">الحضور والانصراف</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+          <h1 className="text-xl font-bold text-fg">الحضور والانصراف</h1>
+          <p className="text-sm text-muted mt-0.5">
             {activeEmps.length} موظف نشط
           </p>
         </div>
         <button
           onClick={() => setEmpModal('new')}
-          className="h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-600/20"
+          className="h-10 px-4 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-accent/20"
         >
           <Plus size={16} /> إضافة موظف
         </button>
         <button
           onClick={() => setShowSettings(true)}
-          className="h-10 px-4 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-semibold flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+          className="h-10 px-4 rounded-xl border border-line text-muted text-sm font-semibold flex items-center gap-2 hover:bg-surface-2 transition-colors"
         >
           <MapPin size={16} /> موقع المحل
         </button>
@@ -158,8 +158,8 @@ export function AttendancePage() {
         <div className={cn(
           'flex items-center gap-2 px-4 py-3 rounded-xl border text-sm font-medium',
           gpsMsg.ok
-            ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400'
-            : 'bg-red-50   dark:bg-red-900/20   border-red-200   dark:border-red-800   text-red-700   dark:text-red-400'
+            ? 'bg-success/10 border-success/30 text-success'
+            : 'bg-danger/10   border-danger/30   text-danger'
         )}>
           {gpsMsg.ok ? <CheckCircle size={15} /> : <XCircle size={15} />}
           {gpsMsg.text}
@@ -175,13 +175,13 @@ export function AttendancePage() {
           { label: 'متأخرين',         value: lateCount,           icon: AlertCircle,   color: 'amber' },
         ].map(({ label, value, icon, color }) => {
           const colors = {
-            blue:  { bg: 'bg-blue-50   dark:bg-blue-900/20',   icon: 'text-blue-500',   border: 'border-blue-100   dark:border-blue-900'   },
-            green: { bg: 'bg-green-50  dark:bg-green-900/20',  icon: 'text-green-500',  border: 'border-green-100  dark:border-green-900'  },
-            red:   { bg: 'bg-red-50    dark:bg-red-900/20',    icon: 'text-red-500',    border: 'border-red-100    dark:border-red-900'    },
-            amber: { bg: 'bg-amber-50  dark:bg-amber-900/20',  icon: 'text-amber-500',  border: 'border-amber-100  dark:border-amber-900'  },
+            blue:  { bg: 'bg-accent/10',   icon: 'text-accent',   border: 'border-accent/30'   },
+            green: { bg: 'bg-success/10',  icon: 'text-success',  border: 'border-success/30'  },
+            red:   { bg: 'bg-danger/10',    icon: 'text-danger',    border: 'border-danger/30'    },
+            amber: { bg: 'bg-accent-2/10',  icon: 'text-accent-2-ink',  border: 'border-accent-2/30'  },
           }[color]!
           return (
-            <div key={label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+            <div key={label} className="bg-surface border border-line rounded-xl p-4">
               <KpiBody label={label} value={value} icon={icon} iconBox={cn('border', colors.bg, colors.border)} iconClass={colors.icon} />
             </div>
           )
@@ -189,7 +189,7 @@ export function AttendancePage() {
       </div>
 
       {/* ── Tabs ──────────────────────────────────────────────── */}
-      <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1 w-fit">
+      <div className="flex gap-1 bg-surface-2 rounded-xl p-1 w-fit">
         {([
           { id: 'daily',     label: 'اليومي',         icon: Calendar    },
           { id: 'employees', label: 'الموظفين',        icon: Users       },
@@ -201,8 +201,8 @@ export function AttendancePage() {
             className={cn(
               'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all',
               tab === t.id
-                ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                ? 'bg-surface text-fg shadow-sm'
+                : 'text-muted hover:text-fg'
             )}
           >
             <t.icon size={14} /> {t.label}
@@ -219,41 +219,41 @@ export function AttendancePage() {
           {/* Date navigator */}
           <div className="flex items-center gap-2">
             <button onClick={() => stepDate(-1)}
-              className="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              className="w-9 h-9 rounded-xl border border-line flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
               <ChevronRight size={16} />
             </button>
             <DateInput value={selectedDate}
               onChange={setSelectedDate}
-              className="h-9 border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all"
+              className="h-9 border border-line rounded-xl px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent transition-all"
             />
             <button onClick={() => stepDate(1)}
-              className="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              className="w-9 h-9 rounded-xl border border-line flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
               <ChevronLeft size={16} />
             </button>
             <button onClick={() => setSelectedDate(todayStr())}
-              className="h-9 px-3 rounded-xl border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+              className="h-9 px-3 rounded-xl border border-accent/30 text-accent text-xs font-semibold hover:bg-accent/10 transition-colors">
               اليوم
             </button>
           </div>
 
           {/* Table */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['الموظف', 'الحالة', 'حضور', 'انصراف', 'ساعات', 'تأخير', ''].map(h => (
-                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tbody className="divide-y divide-line">
                   {loadingDaily ? (
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}>
                         {Array.from({ length: 7 }).map((_, j) => (
                           <td key={j} className="px-4 py-3">
-                            <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+                            <div className="h-4 bg-surface-2 rounded animate-pulse" />
                           </td>
                         ))}
                       </tr>
@@ -265,11 +265,11 @@ export function AttendancePage() {
                         const emp  = employees.find(e => e.id === rec.employee_id)
                         const meta = STATUS_META[rec.status]
                         return (
-                          <tr key={rec.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                          <tr key={rec.id} className="hover:bg-surface-2 transition-colors">
                             <td className="px-4 py-3">
                               <div>
-                                <p className="font-semibold text-gray-900 dark:text-white">{rec.employee_name}</p>
-                                {rec.job_title && <p className="text-xs text-gray-400">{rec.job_title}</p>}
+                                <p className="font-semibold text-fg">{rec.employee_name}</p>
+                                {rec.job_title && <p className="text-xs text-muted">{rec.job_title}</p>}
                               </div>
                             </td>
                             <td className="px-4 py-3">
@@ -277,13 +277,13 @@ export function AttendancePage() {
                                 <span className="flex items-center gap-1">{meta.icon}{meta.label}</span>
                               </Badge>
                             </td>
-                            <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">{fmtTime(rec.check_in_at)}</td>
-                            <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">{fmtTime(rec.check_out_at)}</td>
-                            <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">{fmtHours(rec.work_hours)}</td>
+                            <td className="px-4 py-3 text-xs text-muted whitespace-nowrap">{fmtTime(rec.check_in_at)}</td>
+                            <td className="px-4 py-3 text-xs text-muted whitespace-nowrap">{fmtTime(rec.check_out_at)}</td>
+                            <td className="px-4 py-3 text-xs text-muted">{fmtHours(rec.work_hours)}</td>
                             <td className="px-4 py-3">
                               {rec.late_minutes > 0
-                                ? <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">{rec.late_minutes}د</span>
-                                : <span className="text-xs text-gray-300 dark:text-gray-600">—</span>}
+                                ? <span className="text-xs font-semibold text-accent-2-ink">{rec.late_minutes}د</span>
+                                : <span className="text-xs text-muted">—</span>}
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-1 justify-end">
@@ -291,7 +291,7 @@ export function AttendancePage() {
                                   <button
                                     onClick={() => void handleGps(emp.id, 'check_in')}
                                     title="تسجيل حضور GPS"
-                                    className="w-7 h-7 rounded-lg border border-green-200 dark:border-green-800 flex items-center justify-center text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors">
+                                    className="w-7 h-7 rounded-lg border border-success/30 flex items-center justify-center text-success hover:bg-success/10 transition-colors">
                                     <MapPin size={13} />
                                   </button>
                                 )}
@@ -299,14 +299,14 @@ export function AttendancePage() {
                                   <button
                                     onClick={() => void handleGps(emp.id, 'check_out')}
                                     title="تسجيل انصراف GPS"
-                                    className="w-7 h-7 rounded-lg border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+                                    className="w-7 h-7 rounded-lg border border-accent/30 flex items-center justify-center text-accent hover:bg-accent/10 transition-colors">
                                     <Clock size={13} />
                                   </button>
                                 )}
                                 {emp && (
                                   <button
                                     onClick={() => setManualEntry({ emp, rec })}
-                                    className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-300 transition-colors">
+                                    className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-colors">
                                     <Pencil size={13} />
                                   </button>
                                 )}
@@ -318,11 +318,11 @@ export function AttendancePage() {
 
                       {/* Missing (not recorded yet) */}
                       {missingEmps.map(emp => (
-                        <tr key={emp.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors opacity-60">
+                        <tr key={emp.id} className="hover:bg-surface-2 transition-colors opacity-60">
                           <td className="px-4 py-3">
                             <div>
-                              <p className="font-semibold text-gray-900 dark:text-white">{emp.name}</p>
-                              {emp.job_title && <p className="text-xs text-gray-400">{emp.job_title}</p>}
+                              <p className="font-semibold text-fg">{emp.name}</p>
+                              {emp.job_title && <p className="text-xs text-muted">{emp.job_title}</p>}
                             </div>
                           </td>
                           <td className="px-4 py-3">
@@ -336,12 +336,12 @@ export function AttendancePage() {
                               <button
                                 onClick={() => void handleGps(emp.id, 'check_in')}
                                 title="تسجيل حضور GPS"
-                                className="w-7 h-7 rounded-lg border border-green-200 dark:border-green-800 flex items-center justify-center text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors">
+                                className="w-7 h-7 rounded-lg border border-success/30 flex items-center justify-center text-success hover:bg-success/10 transition-colors">
                                 <MapPin size={13} />
                               </button>
                               <button
                                 onClick={() => setManualEntry({ emp })}
-                                className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-300 transition-colors">
+                                className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-colors">
                                 <Pencil size={13} />
                               </button>
                             </div>
@@ -352,11 +352,11 @@ export function AttendancePage() {
                       {daily.length === 0 && missingEmps.length === 0 && (
                         <tr>
                           <td colSpan={7} className="px-4 py-12 text-center">
-                            <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600">
+                            <div className="flex flex-col items-center gap-2 text-muted">
                               <UserCheck size={32} className="opacity-30" />
                               <p className="text-sm font-medium">لا يوجد موظفون نشطون</p>
                               <button onClick={() => setEmpModal('new')}
-                                className="mt-2 text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                className="mt-2 text-xs text-accent hover:underline">
                                 إضافة أول موظف
                               </button>
                             </div>
@@ -380,7 +380,7 @@ export function AttendancePage() {
 
           {/* Search */}
           <div className="relative max-w-xs">
-            <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
             <input
               value={search} onChange={e => setSearch(e.target.value)}
               placeholder="بحث بالاسم أو الوظيفة..."
@@ -388,50 +388,50 @@ export function AttendancePage() {
             />
             {search && (
               <button onClick={() => setSearch('')}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted hover:text-muted">
                 <X size={12} />
               </button>
             )}
           </div>
 
           {/* Table */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['الموظف', 'الوظيفة', 'وقت الدوام', 'الراتب', 'الحالة', ''].map(h => (
-                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tbody className="divide-y divide-line">
                   {filteredEmployees.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="px-4 py-12 text-center">
-                        <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600">
+                        <div className="flex flex-col items-center gap-2 text-muted">
                           <Users size={32} className="opacity-30" />
                           <p className="text-sm font-medium">لا يوجد موظفون</p>
                           <button onClick={() => setEmpModal('new')}
-                            className="mt-2 text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                            className="mt-2 text-xs text-accent hover:underline">
                             إضافة أول موظف
                           </button>
                         </div>
                       </td>
                     </tr>
                   ) : filteredEmployees.map(emp => (
-                    <tr key={emp.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                    <tr key={emp.id} className="hover:bg-surface-2 transition-colors">
                       <td className="px-4 py-3">
                         <div>
-                          <p className="font-semibold text-gray-900 dark:text-white">{emp.name}</p>
-                          <p className="text-xs text-gray-400">{emp.phone ?? ''}</p>
+                          <p className="font-semibold text-fg">{emp.name}</p>
+                          <p className="text-xs text-muted">{emp.phone ?? ''}</p>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{emp.job_title ?? '—'}</td>
-                      <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                      <td className="px-4 py-3 text-muted">{emp.job_title ?? '—'}</td>
+                      <td className="px-4 py-3 text-xs text-muted whitespace-nowrap">
                         {emp.work_start_time.slice(0,5)} — {emp.work_end_time.slice(0,5)}
                       </td>
-                      <td className="px-4 py-3 font-bold text-gray-900 dark:text-white whitespace-nowrap">
+                      <td className="px-4 py-3 font-bold text-fg whitespace-nowrap">
                         {fmt(Number(emp.base_salary))} ج
                       </td>
                       <td className="px-4 py-3">
@@ -442,13 +442,13 @@ export function AttendancePage() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1 justify-end">
                           <button onClick={() => setEmpModal(emp)}
-                            className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:border-blue-300 transition-colors">
+                            className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-colors">
                             <Pencil size={13} />
                           </button>
                           {emp.is_active && (
                             <button
                               onClick={() => setConfirmDeactivate({ id: emp.id, name: emp.name })}
-                              className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-red-600 hover:border-red-300 transition-colors">
+                              className="w-7 h-7 rounded-lg border border-line flex items-center justify-center text-muted hover:text-danger hover:border-danger/30 transition-colors">
                               <XCircle size={13} />
                             </button>
                           )}
@@ -472,38 +472,38 @@ export function AttendancePage() {
           {/* Month navigator */}
           <div className="flex items-center gap-2">
             <button onClick={() => stepMonth(-1)}
-              className="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              className="w-9 h-9 rounded-xl border border-line flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
               <ChevronRight size={16} />
             </button>
             <input
               type="month" value={selectedMonth}
               onChange={e => setSelectedMonth(e.target.value)}
-              className="h-9 border border-gray-200 dark:border-gray-700 rounded-xl px-3 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition-all"
+              className="h-9 border border-line rounded-xl px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent transition-all"
             />
             <button onClick={() => stepMonth(1)}
-              className="w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              className="w-9 h-9 rounded-xl border border-line flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
               <ChevronLeft size={16} />
             </button>
           </div>
 
           {/* Table */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['الموظف', 'حضور', 'غياب', 'تأخير', 'ساعات العمل', 'الخصومات', 'الراتب الصافي'].map(h => (
-                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-4 py-3 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tbody className="divide-y divide-line">
                   {loadingSummary ? (
                     Array.from({ length: 4 }).map((_, i) => (
                       <tr key={i}>
                         {Array.from({ length: 7 }).map((_, j) => (
                           <td key={j} className="px-4 py-3">
-                            <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+                            <div className="h-4 bg-surface-2 rounded animate-pulse" />
                           </td>
                         ))}
                       </tr>
@@ -511,44 +511,44 @@ export function AttendancePage() {
                   ) : summary.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="px-4 py-12 text-center">
-                        <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600">
+                        <div className="flex flex-col items-center gap-2 text-muted">
                           <TrendingUp size={32} className="opacity-30" />
                           <p className="text-sm font-medium">لا توجد بيانات لهذا الشهر</p>
                         </div>
                       </td>
                     </tr>
                   ) : summary.map(row => (
-                    <tr key={row.employee_id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                    <tr key={row.employee_id} className="hover:bg-surface-2 transition-colors">
                       <td className="px-4 py-3">
                         <div>
-                          <p className="font-semibold text-gray-900 dark:text-white">{row.employee_name}</p>
-                          {row.job_title && <p className="text-xs text-gray-400">{row.job_title}</p>}
+                          <p className="font-semibold text-fg">{row.employee_name}</p>
+                          {row.job_title && <p className="text-xs text-muted">{row.job_title}</p>}
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="font-semibold text-green-600 dark:text-green-400">{Number(row.present_days) + Number(row.late_days)}</span>
-                        <span className="text-xs text-gray-400"> يوم</span>
+                        <span className="font-semibold text-success">{Number(row.present_days) + Number(row.late_days)}</span>
+                        <span className="text-xs text-muted"> يوم</span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={cn('font-semibold', Number(row.absent_days) > 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-400 dark:text-gray-600')}>
+                        <span className={cn('font-semibold', Number(row.absent_days) > 0 ? 'text-danger' : 'text-muted')}>
                           {row.absent_days}
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={cn('text-xs', Number(row.late_days) > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-gray-400')}>
+                        <span className={cn('text-xs', Number(row.late_days) > 0 ? 'text-accent-2-ink font-semibold' : 'text-muted')}>
                           {row.late_days} مرة ({row.total_late_minutes}د)
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">
+                      <td className="px-4 py-3 text-xs text-muted">
                         {Number(row.total_work_hours).toFixed(1)} س
                       </td>
                       <td className="px-4 py-3">
-                        <span className={cn('font-semibold', Number(row.total_deductions) > 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-400 dark:text-gray-600')}>
+                        <span className={cn('font-semibold', Number(row.total_deductions) > 0 ? 'text-danger' : 'text-muted')}>
                           {fmt(Number(row.total_deductions))} ج
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="font-bold text-gray-900 dark:text-white whitespace-nowrap">
+                        <span className="font-bold text-fg whitespace-nowrap">
                           {fmt(Number(row.net_salary))} ج
                         </span>
                       </td>
@@ -557,15 +557,15 @@ export function AttendancePage() {
                 </tbody>
                 {summary.length > 0 && (
                   <tfoot>
-                    <tr className="bg-blue-50 dark:bg-blue-900/10 border-t-2 border-blue-200 dark:border-blue-800">
-                      <td className="px-4 py-3 text-xs font-bold text-blue-700 dark:text-blue-400">
+                    <tr className="bg-accent/10 border-t-2 border-accent/30">
+                      <td className="px-4 py-3 text-xs font-bold text-accent">
                         الإجمالي ({summary.length} موظف)
                       </td>
                       <td colSpan={4} />
-                      <td className="px-4 py-3 text-sm font-bold text-red-600 dark:text-red-400">
+                      <td className="px-4 py-3 text-sm font-bold text-danger">
                         {fmt(summary.reduce((s, r) => s + Number(r.total_deductions), 0))} ج
                       </td>
-                      <td className="px-4 py-3 text-sm font-bold text-gray-900 dark:text-white">
+                      <td className="px-4 py-3 text-sm font-bold text-fg">
                         {fmt(summary.reduce((s, r) => s + Number(r.net_salary), 0))} ج
                       </td>
                     </tr>

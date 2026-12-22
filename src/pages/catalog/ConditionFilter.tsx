@@ -15,14 +15,14 @@ export function ConditionFilter({ conditions, value, onChange }: Props) {
   ]
   return (
     <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
-      <span className="text-sm text-slate-500 dark:text-gray-400 whitespace-nowrap">الحالة:</span>
+      <span className="text-sm text-muted whitespace-nowrap">الحالة:</span>
       {options.map(o => (
         <button key={o.id ?? 'all'} onClick={() => onChange(o.id)}
           className={cn(
             'h-10 px-5 rounded-full text-sm whitespace-nowrap border transition-colors',
             value === o.id
-              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white font-semibold'
-              : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-slate-200 dark:border-gray-700',
+              ? 'bg-accent text-on-accent border-accent font-semibold'
+              : 'bg-surface text-fg border-line',
           )}>
           {o.label}
         </button>

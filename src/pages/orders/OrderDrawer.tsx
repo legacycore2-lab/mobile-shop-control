@@ -52,19 +52,19 @@ export function OrderDrawer({ order, canEdit, saving, onChangeStatus, onDeliver,
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-end"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-end"
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="w-full max-w-md h-full bg-white dark:bg-gray-900 shadow-2xl flex flex-col overflow-hidden" dir="rtl">
+      <div className="w-full max-w-md h-full bg-surface shadow-2xl flex flex-col overflow-hidden" dir="rtl">
 
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div>
-            <p className="font-bold text-gray-900 dark:text-white text-sm" dir="ltr">{order.order_number}</p>
-            <p className="text-xs text-gray-400 dark:text-gray-600">{fmtOrderDate(order.created_at)}</p>
+            <p className="font-bold text-fg text-sm" dir="ltr">{order.order_number}</p>
+            <p className="text-xs text-muted">{fmtOrderDate(order.created_at)}</p>
           </div>
           <div className="flex items-center gap-2">
             <Badge variant={st.variant}>{st.label}</Badge>
             <button onClick={onClose}
-              className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800">
+              className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2">
               <X size={14} />
             </button>
           </div>
@@ -72,53 +72,53 @@ export function OrderDrawer({ order, canEdit, saving, onChangeStatus, onDeliver,
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
 
-          <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+          <div className="bg-surface-2 rounded-xl border border-line p-4 space-y-3">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">العميل</p>
-              <p className="text-sm font-bold text-gray-900 dark:text-white">{order.customer_name}</p>
+              <p className="text-xs text-muted">العميل</p>
+              <p className="text-sm font-bold text-fg">{order.customer_name}</p>
             </div>
-            <p className="text-sm text-gray-700 dark:text-gray-300" dir="ltr" style={{ textAlign: 'right' }}>{order.customer_phone}</p>
+            <p className="text-sm text-fg" dir="ltr" style={{ textAlign: 'right' }}>{order.customer_phone}</p>
             <div className="flex gap-2">
               <a href={`tel:${order.customer_phone}`}
-                className="flex-1 h-9 rounded-lg border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center justify-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-800">
+                className="flex-1 h-9 rounded-lg border border-line text-sm font-medium text-fg flex items-center justify-center gap-2 hover:bg-surface-2">
                 <Phone size={14} /> اتصال
               </a>
               <a href={whatsappUrl(order.customer_phone, buildOrderMessage(order))} target="_blank" rel="noreferrer"
-                className="flex-1 h-9 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium flex items-center justify-center gap-2">
+                className="flex-1 h-9 rounded-lg bg-accent hover:bg-accent/90 text-on-accent text-sm font-medium flex items-center justify-center gap-2">
                 <MessageCircle size={14} /> رسالة واتساب للعميل
               </a>
             </div>
           </div>
 
-          <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+          <div className="bg-surface-2 rounded-xl border border-line overflow-hidden">
             {order.items.map((it, i) => (
-              <div key={it.id} className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${i > 0 ? 'border-t border-gray-100 dark:border-gray-800' : ''}`}>
+              <div key={it.id} className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${i > 0 ? 'border-t border-line' : ''}`}>
                 <div className="min-w-0">
-                  <p className="font-semibold text-gray-900 dark:text-white truncate">{it.name}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{it.quantity} × {fmt(it.unit_price)} ج</p>
+                  <p className="font-semibold text-fg truncate">{it.name}</p>
+                  <p className="text-xs text-muted">{it.quantity} × {fmt(it.unit_price)} ج</p>
                 </div>
-                <span className="font-bold text-gray-900 dark:text-white flex-shrink-0">{fmt(it.quantity * it.unit_price)} ج</span>
+                <span className="font-bold text-fg flex-shrink-0">{fmt(it.quantity * it.unit_price)} ج</span>
               </div>
             ))}
-            <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-100/60 dark:bg-gray-800">
-              <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">الإجمالي</span>
-              <span className="text-base font-bold text-gray-900 dark:text-white">{fmt(order.total)} ج</span>
+            <div className="flex items-center justify-between px-4 py-3 border-t border-line bg-surface-2/60">
+              <span className="text-sm font-semibold text-fg">الإجمالي</span>
+              <span className="text-base font-bold text-fg">{fmt(order.total)} ج</span>
             </div>
           </div>
 
           {order.status === 'completed' && order.sale_invoice_id && (
-            <div className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/10 p-4 text-sm space-y-1">
-              <p className="font-semibold text-green-700 dark:text-green-400">اتسلّم وتم إنشاء فاتورة بيع</p>
-              <p className="text-gray-700 dark:text-gray-300">المبلغ المستلم: <span className="font-bold">{fmt(order.paid_amount)} ج</span></p>
+            <div className="rounded-xl border border-success/30 bg-success/10 p-4 text-sm space-y-1">
+              <p className="font-semibold text-success">اتسلّم وتم إنشاء فاتورة بيع</p>
+              <p className="text-fg">المبلغ المستلم: <span className="font-bold">{fmt(order.paid_amount)} ج</span></p>
               {order.paid_amount < order.total && (
-                <p className="text-gray-700 dark:text-gray-300">المتبقي على العميل: <span className="font-bold text-red-600">{fmt(order.total - order.paid_amount)} ج</span></p>
+                <p className="text-fg">المتبقي على العميل: <span className="font-bold text-danger">{fmt(order.total - order.paid_amount)} ج</span></p>
               )}
             </div>
           )}
 
           {canEdit && order.status === 'completed' && !order.sale_invoice_id && !showDelivery && (
-            <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/10 p-4 space-y-3">
-              <p className="text-sm text-amber-800 dark:text-amber-300">الطلب ده اتسلّم من غير فاتورة بيع.</p>
+            <div className="rounded-xl border border-accent-2/30 bg-accent-2/10 p-4 space-y-3">
+              <p className="text-sm text-accent-2-ink">الطلب ده اتسلّم من غير فاتورة بيع.</p>
               <Button className="w-full" variant="primary" onClick={() => setShowDelivery(true)}>إنشاء فاتورة بيع</Button>
             </div>
           )}
@@ -134,15 +134,15 @@ export function OrderDrawer({ order, canEdit, saving, onChangeStatus, onDeliver,
           )}
 
           {order.notes && (
-            <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">ملاحظات العميل</p>
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{order.notes}</p>
+            <div className="bg-surface-2 rounded-xl border border-line p-4">
+              <p className="text-xs font-semibold text-muted mb-2">ملاحظات العميل</p>
+              <p className="text-sm text-fg leading-relaxed">{order.notes}</p>
             </div>
           )}
         </div>
 
         {canEdit && !showDelivery && NEXT_ACTIONS[order.status].length > 0 && (
-          <div className="px-5 py-4 border-t border-gray-200 dark:border-gray-800 flex gap-2">
+          <div className="px-5 py-4 border-t border-line flex gap-2">
             {NEXT_ACTIONS[order.status].map(a => (
               <Button key={a.status} variant={a.variant} className="flex-1" loading={saving}
                 onClick={() => a.status === 'completed' ? setShowDelivery(true) : onChangeStatus(a.status)}>

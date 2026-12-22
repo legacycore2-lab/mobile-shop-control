@@ -17,8 +17,8 @@ export function ItemResultRow({ item }: Props) {
   return (
     <div className="flex items-center justify-between gap-3 py-3">
       <div className="min-w-0">
-        <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{item.item_name}</p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+        <p className="text-sm font-medium text-fg truncate">{item.item_name}</p>
+        <p className="text-xs text-muted mt-0.5">
           {ITEM_TYPE_LABEL[item.item_type]} · النظام: {item.system_qty} {unit}
         </p>
       </div>
@@ -29,7 +29,7 @@ export function ItemResultRow({ item }: Props) {
       {item.is_correct === false && (
         <div className="flex flex-col items-end gap-1 flex-shrink-0">
           <Badge variant="danger"><X size={12} /> الفعلي: {item.counted_qty}</Badge>
-          <span className="text-xs font-semibold text-red-600 dark:text-red-400" dir="ltr">
+          <span className="text-xs font-semibold text-danger" dir="ltr">
             {diff > 0 ? `+${diff}` : diff}
           </span>
         </div>

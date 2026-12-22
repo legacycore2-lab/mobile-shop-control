@@ -23,12 +23,12 @@ export function PayDebtModal({ debt, onClose }: { debt: Debt; onClose: () => voi
     })
   }
 
-  const label = 'block space-y-1 text-sm font-semibold text-gray-700 dark:text-gray-300'
+  const label = 'block space-y-1 text-sm font-semibold text-fg'
 
   return (
     <ModalShell title={`${DIRECTION_TEXT[debt.direction].pay} — ${debt.party_name}`}
       error={error} saving={pay.isPending} onSubmit={submit} onClose={onClose}>
-      <p className="text-sm text-gray-500 dark:text-gray-400">المتبقي: {fmtCurrency(debt.remaining)}</p>
+      <p className="text-sm text-muted">المتبقي: {fmtCurrency(debt.remaining)}</p>
       <label className={label}>المبلغ
         <input className={INPUT_CLS} type="number" min="0.01" step="0.01" value={amount}
           onChange={e => setAmount(e.target.value)} autoFocus />

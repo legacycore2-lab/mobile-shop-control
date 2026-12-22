@@ -18,7 +18,7 @@ const METHODS: { value: string; label: string }[] = [
   { value: 'other',         label: 'أخرى'  },
 ]
 
-const inputCls = 'h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-2 text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 w-full'
+const inputCls = 'h-9 border border-line rounded-lg px-2 text-sm bg-surface text-fg focus:outline-none focus:border-accent w-full'
 
 interface RowProps {
   payment:  Payment
@@ -42,10 +42,10 @@ function PaymentRow({ payment, onSave, onDelete, busy }: RowProps) {
       <DateInput value={date} onChange={setDate} className={inputCls} />
       <div className="flex gap-1.5">
         <button type="button" disabled={!changed || busy} onClick={() => void onSave(payment.id, Number(amount), method, date)}
-          className="h-9 w-9 rounded-lg bg-green-600 hover:bg-green-700 text-white flex items-center justify-center disabled:opacity-30"
+          className="h-9 w-9 rounded-lg bg-accent hover:bg-accent/90 text-on-accent flex items-center justify-center disabled:opacity-30"
           aria-label="حفظ الدفعة"><Check size={15} /></button>
         <button type="button" disabled={busy} onClick={() => void onDelete(payment.id)}
-          className="h-9 w-9 rounded-lg border border-red-200 dark:border-red-800 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center justify-center disabled:opacity-30"
+          className="h-9 w-9 rounded-lg border border-danger/30 text-danger hover:bg-danger/10 flex items-center justify-center disabled:opacity-30"
           aria-label="حذف الدفعة"><Trash2 size={14} /></button>
       </div>
     </div>
@@ -105,19 +105,19 @@ export function InvoicePaymentsEditor({ invoiceId, invoiceNumber, supplierId, pa
   })
 
   return (
-    <div className="sm:col-span-2 rounded-xl border border-gray-200 dark:border-gray-700 p-3 space-y-3">
+    <div className="sm:col-span-2 rounded-xl border border-line p-3 space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">الدفعات — إجمالي المدفوع {fmt(paidTotal)} ج</p>
+        <p className="text-sm font-semibold text-fg">الدفعات — إجمالي المدفوع {fmt(paidTotal)} ج</p>
         {!adding && (
           <button type="button" onClick={() => setAdding(true)}
-            className="h-8 px-3 rounded-lg border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-semibold flex items-center gap-1">
+            className="h-8 px-3 rounded-lg border border-accent/30 text-accent text-xs font-semibold flex items-center gap-1">
             <Plus size={12} /> دفعة جديدة
           </button>
         )}
       </div>
 
       {payments.length === 0 && !adding && (
-        <p className="text-xs text-gray-400 dark:text-gray-500">مفيش دفعات على الفاتورة دي</p>
+        <p className="text-xs text-muted">مفيش دفعات على الفاتورة دي</p>
       )}
 
       {payments.map(p => (
@@ -135,17 +135,17 @@ export function InvoicePaymentsEditor({ invoiceId, invoiceNumber, supplierId, pa
           <DateInput value={newDate} onChange={setNewDate} className={inputCls} />
           <div className="flex gap-1.5">
             <button type="button" disabled={!Number(newAmount) || busy} onClick={() => void add()}
-              className="h-9 w-9 rounded-lg bg-green-600 hover:bg-green-700 text-white flex items-center justify-center disabled:opacity-30"
+              className="h-9 w-9 rounded-lg bg-accent hover:bg-accent/90 text-on-accent flex items-center justify-center disabled:opacity-30"
               aria-label="إضافة"><Check size={15} /></button>
             <button type="button" onClick={() => setAdding(false)}
-              className="h-9 w-9 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 flex items-center justify-center"
+              className="h-9 w-9 rounded-lg border border-line text-muted flex items-center justify-center"
               aria-label="إلغاء"><X size={14} /></button>
           </div>
         </div>
       )}
 
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
-      <p className="text-[11px] text-gray-400 dark:text-gray-500">الدفعات بتتحفظ فورًا (مش مرتبطة بزر حفظ التعديلات)</p>
+      {error && <p className="text-xs text-danger">{error}</p>}
+      <p className="text-[11px] text-muted">الدفعات بتتحفظ فورًا (مش مرتبطة بزر حفظ التعديلات)</p>
     </div>
   )
 }

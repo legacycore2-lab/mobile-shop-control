@@ -174,13 +174,13 @@ export function ModelCountTab({ devices, isLoading, isError, error, scope }: Pro
   }
 
   const kpis = [
-    { label: 'أجهزة في النظام',    value: inStock.length,                color: 'text-blue-600 dark:text-blue-400' },
-    { label: 'مطابق',              value: matchedTotal,                  color: 'text-green-600 dark:text-green-400' },
-    { label: 'لسه',                value: closed ? 0 : restTotal,        color: 'text-gray-900 dark:text-white' },
-    { label: 'ناقص (اتباع؟)',      value: closed ? restTotal : 0,        color: 'text-red-600 dark:text-red-400' },
+    { label: 'أجهزة في النظام',    value: inStock.length,                color: 'text-accent' },
+    { label: 'مطابق',              value: matchedTotal,                  color: 'text-success' },
+    { label: 'لسه',                value: closed ? 0 : restTotal,        color: 'text-fg' },
+    { label: 'ناقص (اتباع؟)',      value: closed ? restTotal : 0,        color: 'text-danger' },
   ]
 
-  if (isError) return <p className="text-sm text-red-600 dark:text-red-400">{friendlyDbError(error)}</p>
+  if (isError) return <p className="text-sm text-danger">{friendlyDbError(error)}</p>
 
   return (
     <div className="space-y-5">
@@ -188,7 +188,7 @@ export function ModelCountTab({ devices, isLoading, isError, error, scope }: Pro
         onAdd={handleScan} onClear={() => setConfirm('clear')} />
 
       <Card>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-muted">
           كل جهاز ليه سطر لوحده. لما تمسح الـ IMEI بتاعه بيبقى «مطابق»، وتقدر تأكده بإيدك بزرار «مطابق».
           الجهاز اللي مامسحتوش بيفضل «لسه»، ولما تخلّص دوس «اللي لسه = ناقص».
         </p>
@@ -197,8 +197,8 @@ export function ModelCountTab({ devices, isLoading, isError, error, scope }: Pro
       {!isLoading && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {kpis.map(k => (
-            <div key={k.label} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{k.label}</p>
+            <div key={k.label} className="bg-surface border border-line rounded-xl p-4">
+              <p className="text-xs text-muted mb-1">{k.label}</p>
               <p className={cn('text-2xl font-bold', k.color)}>{k.value}</p>
             </div>
           ))}
@@ -207,12 +207,12 @@ export function ModelCountTab({ devices, isLoading, isError, error, scope }: Pro
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input type="text" value={search} onChange={e => handleSearchChange(e.target.value)} placeholder="ابحث بالموديل أو اللون أو IMEI..."
-            className="w-full h-9 pr-8 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500" />
+            className="w-full h-9 pr-8 pl-3 border border-line rounded-lg text-sm bg-surface text-fg placeholder:text-muted focus:outline-none focus:border-accent" />
         </div>
         <select value={filter} onChange={e => setFilter(e.target.value as Filter)}
-          className="h-9 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:border-blue-500">
+          className="h-9 border border-line rounded-lg px-3 text-sm bg-surface text-fg focus:outline-none focus:border-accent">
           {FILTERS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
         </select>
         <Button size="sm" variant="secondary" disabled={closed || restTotal === 0} onClick={() => setConfirm('close')}>
@@ -228,24 +228,24 @@ export function ModelCountTab({ devices, isLoading, isError, error, scope }: Pro
 
       <Card padding={false}>
         {isLoading ? (
-          <p className="px-4 py-10 text-center text-sm text-gray-400">جاري التحميل...</p>
+          <p className="px-4 py-10 text-center text-sm text-muted">جاري التحميل...</p>
         ) : visible.length === 0 ? (
-          <p className="px-4 py-10 text-center text-sm text-gray-400">مفيش أجهزة مطابقة</p>
+          <p className="px-4 py-10 text-center text-sm text-muted">مفيش أجهزة مطابقة</p>
         ) : (
-          <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+          <ul className="divide-y divide-line">
             {visible.map(d => {
               const matched = matchedIds.has(d.id)
               return (
                 <li key={d.id} className="px-4 py-3">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white">{deviceLabel(d)}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-mono">{d.imei1}</p>
+                      <p className="text-sm font-semibold text-fg">{deviceLabel(d)}</p>
+                      <p className="text-xs text-muted mt-0.5 font-mono">{d.imei1}</p>
                       {d.battery_health != null && (
                         <p className={cn('text-xs font-semibold mt-0.5',
-                          d.battery_health >= 80 ? 'text-green-600 dark:text-green-400'
-                          : d.battery_health >= 50 ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-red-600 dark:text-red-400')}>
+                          d.battery_health >= 80 ? 'text-success'
+                          : d.battery_health >= 50 ? 'text-accent-2-ink'
+                          : 'text-danger')}>
                           بطارية {d.battery_health}%
                         </p>
                       )}

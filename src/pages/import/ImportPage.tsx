@@ -19,18 +19,18 @@ import { ImportResultCard } from './components/ImportResultCard'
 
 function SummaryCard({ label, value, tone }: { label: string; value: number; tone: 'neutral' | 'good' | 'bad' }) {
   const palette = {
-    neutral: { box: 'border-gray-200 dark:border-gray-800', icon: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-900 dark:text-white' },
-    good:    { box: 'border-green-200 dark:border-green-900', icon: 'bg-green-50 dark:bg-green-900/20', text: 'text-green-700 dark:text-green-400' },
-    bad:     { box: 'border-red-200 dark:border-red-900', icon: 'bg-red-50 dark:bg-red-900/20', text: 'text-red-700 dark:text-red-400' },
+    neutral: { box: 'border-line', icon: 'bg-surface-2', text: 'text-fg' },
+    good:    { box: 'border-success/30', icon: 'bg-success/10', text: 'text-success' },
+    bad:     { box: 'border-danger/30', icon: 'bg-danger/10', text: 'text-danger' },
   }[tone]
   const Icon = tone === 'bad' ? XCircle : tone === 'good' ? CheckCircle : FileSpreadsheet
   return (
-    <div className={cn('bg-white dark:bg-gray-900 border rounded-xl p-4 flex items-center gap-3', palette.box)}>
+    <div className={cn('bg-surface border rounded-xl p-4 flex items-center gap-3', palette.box)}>
       <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', palette.icon)}>
         <Icon size={18} className={palette.text} />
       </div>
       <div>
-        <p className="text-xs text-gray-400 dark:text-gray-500">{label}</p>
+        <p className="text-xs text-muted">{label}</p>
         <p className={cn('text-xl font-bold', palette.text)}>{value}</p>
       </div>
     </div>
@@ -136,13 +136,13 @@ export function ImportPage() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">استيراد البيانات</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">ارفع ملف Excel لإضافة {meta.title} دفعة واحدة</p>
+          <h1 className="text-xl font-bold text-fg">استيراد البيانات</h1>
+          <p className="text-sm text-muted mt-0.5">ارفع ملف Excel لإضافة {meta.title} دفعة واحدة</p>
         </div>
         <button
           onClick={() => void handleTemplateDownload()}
           disabled={buildingTemplate}
-          className="flex items-center gap-2 h-9 px-4 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-sm font-semibold hover:bg-green-100 dark:hover:bg-green-900/30 disabled:opacity-60 disabled:cursor-wait transition-colors"
+          className="flex items-center gap-2 h-9 px-4 rounded-lg border border-success/30 bg-success/10 text-success text-sm font-semibold hover:bg-success/15 disabled:opacity-60 disabled:cursor-wait transition-colors"
         >
           {buildingTemplate ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
           {buildingTemplate ? 'جاري تجهيز القالب...' : meta.templateLabel}
@@ -150,14 +150,14 @@ export function ImportPage() {
       </div>
 
       {templateError && (
-        <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300">
+        <div className="flex items-center gap-3 p-4 bg-danger/10 border border-danger/30 rounded-xl text-danger">
           <XCircle size={18} className="flex-shrink-0" />
           <p className="text-sm font-medium">{templateError}</p>
         </div>
       )}
 
       {/* Kind tabs — بيتبدّلوا قبل رفع الملف فقط */}
-      <div className="inline-flex p-1 rounded-xl bg-gray-100 dark:bg-gray-800 gap-1">
+      <div className="inline-flex p-1 rounded-xl bg-surface-2 gap-1">
         {KINDS.map(k => {
           const Icon   = KIND_ICON[k]
           const active = k === kind
@@ -169,8 +169,8 @@ export function ImportPage() {
               className={cn(
                 'flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold transition-colors',
                 active
-                  ? 'bg-white dark:bg-gray-900 text-blue-700 dark:text-blue-400 shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200',
+                  ? 'bg-surface text-accent shadow-sm'
+                  : 'text-muted hover:text-fg',
                 step !== 'upload' && !active && 'opacity-40',
                 step !== 'upload' && 'cursor-not-allowed',
               )}
@@ -195,23 +195,23 @@ export function ImportPage() {
             className={cn(
               'border-2 border-dashed rounded-2xl p-8 sm:p-12 flex flex-col items-center gap-4 cursor-pointer transition-all',
               dragOver
-                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/10'
-                : 'border-gray-200 dark:border-gray-700 hover:border-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800/50',
+                ? 'border-accent bg-accent/10'
+                : 'border-line hover:border-accent hover:bg-surface-2',
             )}
           >
             {parsing ? (
               <>
-                <Loader2 size={40} className="text-blue-500 animate-spin" />
-                <p className="text-gray-600 dark:text-gray-300 font-medium">جاري قراءة الملف...</p>
+                <Loader2 size={40} className="text-accent animate-spin" />
+                <p className="text-muted font-medium">جاري قراءة الملف...</p>
               </>
             ) : (
               <>
-                <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center border border-blue-100 dark:border-blue-900">
-                  <FileSpreadsheet size={32} className="text-blue-600 dark:text-blue-400" />
+                <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/30">
+                  <FileSpreadsheet size={32} className="text-accent" />
                 </div>
                 <div className="text-center">
-                  <p className="text-base font-semibold text-gray-900 dark:text-white">اسحب ملف {meta.title} هنا أو اضغط للاختيار</p>
-                  <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">صيغة .xlsx فقط — أقصى حجم 10 MB</p>
+                  <p className="text-base font-semibold text-fg">اسحب ملف {meta.title} هنا أو اضغط للاختيار</p>
+                  <p className="text-sm text-muted mt-1">صيغة .xlsx فقط — أقصى حجم 10 MB</p>
                 </div>
               </>
             )}
@@ -225,21 +225,21 @@ export function ImportPage() {
           />
 
           {error && (
-            <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300">
+            <div className="flex items-center gap-3 p-4 bg-danger/10 border border-danger/30 rounded-xl text-danger">
               <XCircle size={18} className="flex-shrink-0" />
               <p className="text-sm font-medium">{error}</p>
             </div>
           )}
 
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-            <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <Upload size={15} className="text-blue-500" />
+          <div className="bg-surface border border-line rounded-xl p-5">
+            <h3 className="text-sm font-bold text-fg mb-4 flex items-center gap-2">
+              <Upload size={15} className="text-accent" />
               كيفية الاستخدام
             </h3>
             <ol className="space-y-3">
               {meta.instructions.map((text, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
-                  <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                <li key={i} className="flex items-start gap-3 text-sm text-muted">
+                  <span className="w-6 h-6 rounded-full bg-accent/15 text-accent text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   {text}
@@ -260,13 +260,13 @@ export function ImportPage() {
           </div>
 
           {invalidCount > 0 && (
-            <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
-              <AlertTriangle size={16} className="text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 bg-accent-2/10 border border-accent-2/30 rounded-xl">
+              <AlertTriangle size={16} className="text-accent-2-ink flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                <p className="text-sm font-semibold text-accent-2-ink">
                   {invalidCount} صف به أخطاء — لن يتم استيراده
                 </p>
-                <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
+                <p className="text-xs text-accent-2-ink mt-0.5">
                   سيتم استيراد {validCount} صف صحيح فقط. عدّل الملف وأعد الرفع لو عايز تستورد الكل.
                 </p>
               </div>
@@ -274,7 +274,7 @@ export function ImportPage() {
           )}
 
           {error && (
-            <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300">
+            <div className="flex items-center gap-3 p-4 bg-danger/10 border border-danger/30 rounded-xl text-danger">
               <XCircle size={18} className="flex-shrink-0" />
               <p className="text-sm font-medium">{error}</p>
             </div>
@@ -286,13 +286,13 @@ export function ImportPage() {
 
           <div className="flex items-center justify-between gap-3 pt-2">
             <button onClick={reset}
-              className="flex items-center gap-2 h-10 px-4 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              className="flex items-center gap-2 h-10 px-4 rounded-xl border border-line text-muted text-sm font-semibold hover:bg-surface-2 transition-colors">
               <ArrowRight size={15} /> رفع ملف تاني
             </button>
             <button
               onClick={() => void handleImport()}
               disabled={validCount === 0 || running}
-              className="flex items-center gap-2 h-10 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-lg shadow-blue-600/25"
+              className="flex items-center gap-2 h-10 px-6 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-lg shadow-accent/25"
             >
               <Upload size={15} />
               استيراد {validCount} {meta.unit}
@@ -303,14 +303,14 @@ export function ImportPage() {
 
       {/* ── IMPORTING ─────────────────────────────────────────────────────── */}
       {step === 'importing' && (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-10 flex flex-col items-center gap-6">
-          <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
-            <Loader2 size={32} className="text-blue-600 animate-spin" />
+        <div className="bg-surface border border-line rounded-2xl p-10 flex flex-col items-center gap-6">
+          <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center">
+            <Loader2 size={32} className="text-accent animate-spin" />
           </div>
           <div className="w-full max-w-md">
             <ProgressBar done={progress.done} total={progress.total} />
           </div>
-          <p className="text-sm text-gray-500 dark:text-gray-400">يرجى الانتظار — لا تغلق الصفحة</p>
+          <p className="text-sm text-muted">يرجى الانتظار — لا تغلق الصفحة</p>
         </div>
       )}
 
@@ -324,7 +324,7 @@ export function ImportPage() {
           />
           <div className="flex items-center justify-center gap-3">
             <button onClick={reset}
-              className="flex items-center gap-2 h-10 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
+              className="flex items-center gap-2 h-10 px-6 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold transition-colors">
               <RefreshCw size={15} /> استيراد ملف جديد
             </button>
           </div>

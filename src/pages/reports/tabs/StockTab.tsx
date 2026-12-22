@@ -32,40 +32,40 @@ export function StockTabContent(props: Record<string, any>) {
             <KpiCard label="قيمة التكلفة"            value={`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}                icon={DollarSign} color="amber" />
             <KpiCard label="قيمة البيع المتوقعة"     value={`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling),0))} ج`}             icon={TrendingUp} color="green" />
           </div>
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">تفاصيل المخزون</h3>
+          <div className="bg-surface border border-line rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-line">
+              <h3 className="text-sm font-bold text-fg">تفاصيل المخزون</h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                  <tr className="bg-surface-2 border-b border-line">
                     {['#','الماركة','الموديل','الكمية','إجمالي التكلفة','إجمالي البيع المتوقع','الربح المتوقع'].map(h=>(
-                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                      <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                  {stckLoad ? <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-gray-400">جاري التحميل...</td></tr>
+                <tbody className="divide-y divide-line">
+                  {stckLoad ? <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-muted">جاري التحميل...</td></tr>
                   : stock.map((r: any, i: number) =>(
-                    <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                      <td className="px-3 py-2.5 text-xs text-gray-400">{i+1}</td>
-                      <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.brand_name}</td>
-                      <td className="px-3 py-2.5 text-gray-700 dark:text-gray-300">{r.model_name}</td>
-                      <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.count}</td>
-                      <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">{fmt(r.total_cost)} ج</td>
-                      <td className="px-3 py-2.5 text-green-600 dark:text-green-400 font-semibold">{fmt(r.total_selling)} ج</td>
-                      <td className="px-3 py-2.5 font-bold text-green-600 dark:text-green-400">{fmt(r.total_selling-r.total_cost)} ج</td>
+                    <tr key={i} className="hover:bg-surface-2">
+                      <td className="px-3 py-2.5 text-xs text-muted">{i+1}</td>
+                      <td className="px-3 py-2.5 font-semibold text-fg">{r.brand_name}</td>
+                      <td className="px-3 py-2.5 text-fg">{r.model_name}</td>
+                      <td className="px-3 py-2.5 text-center font-bold text-accent">{r.count}</td>
+                      <td className="px-3 py-2.5 text-accent-2-ink">{fmt(r.total_cost)} ج</td>
+                      <td className="px-3 py-2.5 text-success font-semibold">{fmt(r.total_selling)} ج</td>
+                      <td className="px-3 py-2.5 font-bold text-success">{fmt(r.total_selling-r.total_cost)} ج</td>
                     </tr>
                   ))}
                 </tbody>
                 {stock.length>0&&<tfoot>
-                  <tr className="bg-blue-50 dark:bg-blue-900/10 border-t-2 border-blue-200 dark:border-blue-800">
-                    <td className="px-3 py-2.5 text-xs font-bold text-blue-700 dark:text-blue-400" colSpan={3}>الإجمالي</td>
-                    <td className="px-3 py-2.5 text-center font-bold text-gray-900 dark:text-white">{stock.reduce((s: number, r: any) => s + Number(r.count),0)}</td>
-                    <td className="px-3 py-2.5 font-bold text-amber-600">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج</td>
-                    <td className="px-3 py-2.5 font-bold text-green-600">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling),0))} ج</td>
-                    <td className="px-3 py-2.5 font-bold text-green-600">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling)-r.total_cost,0))} ج</td>
+                  <tr className="bg-accent/10 border-t-2 border-accent/30">
+                    <td className="px-3 py-2.5 text-xs font-bold text-accent" colSpan={3}>الإجمالي</td>
+                    <td className="px-3 py-2.5 text-center font-bold text-fg">{stock.reduce((s: number, r: any) => s + Number(r.count),0)}</td>
+                    <td className="px-3 py-2.5 font-bold text-accent-2-ink">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج</td>
+                    <td className="px-3 py-2.5 font-bold text-success">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling),0))} ج</td>
+                    <td className="px-3 py-2.5 font-bold text-success">{fmt(stock.reduce((s: number, r: any) => s + Number(r.total_selling)-r.total_cost,0))} ج</td>
                   </tr>
                 </tfoot>}
               </table>
@@ -74,30 +74,30 @@ export function StockTabContent(props: Record<string, any>) {
 
           {/* Products stock section */}
           {prodMovement.length > 0 && (
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2">
-                <Tag size={14} className="text-purple-600 dark:text-purple-400" />
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white">مخزون المنتجات (إكسسوارات وقطع غيار)</h3>
+            <div className="bg-surface border border-line rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-line flex items-center gap-2">
+                <Tag size={14} className="text-accent" />
+                <h3 className="text-sm font-bold text-fg">مخزون المنتجات (إكسسوارات وقطع غيار)</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                    <tr className="bg-surface-2 border-b border-line">
                       {['#','المنتج','الفئة','وحدة','الرصيد الحالي','سعر الشراء','قيمة المخزون','الحالة'].map(h=>(
-                        <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">{h}</th>
+                        <th key={h} className="px-3 py-2.5 text-right text-xs font-bold text-muted whitespace-nowrap">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tbody className="divide-y divide-line">
                     {prodMovement.map((r: any, i: number) =>(
-                      <tr key={i} className={cn('hover:bg-gray-50 dark:hover:bg-gray-800/30', r.needs_reorder && 'bg-red-50/20 dark:bg-red-900/5')}>
-                        <td className="px-3 py-2.5 text-xs text-gray-400">{i+1}</td>
-                        <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white">{r.name}</td>
+                      <tr key={i} className={cn('hover:bg-surface-2', r.needs_reorder && 'bg-danger/10')}>
+                        <td className="px-3 py-2.5 text-xs text-muted">{i+1}</td>
+                        <td className="px-3 py-2.5 font-semibold text-fg">{r.name}</td>
                         <td className="px-3 py-2.5"><Badge variant="info">{r.category_name}</Badge></td>
-                        <td className="px-3 py-2.5 text-xs text-gray-500">{r.unit}</td>
-                        <td className="px-3 py-2.5 text-center font-bold text-blue-600 dark:text-blue-400">{r.current_stock}</td>
-                        <td className="px-3 py-2.5 text-amber-600 dark:text-amber-400">{fmt(r.cost_price)} ج</td>
-                        <td className="px-3 py-2.5 font-semibold text-purple-600 dark:text-purple-400">{fmt(r.stock_value)} ج</td>
+                        <td className="px-3 py-2.5 text-xs text-muted">{r.unit}</td>
+                        <td className="px-3 py-2.5 text-center font-bold text-accent">{r.current_stock}</td>
+                        <td className="px-3 py-2.5 text-accent-2-ink">{fmt(r.cost_price)} ج</td>
+                        <td className="px-3 py-2.5 font-semibold text-accent">{fmt(r.stock_value)} ج</td>
                         <td className="px-3 py-2.5">
                           <Badge variant={r.needs_reorder ? 'danger' : 'success'}>
                             {r.needs_reorder ? 'يحتاج طلب' : 'كافٍ'}
@@ -108,11 +108,11 @@ export function StockTabContent(props: Record<string, any>) {
                   </tbody>
                   {prodMovement.length > 0 && (
                     <tfoot>
-                      <tr className="bg-purple-50 dark:bg-purple-900/10 border-t-2 border-purple-200 dark:border-purple-800">
-                        <td className="px-3 py-2.5 text-xs font-bold text-purple-700 dark:text-purple-400" colSpan={4}>الإجمالي</td>
-                        <td className="px-3 py-2.5 text-center font-bold text-gray-900 dark:text-white">{prodMovement.reduce((s: number, r: any) => s + Number(r.current_stock),0)}</td>
+                      <tr className="bg-accent/10 border-t-2 border-accent/30">
+                        <td className="px-3 py-2.5 text-xs font-bold text-accent" colSpan={4}>الإجمالي</td>
+                        <td className="px-3 py-2.5 text-center font-bold text-fg">{prodMovement.reduce((s: number, r: any) => s + Number(r.current_stock),0)}</td>
                         <td/>
-                        <td className="px-3 py-2.5 font-bold text-purple-600">{fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج</td>
+                        <td className="px-3 py-2.5 font-bold text-accent">{fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج</td>
                         <td/>
                       </tr>
                     </tfoot>
@@ -124,29 +124,29 @@ export function StockTabContent(props: Record<string, any>) {
 
           {/* Combined KPI */}
           {prodMovement.length > 0 && (
-            <div className="bg-gradient-to-l from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
-              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-3">إجمالي المخزون (أجهزة + منتجات)</p>
+            <div className="bg-gradient-to-l from-accent/10 to-accent/10 border border-accent/30 rounded-xl p-4">
+              <p className="text-xs font-bold text-muted mb-3">إجمالي المخزون (أجهزة + منتجات)</p>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="text-center">
-                  <p className="text-xs text-gray-500">أجهزة في المخزون</p>
-                  <p className="text-xl font-bold text-blue-600">{stock.reduce((s: number, r: any) => s + Number(r.count),0)}</p>
+                  <p className="text-xs text-muted">أجهزة في المخزون</p>
+                  <p className="text-xl font-bold text-accent">{stock.reduce((s: number, r: any) => s + Number(r.count),0)}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-xs text-gray-500">منتجات (وحدات)</p>
-                  <p className="text-xl font-bold text-purple-600">{prodMovement.reduce((s: number, r: any) => s + Number(r.current_stock),0)}</p>
+                  <p className="text-xs text-muted">منتجات (وحدات)</p>
+                  <p className="text-xl font-bold text-accent">{prodMovement.reduce((s: number, r: any) => s + Number(r.current_stock),0)}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-xs text-gray-500">قيمة الأجهزة</p>
-                  <FitText maxRem={1.25} className="font-bold text-amber-600">{`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}</FitText>
+                  <p className="text-xs text-muted">قيمة الأجهزة</p>
+                  <FitText maxRem={1.25} className="font-bold text-accent-2-ink">{`${fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0))} ج`}</FitText>
                 </div>
                 <div className="text-center">
-                  <p className="text-xs text-gray-500">قيمة المنتجات</p>
-                  <FitText maxRem={1.25} className="font-bold text-purple-600">{`${fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}</FitText>
+                  <p className="text-xs text-muted">قيمة المنتجات</p>
+                  <FitText maxRem={1.25} className="font-bold text-accent">{`${fmt(prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج`}</FitText>
                 </div>
               </div>
-              <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-800 flex justify-between items-center">
-                <span className="text-sm font-bold text-gray-700 dark:text-gray-300">إجمالي قيمة المخزون الكلي</span>
-                <span className="text-lg font-bold text-green-600 dark:text-green-400">
+              <div className="mt-3 pt-3 border-t border-accent/30 flex justify-between items-center">
+                <span className="text-sm font-bold text-fg">إجمالي قيمة المخزون الكلي</span>
+                <span className="text-lg font-bold text-success">
                   {fmt(stock.reduce((s: number, r: any) => s + Number(r.total_cost),0) + prodMovement.reduce((s: number, r: any) => s + Number(r.stock_value),0))} ج
                 </span>
               </div>

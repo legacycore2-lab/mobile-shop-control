@@ -22,9 +22,9 @@ function QRCanvas({ value, size = 140 }: { value: string; size?: number }) {
   }, [value, size])
   if (error)
     return (
-      <div style={{ width: size, height: size, background: '#f3f4f6', borderRadius: 4,
+      <div style={{ width: size, height: size, background: 'var(--surface-2)', borderRadius: 4,
         display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <span style={{ fontSize: 10, color: '#9ca3af' }}>QR Error</span>
+        <span style={{ fontSize: 10, color: 'var(--muted)' }}>QR Error</span>
       </div>
     )
   return <canvas ref={canvasRef} width={size} height={size} style={{ borderRadius: 4 }} />
@@ -63,20 +63,20 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-scrim/60 z-[60] flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div className="bg-surface rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
           <div className="flex items-center gap-2">
-            <QrCode size={18} className="text-blue-600 dark:text-blue-400" />
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">باركود جاهز للطباعة</h2>
+            <QrCode size={18} className="text-accent" />
+            <h2 className="text-base font-bold text-fg">باركود جاهز للطباعة</h2>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors"
+            className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:text-muted transition-colors"
           >
             <X size={16} />
           </button>
@@ -86,10 +86,10 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
         <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
 
           {/* Main info */}
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3 space-y-1">
-            <p className="font-bold text-gray-900 dark:text-white text-sm text-center">{label.name}</p>
+          <div className="bg-surface-2 rounded-xl p-3 space-y-1">
+            <p className="font-bold text-fg text-sm text-center">{label.name}</p>
             {label.subName && (
-              <p className="text-xs text-gray-500 dark:text-gray-400 text-center">{label.subName}</p>
+              <p className="text-xs text-muted text-center">{label.subName}</p>
             )}
           </div>
 
@@ -97,9 +97,9 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
           {deviceFields.length > 0 && (
             <div className="grid grid-cols-2 gap-1.5">
               {deviceFields.map(([l, v]) => (
-                <div key={l} className="bg-gray-50 dark:bg-gray-800 rounded-lg px-2.5 py-1.5 border border-gray-200 dark:border-gray-700">
-                  <div className="text-xs text-gray-400 dark:text-gray-500">{l}</div>
-                  <div className="text-xs font-semibold text-gray-900 dark:text-white font-mono mt-0.5">{v}</div>
+                <div key={l} className="bg-surface-2 rounded-lg px-2.5 py-1.5 border border-line">
+                  <div className="text-xs text-muted">{l}</div>
+                  <div className="text-xs font-semibold text-fg font-mono mt-0.5">{v}</div>
                 </div>
               ))}
             </div>
@@ -108,17 +108,17 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
           {/* Prices */}
           <div className="flex gap-2">
             {label.cost_price !== undefined && label.cost_price > 0 && (
-              <div className="flex-1 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg px-3 py-2 text-center">
-                <div className="text-xs text-gray-500 dark:text-gray-400">سعر الشراء</div>
-                <div className="text-sm font-bold text-orange-700 dark:text-orange-400">
+              <div className="flex-1 bg-accent-2/10 border border-accent-2/30 rounded-lg px-3 py-2 text-center">
+                <div className="text-xs text-muted">سعر الشراء</div>
+                <div className="text-sm font-bold text-accent-2-ink">
                   {label.cost_price.toLocaleString('en-US')} ج
                 </div>
               </div>
             )}
             {label.price !== undefined && label.price > 0 && (
-              <div className="flex-1 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-3 py-2 text-center">
-                <div className="text-xs text-gray-500 dark:text-gray-400">سعر البيع</div>
-                <div className="text-sm font-bold text-green-700 dark:text-green-400">
+              <div className="flex-1 bg-success/10 border border-success/30 rounded-lg px-3 py-2 text-center">
+                <div className="text-xs text-muted">سعر البيع</div>
+                <div className="text-sm font-bold text-success">
                   {label.price.toLocaleString('en-US')} ج
                 </div>
               </div>
@@ -126,13 +126,13 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
           </div>
 
           {/* QR preview only */}
-          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 flex flex-col items-center gap-2">
+          <div className="bg-surface border border-line rounded-xl p-4 flex flex-col items-center gap-2">
             <QRCanvas value={label.code} size={140} />
-            <p className="text-xs font-bold text-gray-900 dark:text-white text-center">
+            <p className="text-xs font-bold text-fg text-center">
               {labelCaption(label)}
             </p>
             {label.battery != null && (
-              <p className="text-xs font-bold text-gray-900 dark:text-white text-center"
+              <p className="text-xs font-bold text-fg text-center"
                 dangerouslySetInnerHTML={{ __html: batteryHtml(label.battery) }} />
             )}
           </div>
@@ -142,16 +142,16 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
 
           {/* Copies */}
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">عدد النسخ</span>
+            <span className="text-sm font-semibold text-fg">عدد النسخ</span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCopies(c => Math.max(1, c - 1))}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-bold text-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+                className="w-8 h-8 rounded-lg border border-line bg-surface text-fg font-bold text-lg flex items-center justify-center hover:bg-surface-2 transition-colors"
               >−</button>
-              <span className="w-8 text-center text-sm font-bold text-gray-900 dark:text-white">{copies}</span>
+              <span className="w-8 text-center text-sm font-bold text-fg">{copies}</span>
               <button
                 onClick={() => setCopies(c => Math.min(10, c + 1))}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-bold text-lg flex items-center justify-center hover:bg-gray-50 transition-colors"
+                className="w-8 h-8 rounded-lg border border-line bg-surface text-fg font-bold text-lg flex items-center justify-center hover:bg-surface-2 transition-colors"
               >+</button>
             </div>
           </div>
@@ -161,13 +161,13 @@ export function BarcodeLabelModal({ label, onClose }: Props) {
         <div className="flex gap-3 px-5 pb-5">
           <button
             onClick={onClose}
-            className="flex-1 h-10 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="flex-1 h-10 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors"
           >
             إغلاق
           </button>
           <button
             onClick={() => void printBarcodeLabels([{ label, copies }])}
-            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center gap-2"
+            className="flex-1 h-10 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center justify-center gap-2"
           >
             <Printer size={15} /> طباعة {copies > 1 ? `(${copies} نسخ)` : ''}
           </button>

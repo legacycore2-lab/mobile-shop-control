@@ -149,13 +149,13 @@ export function ReportsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">التقارير</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">تحليل المبيعات والمخزون والأداء</p>
+          <h1 className="text-xl font-bold text-fg">التقارير</h1>
+          <p className="text-sm text-muted mt-0.5">تحليل المبيعات والمخزون والأداء</p>
         </div>
         <div className="flex items-center gap-2">
           {PDF_TABS.includes(tab) && <button onClick={() => void handlePdf()} disabled={pdfLoading}
-            className="h-9 px-4 text-sm font-semibold rounded-lg bg-[#0F2552] hover:bg-[#0B1B3F] text-white transition-colors flex items-center gap-2 disabled:opacity-50">
-            {pdfLoading ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Download size={14} />}
+            className="h-9 px-4 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center gap-2 disabled:opacity-50">
+            {pdfLoading ? <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" /> : <Download size={14} />}
             PDF
           </button>}
         </div>
@@ -165,7 +165,7 @@ export function ReportsPage() {
       <DateRangeBar from={filterFrom} to={filterTo} onChange={(f, t) => { setFilterFrom(f); setFilterTo(t) }} />
 
       {/* Tab Content — each tab is a separate component */}
-      <Suspense fallback={<div className="flex items-center justify-center h-40"><div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>}>
+      <Suspense fallback={<div className="flex items-center justify-center h-40"><div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" /></div>}>
       {tab === 'overview'  && <OverviewTabContent  {...tabProps} />}
       {tab === 'sales'     && <SalesTabContent     {...tabProps} />}
       {tab === 'stock'     && <StockTabContent     {...tabProps} />}

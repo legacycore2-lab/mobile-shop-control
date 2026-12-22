@@ -32,16 +32,16 @@ import { useNumberVisibility } from '@/hooks/usePermissions'
 type ColorKey = 'blue' | 'green' | 'amber' | 'red' | 'purple' | 'teal' | 'gray' | 'indigo' | 'rose' | 'cyan'
 
 const COLOR_MAP: Record<ColorKey, { bg: string; icon: string; border: string; text: string }> = {
-  blue:   { bg: 'bg-blue-50   dark:bg-blue-900/20',   icon: 'text-blue-600   dark:text-blue-400',   border: 'border-blue-200   dark:border-blue-800',   text: 'text-blue-700   dark:text-blue-300'   },
-  green:  { bg: 'bg-green-50  dark:bg-green-900/20',  icon: 'text-green-600  dark:text-green-400',  border: 'border-green-200  dark:border-green-800',  text: 'text-green-700  dark:text-green-300'  },
-  amber:  { bg: 'bg-amber-50  dark:bg-amber-900/20',  icon: 'text-amber-600  dark:text-amber-400',  border: 'border-amber-200  dark:border-amber-800',  text: 'text-amber-700  dark:text-amber-300'  },
-  red:    { bg: 'bg-red-50    dark:bg-red-900/20',    icon: 'text-red-600    dark:text-red-400',    border: 'border-red-200    dark:border-red-800',    text: 'text-red-700    dark:text-red-300'    },
-  purple: { bg: 'bg-purple-50 dark:bg-purple-900/20', icon: 'text-purple-600 dark:text-purple-400', border: 'border-purple-200 dark:border-purple-800', text: 'text-purple-700 dark:text-purple-300' },
-  teal:   { bg: 'bg-teal-50   dark:bg-teal-900/20',   icon: 'text-teal-600   dark:text-teal-400',   border: 'border-teal-200   dark:border-teal-800',   text: 'text-teal-700   dark:text-teal-300'   },
-  gray:   { bg: 'bg-gray-100  dark:bg-gray-800',      icon: 'text-gray-600   dark:text-gray-400',   border: 'border-gray-200   dark:border-gray-700',   text: 'text-gray-700   dark:text-gray-300'   },
-  indigo: { bg: 'bg-indigo-50 dark:bg-indigo-900/20', icon: 'text-indigo-600 dark:text-indigo-400', border: 'border-indigo-200 dark:border-indigo-800', text: 'text-indigo-700 dark:text-indigo-300' },
-  rose:   { bg: 'bg-rose-50   dark:bg-rose-900/20',   icon: 'text-rose-600   dark:text-rose-400',   border: 'border-rose-200   dark:border-rose-800',   text: 'text-rose-700   dark:text-rose-300'   },
-  cyan:   { bg: 'bg-cyan-50   dark:bg-cyan-900/20',   icon: 'text-cyan-600   dark:text-cyan-400',   border: 'border-cyan-200   dark:border-cyan-800',   text: 'text-cyan-700   dark:text-cyan-300'   },
+  blue:   { bg: 'bg-accent/10',   icon: 'text-accent',   border: 'border-accent/30',   text: 'text-accent'   },
+  green:  { bg: 'bg-success/10',  icon: 'text-success',  border: 'border-success/30',  text: 'text-success'  },
+  amber:  { bg: 'bg-accent-2/10',  icon: 'text-accent-2-ink',  border: 'border-accent-2/30',  text: 'text-accent-2-ink'  },
+  red:    { bg: 'bg-danger/10',    icon: 'text-danger',    border: 'border-danger/30',    text: 'text-danger'    },
+  purple: { bg: 'bg-accent/10', icon: 'text-accent', border: 'border-accent/30', text: 'text-accent' },
+  teal:   { bg: 'bg-accent/10',   icon: 'text-accent',   border: 'border-accent/30',   text: 'text-accent'   },
+  gray:   { bg: 'bg-surface-2',      icon: 'text-muted',   border: 'border-line',   text: 'text-fg'   },
+  indigo: { bg: 'bg-accent/10', icon: 'text-accent', border: 'border-accent/30', text: 'text-accent' },
+  rose:   { bg: 'bg-danger/10',   icon: 'text-danger',   border: 'border-danger/30',   text: 'text-danger'   },
+  cyan:   { bg: 'bg-accent/10',   icon: 'text-accent',   border: 'border-accent/30',   text: 'text-accent'   },
 }
 
 function KpiCard({
@@ -60,15 +60,15 @@ function KpiCard({
     <div
       onClick={onClick}
       className={cn(
-        'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all',
-        onClick && 'cursor-pointer hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600',
+        'bg-surface border border-line rounded-xl p-4 transition-all',
+        onClick && 'cursor-pointer hover:shadow-md hover:border-line',
       )}
     >
       <KpiBody label={label} value={value} sub={sub} icon={icon} iconBox={cn('border', c.bg, c.border)} iconClass={c.icon}>
         {trend && (
           <div className={cn(
             'flex items-center gap-1 mt-1.5 text-xs font-semibold',
-            trend.neutral ? 'text-gray-400' : trend.up ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400',
+            trend.neutral ? 'text-muted' : trend.up ? 'text-success' : 'text-danger',
           )}>
             {trend.neutral ? <Minus size={10} /> : trend.up ? <ArrowUpRight size={10} /> : <ArrowDownRight size={10} />}
             {trend.value}
@@ -88,12 +88,12 @@ function SectionHeader({ title, sub, to, navigate }: {
   return (
     <div className="flex items-center justify-between mb-4">
       <div>
-        <h2 className="text-sm font-bold text-gray-900 dark:text-white">{title}</h2>
-        {sub && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{sub}</p>}
+        <h2 className="text-sm font-bold text-fg">{title}</h2>
+        {sub && <p className="text-xs text-muted mt-0.5">{sub}</p>}
       </div>
       <button
         onClick={() => navigate(to)}
-        className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline"
+        className="flex items-center gap-1 text-xs text-accent hover:underline"
       >
         عرض الكل <ArrowLeft size={12} />
       </button>
@@ -105,7 +105,7 @@ function SectionHeader({ title, sub, to, navigate }: {
 
 function GroupHeader({ icon: Icon, label }: { icon: React.ElementType; label: string }) {
   return (
-    <p className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+    <p className="text-xs font-bold text-muted uppercase tracking-widest mb-3 flex items-center gap-2">
       <Icon size={12} /> {label}
     </p>
   )
@@ -118,7 +118,7 @@ function FinBar({ label, value, color }: { label: string; value: number; color: 
   return (
     <div className={cn('rounded-xl border p-4 flex flex-col gap-1', c.bg, c.border)}>
       <p className={cn('text-xs font-semibold', c.text)}>{label}</p>
-      <FitText maxRem={1.25} className="font-bold text-gray-900 dark:text-white">{`${fmt(value)} ج`}</FitText>
+      <FitText maxRem={1.25} className="font-bold text-fg">{`${fmt(value)} ج`}</FitText>
     </div>
   )
 }
@@ -130,10 +130,10 @@ function ProgressBar({ label, value, max, color }: { label: string; value: numbe
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-gray-600 dark:text-gray-400">{label}</span>
-        <span className="font-semibold text-gray-900 dark:text-white">{pct.toFixed(0)}%</span>
+        <span className="text-muted">{label}</span>
+        <span className="font-semibold text-fg">{pct.toFixed(0)}%</span>
       </div>
-      <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+      <div className="h-2 bg-surface-2 rounded-full overflow-hidden">
         <div className={cn('h-full rounded-full transition-all', color)} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -145,15 +145,15 @@ function ProgressBar({ label, value, max, color }: { label: string; value: numbe
 function DeviceRow({ d }: { d: MobileDeviceView }) {
   const st = DEVICE_STATUS_MAP[d.status]
   return (
-    <div className="flex items-center justify-between py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0">
+    <div className="flex items-center justify-between py-2.5 border-b border-line last:border-0">
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-white">
+        <p className="text-sm font-semibold text-fg">
           {d.brand_name} {d.model_name}
         </p>
-        <p className="text-xs text-gray-400 dark:text-gray-600 font-mono mt-0.5 break-all">{d.imei1}</p>
+        <p className="text-xs text-muted font-mono mt-0.5 break-all">{d.imei1}</p>
       </div>
       <div className="flex items-center gap-3 flex-shrink-0 mr-3">
-        <span className="text-xs font-semibold text-gray-900 dark:text-white whitespace-nowrap">
+        <span className="text-xs font-semibold text-fg whitespace-nowrap">
           <Sensitive kind="cost">{fmt(d.cost_price)} ج</Sensitive>
         </span>
         <Badge variant={st.variant} dot>{st.label}</Badge>
@@ -169,16 +169,16 @@ function DueRow({ name, balance, onPay, color }: {
   onPay: () => void; color: 'red' | 'amber'
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2 border-b border-gray-100 dark:border-gray-800 last:border-0">
+    <div className="flex items-center justify-between gap-3 py-2 border-b border-line last:border-0">
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{name}</p>
-        <p className={cn('text-xs font-bold', color === 'red' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400')}>
+        <p className="text-sm font-semibold text-fg truncate">{name}</p>
+        <p className={cn('text-xs font-bold', color === 'red' ? 'text-danger' : 'text-accent-2-ink')}>
           {fmt(balance)} ج
         </p>
       </div>
       <button
         onClick={onPay}
-        className="h-7 px-3 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold flex items-center gap-1 transition-colors flex-shrink-0 whitespace-nowrap"
+        className="h-7 px-3 rounded-lg bg-accent hover:bg-accent/90 text-on-accent text-xs font-semibold flex items-center gap-1 transition-colors flex-shrink-0 whitespace-nowrap"
       >
         <DollarSign size={11} /> سداد
       </button>
@@ -197,12 +197,12 @@ function MiniDonut({ paidPct, duePct }: { paidPct: number; duePct: number }) {
   return (
     <svg width="100" height="100" viewBox="0 0 100 100" className="rotate-[-90deg]">
       <circle cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeWidth="14"
-        className="text-gray-100 dark:text-gray-800" strokeDasharray={`${circ}`} />
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#22c55e" strokeWidth="14"
+        className="text-surface-2" strokeDasharray={`${circ}`} />
+      <circle cx="50" cy="50" r={r} fill="none" stroke="var(--success)" strokeWidth="14"
         strokeDasharray={`${paid} ${circ - paid}`} strokeDashoffset="0" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#f59e0b" strokeWidth="14"
+      <circle cx="50" cy="50" r={r} fill="none" stroke="var(--accent-2)" strokeWidth="14"
         strokeDasharray={`${due} ${circ - due}`} strokeDashoffset={-paid} />
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#e5e7eb" strokeWidth="14"
+      <circle cx="50" cy="50" r={r} fill="none" stroke="var(--surface-2)" strokeWidth="14"
         strokeDasharray={`${rest} ${circ - rest}`} strokeDashoffset={-(paid + due)} />
     </svg>
   )
@@ -292,20 +292,20 @@ export function DashboardPage() {
       {/* ── Page Header ── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">لوحة التحكم</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+          <h1 className="text-xl font-bold text-fg">لوحة التحكم</h1>
+          <p className="text-sm text-muted mt-0.5">
             {formatDateWithDay(new Date())}
           </p>
         </div>
         <div className="flex items-center gap-3">
           {totalLoading && (
-            <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
+            <div className="flex items-center gap-2 text-xs text-muted">
               <RefreshCw size={12} className="animate-spin" /> جاري التحديث...
             </div>
           )}
           <button
             onClick={() => setShowScan(true)}
-            className="h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-600/25"
+            className="h-10 px-4 rounded-xl bg-accent hover:bg-accent/90 text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-accent/25"
           >
             <ScanLine size={16} /> مسح سريع
           </button>
@@ -359,9 +359,9 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Profit Cards */}
-        {vis.profit && vis.revenue && vis.cost && <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 space-y-3">
-          <p className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            <PieChart size={14} className="text-green-500" /> ربحية الأعمال
+        {vis.profit && vis.revenue && vis.cost && <div className="bg-surface border border-line rounded-xl p-5 space-y-3">
+          <p className="text-sm font-bold text-fg flex items-center gap-2">
+            <PieChart size={14} className="text-success" /> ربحية الأعمال
           </p>
           <div className="grid grid-cols-1 gap-2">
             <FinBar label="إجمالي الإيرادات" value={revenue} color="green" />
@@ -372,15 +372,15 @@ export function DashboardPage() {
             <div className={cn(
               'rounded-xl border p-4 flex flex-col gap-1',
               netProfit >= 0
-                ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
-                : 'bg-red-50   dark:bg-red-900/20   border-red-200   dark:border-red-800',
+                ? 'bg-success/10 border-success/30'
+                : 'bg-danger/10   border-danger/30',
             )}>
-              <p className={cn('text-xs font-semibold', netProfit >= 0 ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300')}>
+              <p className={cn('text-xs font-semibold', netProfit >= 0 ? 'text-success' : 'text-danger')}>
                 {netProfit >= 0 ? 'صافي الربح' : 'صافي الخسارة'}
               </p>
-              <FitText className="font-bold text-gray-900 dark:text-white">{`${fmt(Math.abs(netProfit))} ج`}</FitText>
+              <FitText className="font-bold text-fg">{`${fmt(Math.abs(netProfit))} ج`}</FitText>
               {revenue > 0 && (
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <p className="text-xs text-muted">
                   هامش صافي {((netProfit / revenue) * 100).toFixed(1)}% • إجمالي {((grossProfit / revenue) * 100).toFixed(1)}%
                 </p>
               )}
@@ -389,9 +389,9 @@ export function DashboardPage() {
         </div>}
 
         {/* Sales Collection Chart */}
-        {vis.revenue && <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <p className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-4">
-            <ShoppingCart size={14} className="text-green-500" /> تحصيل المبيعات
+        {vis.revenue && <div className="bg-surface border border-line rounded-xl p-5">
+          <p className="text-sm font-bold text-fg flex items-center gap-2 mb-4">
+            <ShoppingCart size={14} className="text-success" /> تحصيل المبيعات
           </p>
           <div className="flex items-center gap-4">
             <div className="flex-shrink-0">
@@ -400,66 +400,66 @@ export function DashboardPage() {
             <div className="flex-1 space-y-3">
               <div>
                 <div className="flex items-center gap-1.5 mb-0.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                  <span className="text-xs text-gray-500 dark:text-gray-400">محصّل</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-success" />
+                  <span className="text-xs text-muted">محصّل</span>
                 </div>
-                <p className="text-sm font-bold text-gray-900 dark:text-white">{fmt(revPaid)} ج</p>
+                <p className="text-sm font-bold text-fg">{fmt(revPaid)} ج</p>
               </div>
               <div>
                 <div className="flex items-center gap-1.5 mb-0.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                  <span className="text-xs text-gray-500 dark:text-gray-400">متبقي</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-accent-2" />
+                  <span className="text-xs text-muted">متبقي</span>
                 </div>
-                <p className="text-sm font-bold text-amber-600 dark:text-amber-400">{fmt(revDue)} ج</p>
+                <p className="text-sm font-bold text-accent-2-ink">{fmt(revDue)} ج</p>
               </div>
               <div>
                 <div className="flex items-center gap-1.5 mb-0.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600" />
-                  <span className="text-xs text-gray-500 dark:text-gray-400">مسودة</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-muted" />
+                  <span className="text-xs text-muted">مسودة</span>
                 </div>
-                <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">
+                <p className="text-sm font-semibold text-muted">
                   {(saleStats?.draft ?? 0)} فاتورة
                 </p>
               </div>
             </div>
           </div>
           <div className="mt-4 space-y-2">
-            <ProgressBar label="نسبة التحصيل" value={revPaid} max={revenue} color="bg-green-500" />
+            <ProgressBar label="نسبة التحصيل" value={revPaid} max={revenue} color="bg-success" />
           </div>
         </div>}
 
         {/* Purchases Payment Chart */}
-        {vis.cost && vis.balances && <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <p className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-4">
-            <ShoppingBag size={14} className="text-purple-500" /> وضع المشتريات
+        {vis.cost && vis.balances && <div className="bg-surface border border-line rounded-xl p-5">
+          <p className="text-sm font-bold text-fg flex items-center gap-2 mb-4">
+            <ShoppingBag size={14} className="text-accent" /> وضع المشتريات
           </p>
           <div className="space-y-3">
-            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
-              <span className="text-xs text-gray-500 dark:text-gray-400">إجمالي الفواتير</span>
-              <span className="text-sm font-bold text-gray-900 dark:text-white">{fmt(purchases)} ج</span>
+            <div className="flex items-center justify-between py-2 border-b border-line">
+              <span className="text-xs text-muted">إجمالي الفواتير</span>
+              <span className="text-sm font-bold text-fg">{fmt(purchases)} ج</span>
             </div>
-            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
-              <span className="text-xs text-gray-500 dark:text-gray-400">مستحق للموردين</span>
-              <span className="text-sm font-bold text-amber-600 dark:text-amber-400">{fmt(purDue)} ج</span>
+            <div className="flex items-center justify-between py-2 border-b border-line">
+              <span className="text-xs text-muted">مستحق للموردين</span>
+              <span className="text-sm font-bold text-accent-2-ink">{fmt(purDue)} ج</span>
             </div>
             {supplierCreditBalance > 0 && (
-              <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-xs text-gray-500 dark:text-gray-400">رصيد دائن (دفعت زيادة)</span>
-                <span className="text-sm font-bold text-teal-600 dark:text-teal-400">{fmt(supplierCreditBalance)} ج</span>
+              <div className="flex items-center justify-between py-2 border-b border-line">
+                <span className="text-xs text-muted">رصيد دائن (دفعت زيادة)</span>
+                <span className="text-sm font-bold text-accent">{fmt(supplierCreditBalance)} ج</span>
               </div>
             )}
-            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-800">
-              <span className="text-xs text-gray-500 dark:text-gray-400">فواتير مؤكدة</span>
-              <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">{purchaseStats?.confirmed ?? 0} فاتورة</span>
+            <div className="flex items-center justify-between py-2 border-b border-line">
+              <span className="text-xs text-muted">فواتير مؤكدة</span>
+              <span className="text-sm font-semibold text-fg">{purchaseStats?.confirmed ?? 0} فاتورة</span>
             </div>
             <div className="flex items-center justify-between py-2">
-              <span className="text-xs text-gray-500 dark:text-gray-400">ملغية</span>
-              <span className="text-sm font-semibold text-gray-500 dark:text-gray-500">{purchaseStats?.cancelled ?? 0} فاتورة</span>
+              <span className="text-xs text-muted">ملغية</span>
+              <span className="text-sm font-semibold text-muted">{purchaseStats?.cancelled ?? 0} فاتورة</span>
             </div>
           </div>
           {purDue > 0 && (
             <div className="mt-3 space-y-1">
-              <ProgressBar label="نسبة السداد الصافية" value={purchases - purDue} max={purchases} color="bg-purple-500" />
+              <ProgressBar label="نسبة السداد الصافية" value={purchases - purDue} max={purchases} color="bg-accent" />
             </div>
           )}
         </div>}
@@ -554,23 +554,23 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         {/* Due Payments — side by side */}
-        {vis.balances && <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        {vis.balances && <div className="bg-surface border border-line rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-sm font-bold text-gray-900 dark:text-white">المستحقات</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">موردون وعملاء بأرصدة مستحقة</p>
+              <h2 className="text-sm font-bold text-fg">المستحقات</h2>
+              <p className="text-xs text-muted mt-0.5">موردون وعملاء بأرصدة مستحقة</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Suppliers */}
             <div>
-              <p className="text-xs font-bold text-red-500 mb-2 flex items-center gap-1">
+              <p className="text-xs font-bold text-danger mb-2 flex items-center gap-1">
                 <Truck size={11} /> للموردين ({topSupplierDebts.length})
               </p>
               {topSupplierDebts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-6 text-gray-400 dark:text-gray-600">
-                  <CheckCircle size={24} className="mb-1 text-green-500 opacity-60" />
+                <div className="flex flex-col items-center justify-center py-6 text-muted">
+                  <CheckCircle size={24} className="mb-1 text-success opacity-60" />
                   <p className="text-xs">لا توجد مستحقات</p>
                 </div>
               ) : (
@@ -593,12 +593,12 @@ export function DashboardPage() {
 
             {/* Customers */}
             <div>
-              <p className="text-xs font-bold text-amber-500 mb-2 flex items-center gap-1">
+              <p className="text-xs font-bold text-accent-2-ink mb-2 flex items-center gap-1">
                 <Users size={11} /> من العملاء ({topCustomerDebts.length})
               </p>
               {topCustomerDebts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-6 text-gray-400 dark:text-gray-600">
-                  <CheckCircle size={24} className="mb-1 text-green-500 opacity-60" />
+                <div className="flex flex-col items-center justify-center py-6 text-muted">
+                  <CheckCircle size={24} className="mb-1 text-success opacity-60" />
                   <p className="text-xs">لا توجد مستحقات</p>
                 </div>
               ) : (
@@ -625,20 +625,20 @@ export function DashboardPage() {
         <div className="space-y-4">
 
           {/* Recent Devices */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+          <div className="bg-surface border border-line rounded-xl p-5">
             <SectionHeader title="آخر الأجهزة المضافة" sub="أحدث 5 أجهزة" to="/devices" navigate={navigate} />
             {devLoading ? (
               Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0 flex items-center gap-3">
+                <div key={i} className="py-2.5 border-b border-line last:border-0 flex items-center gap-3">
                   <div className="flex-1 space-y-1.5">
-                    <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-3/4" />
-                    <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-1/2" />
+                    <div className="h-4 bg-surface-2 rounded animate-pulse w-3/4" />
+                    <div className="h-3 bg-surface-2 rounded animate-pulse w-1/2" />
                   </div>
-                  <div className="h-6 w-20 bg-gray-100 dark:bg-gray-800 rounded-full animate-pulse" />
+                  <div className="h-6 w-20 bg-surface-2 rounded-full animate-pulse" />
                 </div>
               ))
             ) : recentDevices.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-8 text-gray-400 dark:text-gray-600">
+              <div className="flex flex-col items-center justify-center py-8 text-muted">
                 <Smartphone size={28} className="mb-2 opacity-30" />
                 <p className="text-sm">لم يتم إضافة أجهزة بعد</p>
               </div>
@@ -648,35 +648,35 @@ export function DashboardPage() {
           </div>
 
           {/* Low Stock */}
-          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+          <div className="bg-surface border border-line rounded-xl p-5">
             <SectionHeader title="تنبيهات المخزون" sub="منتجات وصلت لحد إعادة الطلب" to="/products" navigate={navigate} />
             {lowLoad ? (
               Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0 flex items-center gap-3">
+                <div key={i} className="py-2.5 border-b border-line last:border-0 flex items-center gap-3">
                   <div className="flex-1 space-y-1.5">
-                    <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-3/4" />
-                    <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded animate-pulse w-1/2" />
+                    <div className="h-4 bg-surface-2 rounded animate-pulse w-3/4" />
+                    <div className="h-3 bg-surface-2 rounded animate-pulse w-1/2" />
                   </div>
-                  <div className="h-6 w-16 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+                  <div className="h-6 w-16 bg-surface-2 rounded animate-pulse" />
                 </div>
               ))
             ) : lowStockItems.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-8 text-gray-400 dark:text-gray-600">
-                <CheckCircle size={28} className="mb-2 opacity-30 text-green-500" />
-                <p className="text-sm text-green-600 dark:text-green-400 font-medium">المخزون في حالة جيدة</p>
+              <div className="flex flex-col items-center justify-center py-8 text-muted">
+                <CheckCircle size={28} className="mb-2 opacity-30 text-success" />
+                <p className="text-sm text-success font-medium">المخزون في حالة جيدة</p>
               </div>
             ) : (
               lowStockItems.slice(0, 4).map(item => (
                 <div key={item.product_id}
-                  className="flex items-center justify-between py-2.5 border-b border-gray-100 dark:border-gray-800 last:border-0">
+                  className="flex items-center justify-between py-2.5 border-b border-line last:border-0">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{item.product_name}</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-600 mt-0.5">{item.category_name}</p>
+                    <p className="text-sm font-semibold text-fg truncate">{item.product_name}</p>
+                    <p className="text-xs text-muted mt-0.5">{item.category_name}</p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0 mr-3">
                     <div className="text-center">
-                      <p className="text-xs text-gray-400 dark:text-gray-600">متبقي</p>
-                      <p className={cn('text-sm font-bold', item.stock_qty === 0 ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400')}>
+                      <p className="text-xs text-muted">متبقي</p>
+                      <p className={cn('text-sm font-bold', item.stock_qty === 0 ? 'text-danger' : 'text-accent-2-ink')}>
                         {item.stock_qty}
                       </p>
                     </div>

@@ -85,22 +85,22 @@ function CustomerModal({ customer, onClose }: {
   const loading = createMutation.isPending || updateMutation.isPending
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+    <div className="fixed inset-0 bg-scrim/50 z-50 flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div className="bg-surface rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line">
           <div>
-            <h2 className="text-base font-bold text-gray-900 dark:text-white">
+            <h2 className="text-base font-bold text-fg">
               {customer ? 'تعديل عميل' : 'إضافة عميل جديد'}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {customer ? `تعديل بيانات ${customer.name}` : 'أدخل بيانات العميل الجديد'}
             </p>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            className="w-8 h-8 rounded-lg border border-line bg-surface-2 flex items-center justify-center text-muted hover:text-muted transition-colors">
             ✕
           </button>
         </div>
@@ -110,67 +110,67 @@ function CustomerModal({ customer, onClose }: {
           <div className="px-6 py-5 flex flex-col gap-4">
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                اسم العميل <span className="text-red-500">*</span>
+              <label className="text-sm font-semibold text-fg">
+                اسم العميل <span className="text-danger">*</span>
               </label>
               <input value={form.name} onChange={e => set('name', e.target.value)}
                 placeholder="مثال: أحمد محمد علي" required
-                className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+                className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">رقم التليفون</label>
+                <label className="text-sm font-semibold text-fg">رقم التليفون</label>
                 <input value={form.phone} onChange={e => set('phone', e.target.value)}
                   placeholder="01XXXXXXXXX" dir="ltr"
-                  className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all text-right" />
+                  className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all text-right" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">الرصيد الافتتاحي</label>
+                <label className="text-sm font-semibold text-fg">الرصيد الافتتاحي</label>
                 <input type="number" min="0" value={form.opening_balance}
                   onChange={e => set('opening_balance', e.target.value)} placeholder="0"
-                  className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+                  className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">العنوان</label>
+              <label className="text-sm font-semibold text-fg">العنوان</label>
               <input value={form.address} onChange={e => set('address', e.target.value)}
                 placeholder="المدينة، الحي، الشارع"
-                className="h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+                className="h-10 border border-line rounded-lg px-3 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-semibold text-gray-700 dark:text-gray-300">ملاحظات</label>
+              <label className="text-sm font-semibold text-fg">ملاحظات</label>
               <textarea value={form.notes} onChange={e => set('notes', e.target.value)}
                 placeholder="أي ملاحظات إضافية..." rows={3}
-                className="border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all resize-none" />
+                className="border border-line rounded-lg px-3 py-2 text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all resize-none" />
             </div>
 
             {customer && (
               <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" checked={form.is_active}
                   onChange={e => set('is_active', e.target.checked)}
-                  className="w-4 h-4 accent-blue-600 cursor-pointer" />
-                <span className="text-sm text-gray-700 dark:text-gray-300">عميل نشط</span>
+                  className="w-4 h-4 accent-accent cursor-pointer" />
+                <span className="text-sm text-fg">عميل نشط</span>
               </label>
             )}
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-4 py-2.5 text-sm text-red-700 dark:text-red-400">
+              <div className="bg-danger/10 border border-danger/30 rounded-lg px-4 py-2.5 text-sm text-danger">
                 {error}
               </div>
             )}
           </div>
 
-          <div className="flex gap-3 justify-end px-6 py-4 border-t border-gray-100 dark:border-gray-800">
+          <div className="flex gap-3 justify-end px-6 py-4 border-t border-line">
             <button type="button" onClick={onClose}
-              className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              className="h-9 px-4 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors">
               إلغاء
             </button>
             <button type="submit" disabled={loading}
-              className="h-9 px-5 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 flex items-center gap-2">
-              {loading && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
+              className="h-9 px-5 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors disabled:opacity-50 flex items-center gap-2">
+              {loading && <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />}
               {customer ? 'حفظ التعديلات' : 'إضافة العميل'}
             </button>
           </div>
@@ -218,10 +218,10 @@ export function CustomersPage() {
   }
 
   const STATS_CONFIG = [
-    { label:'إجمالي العملاء',  value: stats?.total    ?? 0,   icon: Users,      colorClass:'text-blue-600 dark:text-blue-400',   bgClass:'bg-blue-50 dark:bg-blue-900/20'    },
-    { label:'عملاء نشطون',     value: stats?.active   ?? 0,   icon: UserCheck,  colorClass:'text-green-600 dark:text-green-400',  bgClass:'bg-green-50 dark:bg-green-900/20'  },
-    { label:'إجمالي الأرصدة',  value: `${(stats?.totalBalance ?? 0).toLocaleString('ar-EG')} ج`, icon: TrendingUp, colorClass:'text-purple-600 dark:text-purple-400', bgClass:'bg-purple-50 dark:bg-purple-900/20' },
-    { label:'غير نشطين',       value: stats?.inactive ?? 0,   icon: UserX,      colorClass:'text-amber-600 dark:text-amber-400',  bgClass:'bg-amber-50 dark:bg-amber-900/20'  },
+    { label:'إجمالي العملاء',  value: stats?.total    ?? 0,   icon: Users,      colorClass:'text-accent',   bgClass:'bg-accent/10'    },
+    { label:'عملاء نشطون',     value: stats?.active   ?? 0,   icon: UserCheck,  colorClass:'text-success',  bgClass:'bg-success/10'  },
+    { label:'إجمالي الأرصدة',  value: `${(stats?.totalBalance ?? 0).toLocaleString('ar-EG')} ج`, icon: TrendingUp, colorClass:'text-accent', bgClass:'bg-accent/10' },
+    { label:'غير نشطين',       value: stats?.inactive ?? 0,   icon: UserX,      colorClass:'text-accent-2-ink',  bgClass:'bg-accent-2/10'  },
   ]
 
   return (
@@ -230,15 +230,15 @@ export function CustomersPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">العملاء</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">إدارة بيانات وحسابات العملاء</p>
+          <h1 className="text-xl font-bold text-fg">العملاء</h1>
+          <p className="text-sm text-muted mt-0.5">إدارة بيانات وحسابات العملاء</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => exportToExcel('customers', visibleExportHeaders(CUSTOMER_EXPORT_HEADERS, vis), filtered)} className="h-9 px-4 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center gap-2">
+          <button onClick={() => exportToExcel('customers', visibleExportHeaders(CUSTOMER_EXPORT_HEADERS, vis), filtered)} className="h-9 px-4 text-sm font-medium rounded-lg border border-line bg-surface text-fg hover:bg-surface-2 transition-colors flex items-center gap-2">
             <Download size={14} /> تصدير
           </button>
           <button onClick={() => setModal('add')}
-            className="h-9 px-4 text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center gap-2">
+            className="h-9 px-4 text-sm font-semibold rounded-lg bg-accent hover:bg-accent/90 text-on-accent transition-colors flex items-center gap-2">
             <Plus size={14} /> عميل جديد
           </button>
         </div>
@@ -250,20 +250,20 @@ export function CustomersPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap">
+      <div className="bg-surface border border-line rounded-xl px-4 py-3 flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-48">
-          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           <input value={search} onChange={e => { setSearch(e.target.value); setPage(1) }}
             placeholder="بحث بالاسم أو التليفون..."
-            className="w-full h-9 pr-9 pl-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all" />
+            className="w-full h-9 pr-9 pl-3 border border-line rounded-lg text-sm bg-surface-2 text-fg placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all" />
         </div>
         <div className="flex gap-1.5">
           {(['all', 'active', 'inactive'] as const).map((v) => (
             <button key={v} onClick={() => { setFilter(v); setPage(1) }}
               className={cn('h-8 px-3 text-xs font-medium rounded-lg border transition-colors',
                 filter === v
-                  ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400'
-                  : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700')}>
+                  ? 'bg-accent/10 border-accent/30 text-accent'
+                  : 'bg-surface-2 border-line text-muted hover:bg-surface-2')}>
               {v === 'all' ? 'الكل' : v === 'active' ? 'نشط' : 'غير نشط'}
             </button>
           ))}
@@ -271,13 +271,13 @@ export function CustomersPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-line bg-surface-2">
                 {['#','اسم العميل','التليفون','العنوان','الرصيد','المشتريات','الحالة','إجراءات'].map((h, i) => (
-                  <th key={h} className={cn('px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide whitespace-nowrap text-right', i >= 4 && 'text-center')}>
+                  <th key={h} className={cn('px-4 py-3 text-xs font-semibold text-muted uppercase tracking-wide whitespace-nowrap text-right', i >= 4 && 'text-center')}>
                     {h}
                   </th>
                 ))}
@@ -286,51 +286,51 @@ export function CustomersPage() {
             <tbody>
               {isLoading ? (
                 Array.from({ length: 5 }).map((_, idx) => (
-                  <tr key={idx} className="border-b border-gray-100 dark:border-gray-800">
+                  <tr key={idx} className="border-b border-line">
                     {Array.from({ length: 8 }).map((_, jdx) => (
                       <td key={jdx} className="px-4 py-3">
-                        <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded animate-pulse" />
+                        <div className="h-4 bg-surface-2 rounded animate-pulse" />
                       </td>
                     ))}
                   </tr>
                 ))
               ) : paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-16 text-center text-gray-400 dark:text-gray-600">
+                  <td colSpan={8} className="px-4 py-16 text-center text-muted">
                     <Users size={32} className="mx-auto mb-2 opacity-30" />
                     <p>لا توجد عملاء</p>
                   </td>
                 </tr>
               ) : paginated.map((c, i) => (
-                <tr key={c.id} className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                  <td className="px-4 py-3 text-xs text-gray-400 dark:text-gray-600 font-mono">
+                <tr key={c.id} className="border-b border-line hover:bg-surface-2 transition-colors">
+                  <td className="px-4 py-3 text-xs text-muted font-mono">
                     {String((page - 1) * PAGE_SIZE + i + 1).padStart(2, '0')}
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-gray-900 dark:text-white">{c.name}</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-600 mt-0.5">
+                    <p className="font-semibold text-fg">{c.name}</p>
+                    <p className="text-xs text-muted mt-0.5">
                       {formatDate(c.created_at)}
                     </p>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <Phone size={12} className="text-gray-400 dark:text-gray-600" />
-                      <span className="font-mono text-xs text-gray-700 dark:text-gray-300">{c.phone ?? '—'}</span>
+                      <Phone size={12} className="text-muted" />
+                      <span className="font-mono text-xs text-fg">{c.phone ?? '—'}</span>
                     </div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <MapPin size={12} className="text-gray-400 dark:text-gray-600 flex-shrink-0" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-36">{c.address ?? '—'}</span>
+                      <MapPin size={12} className="text-muted flex-shrink-0" />
+                      <span className="text-xs text-muted truncate max-w-36">{c.address ?? '—'}</span>
                     </div>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className={cn('font-semibold text-sm', (c.opening_balance ?? 0) > 0 ? 'text-purple-600 dark:text-purple-400' : 'text-gray-500 dark:text-gray-500')}>
+                    <span className={cn('font-semibold text-sm', (c.opening_balance ?? 0) > 0 ? 'text-accent' : 'text-muted')}>
                       <Sensitive kind="balances">{(c.opening_balance ?? 0).toLocaleString('ar-EG')} ج</Sensitive>
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <div className="flex items-center justify-center gap-1 text-gray-400 dark:text-gray-600">
+                    <div className="flex items-center justify-center gap-1 text-muted">
                       <ShoppingBag size={12} />
                       <span className="text-xs">0</span>
                     </div>
@@ -338,9 +338,9 @@ export function CustomersPage() {
                   <td className="px-4 py-3 text-center">
                     <span className={cn('inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border',
                       c.is_active
-                        ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800'
-                        : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800')}>
-                      <span className={cn('w-1.5 h-1.5 rounded-full', c.is_active ? 'bg-green-500' : 'bg-red-500')} />
+                        ? 'bg-success/10 text-success border-success/30'
+                        : 'bg-danger/10 text-danger border-danger/30')}>
+                      <span className={cn('w-1.5 h-1.5 rounded-full', c.is_active ? 'bg-success' : 'bg-danger')} />
                       {c.is_active ? 'نشط' : 'موقوف'}
                     </span>
                   </td>
@@ -348,17 +348,17 @@ export function CustomersPage() {
                     <div className="flex items-center gap-1.5 justify-center">
                       {canView('ledger') && (
                         <button title="كشف الحساب" onClick={() => navigate(`/ledger/customer/${c.id}`)}
-                          className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                          className="w-7 h-7 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:bg-surface-2 transition-colors">
                           <Eye size={13} />
                         </button>
                       )}
                       <button title="تعديل" onClick={() => openEdit(c)}
-                        className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 transition-colors">
+                        className="w-7 h-7 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-colors">
                         <Pencil size={13} />
                       </button>
                       <button title="حذف" onClick={() => handleDelete(c.id)}
                         disabled={deleteMutation.isPending}
-                        className="w-7 h-7 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-800 transition-colors disabled:opacity-50">
+                        className="w-7 h-7 rounded-lg border border-line bg-surface flex items-center justify-center text-muted hover:bg-danger/10 hover:text-danger hover:border-danger/30 transition-colors disabled:opacity-50">
                         <Trash2 size={13} />
                       </button>
                     </div>
@@ -370,20 +370,20 @@ export function CustomersPage() {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 dark:border-gray-800">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            عرض <span className="font-semibold text-gray-900 dark:text-white">{filtered.length}</span> من{' '}
-            <span className="font-semibold text-gray-900 dark:text-white">{customers.length}</span> عميل
+        <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+          <p className="text-sm text-muted">
+            عرض <span className="font-semibold text-fg">{filtered.length}</span> من{' '}
+            <span className="font-semibold text-fg">{customers.length}</span> عميل
           </p>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronRight size={14} />
               </button>
-              <span className="text-sm text-gray-700 dark:text-gray-300 px-2">{page} / {totalPages}</span>
+              <span className="text-sm text-fg px-2">{page} / {totalPages}</span>
               <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
-                className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition-colors">
+                className="w-8 h-8 rounded-lg border border-line flex items-center justify-center text-muted hover:bg-surface-2 disabled:opacity-40 transition-colors">
                 <ChevronLeft size={14} />
               </button>
             </div>

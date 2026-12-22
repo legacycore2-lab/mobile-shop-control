@@ -24,8 +24,8 @@ export function DebtsPage() {
   const [dialog, setDialog] = useState<Dialog>(null)
   const close = () => setDialog(null)
 
-  if (isLoading) return <p className="py-12 text-center text-sm text-gray-400">جاري التحميل...</p>
-  if (error || !data) return <p className="py-12 text-center text-sm text-red-600">{friendlyDbError(error)}</p>
+  if (isLoading) return <p className="py-12 text-center text-sm text-muted">جاري التحميل...</p>
+  if (error || !data) return <p className="py-12 text-center text-sm text-danger">{friendlyDbError(error)}</p>
 
   const sections = [
     { direction: 'receivable' as const, debts: data.receivables, total: data.totalReceivable },
@@ -35,14 +35,14 @@ export function DebtsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <Coins size={30} className="text-amber-500" />
+        <Coins size={30} className="text-accent-2-ink" />
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">ليا و عليا</h1>
-          <p className="text-xs text-gray-500">متابعة مستحقاتك والتزاماتك — منفصلة عن حسابات المحل</p>
+          <h1 className="text-xl font-bold text-fg">ليا و عليا</h1>
+          <p className="text-xs text-muted">متابعة مستحقاتك والتزاماتك — منفصلة عن حسابات المحل</p>
         </div>
       </div>
 
-      {remove.error && <p role="alert" className="text-sm text-red-600">{friendlyDbError(remove.error)}</p>}
+      {remove.error && <p role="alert" className="text-sm text-danger">{friendlyDbError(remove.error)}</p>}
 
       <SummaryCards overview={data} />
 
